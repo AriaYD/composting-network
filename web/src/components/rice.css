@@ -40,6 +40,10 @@
 .rz-note.warn{color:#B4653A}
 .rz-note .ms{font-size:16px}
 
+.rz-ok{text-align:center;padding:34px 22px 10px}
+.rz-ok .c{width:72px;height:72px;border-radius:50%;background:#E7EFE4;color:#2E4B34;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.rz-ok .c .ms{font-size:40px}
+.rz-ok .mu{margin-top:6px}
 .rz-admin{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start;margin-top:16px}
 .rz-sm{height:32px;padding:0 14px;border-radius:16px;font-size:13.5px;font-family:inherit;cursor:pointer;border:1px solid #2E4B34;background:#2E4B34;color:#fff;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
 .rz-sm.o{background:#fff;color:#2E4B34}

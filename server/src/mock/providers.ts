@@ -57,6 +57,10 @@ export function createMockProviders(deps: Deps) {
     tokens: new Map<string, Token>(),
     intents: new Map<string, Intent>(),
     posts: new Map<string, Post>(),
+    claims: new Map<string, { transaction_id: string; amount: number }>(),
+    faucetBudget: 1000,
+    /** 测试用：让下一次发放请求返回指定状态码 */
+    failNextClaim: null as null | { status: number; error?: string },
     /** 测试用：让下一次发帖请求返回指定状态码 */
     failNextPost: null as null | { status: number; error?: string },
   }
@@ -281,6 +285,26 @@ export function createMockProviders(deps: Deps) {
     if (bearer(c) !== env.rice.paymentKey) return c.json({ error: 'invalid_app_credential' }, 401)
     const i = state.intents.get(c.req.param('id'))
     return i ? c.json(intentView(expire(i), false)) : c.json({ error: 'not_found' }, 404)
+  })
+
+  // ───────── 稻米应用钱包（Faucet）─────────
+  app.post('/mock/rice/v1/faucet-apps/:id/claims', async (c) => {
+    if (state.failNextClaim) {
+      const f = state.failNextClaim
+      state.failNextClaim = null
+      return c.json({ error: f.error ?? 'unavailable' }, f.status as 400)
+    }
+    if (c.req.param('id') !== env.rice.faucetAppId || bearer(c) !== env.rice.faucetKey) return c.json({ error: 'invalid_credential' }, 401)
+    const body = (await c.req.json().catch(() => null)) as { user_id?: unknown } | null
+    if (typeof body?.user_id !== 'string' || !body.user_id) return c.json({ error: 'invalid_request' }, 422)
+    // 每个稻米账号终身一次，重复领取返回原交易
+    const prev = state.claims.get(body.user_id)
+    if (prev) return c.json({ data: prev })
+    if (state.faucetBudget < env.rice.faucetAmount) return c.json({ error: 'budget_exhausted' }, 409)
+    state.faucetBudget -= env.rice.faucetAmount
+    const claim = { transaction_id: newId('tx'), amount: env.rice.faucetAmount }
+    state.claims.set(body.user_id, claim)
+    return c.json({ data: claim })
   })
 
   const byCheckout = (token: string) => [...state.intents.values()].find((i) => i.checkoutToken === token)

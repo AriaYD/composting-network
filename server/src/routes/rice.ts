@@ -1,21 +1,26 @@
-import { and, desc, eq } from 'drizzle-orm'
+import { and, desc, eq, ne } from 'drizzle-orm'
 import { Hono } from 'hono'
 import { z } from 'zod'
 import { type AppEnv, type Ctx, type Deps, parseBody, requireRole, requireUser } from '../context.js'
-import { feedActivities, newsPosts, riceExchangeOrders, ricePublications, sessions, tasks, users } from '../db/schema.js'
+import { feedActivities, fertilityLedger, newsPosts, oauthStates, riceExchangeOrders, ricePublications, riceRedemptions, sessions, tasks, users } from '../db/schema.js'
 import { beginOAuth, consumeOAuth, getJson, postForm, safeNext, singleParams } from '../integrations/oauth.js'
-import { RiceError, createPaymentIntent, publishPost, validCheckoutUrl } from '../integrations/rice.js'
-import { HttpError, bad, bjDate, bjShort, conflict, newId, notFound } from '../lib/util.js'
+import { RiceError, claimFaucet, createPaymentIntent, publishPost, validCheckoutUrl } from '../integrations/rice.js'
+import { HttpError, bad, bjDate, bjShort, conflict, forbidden, newId, notFound } from '../lib/util.js'
 import { settleOrder } from '../services/exchange.js'
+import { addLedger, fertilityBalance } from '../services/fertility.js'
 import { riceRate } from './me.js'
 
 const SCOPE = 'identity profile posts:write'
+// 普通用户绑定稻米账号只需要识别身份，不申请发帖权限
+const BIND_SCOPE = 'identity profile'
 
 export function riceRoutes(deps: Deps) {
   const app = new Hono<AppEnv>()
   const { db, env } = deps
   const exchangeEnabled = () => !!env.rice.paymentKey && !!env.rice.pointId
   const publishEnabled = () => !!env.rice.clientId && !!env.rice.clientSecret
+  // 肥力兑换稻米需要应用钱包凭据，还需要能通过稻米登录确认对方的稻米账号
+  const redeemEnabled = () => !!env.rice.faucetAppId && !!env.rice.faucetKey && publishEnabled()
 
   const orderView = (o: typeof riceExchangeOrders.$inferSelect) => ({ id: o.id, riceAmount: o.riceAmount, fertility: o.fertility, status: o.status, time: bjShort(o.createdAt) })
 
@@ -23,7 +28,23 @@ export function riceRoutes(deps: Deps) {
   app.get('/api/exchange', (c) => {
     const user = requireUser(c)
     const orders = db.select().from(riceExchangeOrders).where(eq(riceExchangeOrders.userId, user.id)).orderBy(desc(riceExchangeOrders.createdAt)).limit(20).all()
-    return c.json({ enabled: exchangeEnabled(), rate: riceRate(deps), orders: orders.map(orderView) })
+    const rate = riceRate(deps)
+    const fresh = db.select().from(users).where(eq(users.id, user.id)).get()!
+    const redemption = db.select().from(riceRedemptions).where(eq(riceRedemptions.userId, user.id)).get()
+    return c.json({
+      enabled: exchangeEnabled(),
+      rate,
+      orders: orders.map(orderView),
+      redeem: {
+        enabled: redeemEnabled(),
+        riceAmount: redemption?.riceAmount ?? env.rice.faucetAmount,
+        fertility: redemption?.fertility ?? env.rice.faucetAmount * rate,
+        balance: fertilityBalance(db, user.id),
+        bound: !!fresh.riceUserId,
+        handle: fresh.riceHandle ?? '',
+        status: redemption?.status ?? null,
+      },
+    })
   })
 
   app.post('/api/exchange/orders', async (c) => {
@@ -81,16 +102,83 @@ export function riceRoutes(deps: Deps) {
     return c.json(orderView(db.select().from(riceExchangeOrders).where(eq(riceExchangeOrders.id, order.id)).get()!))
   })
 
-  // ── 稻米授权（管理员发帖用）──
+  // ── 肥力兑换稻米 ──
+  app.post('/api/exchange/redeem', async (c) => {
+    const user = requireUser(c)
+    if (!redeemEnabled()) throw bad('肥力兑换稻米还没有开通')
+    const riceUserId = db.select().from(users).where(eq(users.id, user.id)).get()?.riceUserId
+    if (!riceUserId) throw new HttpError(400, 'rice_bind_required', '请先绑定稻米账号')
+    const taken = db
+      .select()
+      .from(riceRedemptions)
+      .where(and(eq(riceRedemptions.riceUserId, riceUserId), ne(riceRedemptions.userId, user.id)))
+      .get()
+    if (taken) throw conflict('already_redeemed', '这个稻米账号已经兑换过了')
+
+    let row = db.select().from(riceRedemptions).where(eq(riceRedemptions.userId, user.id)).get()
+    if (row?.status === 'succeeded') throw conflict('already_redeemed', '每个账号只能兑换一次')
+    const now = deps.now()
+    if (!row) {
+      const riceAmount = env.rice.faucetAmount
+      const rate = riceRate(deps)
+      const fertility = riceAmount * rate
+      const id = newId('rd_')
+      // 先在同一个事务里核对余额并预扣肥力，再去调稻米；唯一索引保证每人只有一笔
+      db.transaction((tx) => {
+        const balance = fertilityBalance(tx, user.id)
+        if (balance < fertility) throw bad(`肥力不够，需要 ${fertility} 肥力`, 'insufficient_fertility')
+        tx.insert(riceRedemptions).values({ id, userId: user.id, riceUserId, riceAmount, rate, fertility, createdAt: now }).run()
+        addLedger(tx, { userId: user.id, amount: -fertility, source: 'redeem', refId: id, text: `兑换稻米 ${riceAmount} 稻米`, date: bjDate(now), createdAt: now })
+      })
+      row = db.select().from(riceRedemptions).where(eq(riceRedemptions.id, id)).get()!
+    }
+
+    const pending = row
+    const refund = () =>
+      db.transaction((tx) => {
+        tx.delete(fertilityLedger).where(and(eq(fertilityLedger.source, 'redeem'), eq(fertilityLedger.refId, pending.id))).run()
+        tx.delete(riceRedemptions).where(and(eq(riceRedemptions.id, pending.id), eq(riceRedemptions.status, 'pending'))).run()
+      })
+    try {
+      // 待完成的那一笔可以反复重试：稻米对同一个账号只发一次，重复调用返回原交易
+      const claim = await claimFaucet(deps, pending.riceUserId)
+      const fertility = claim.amount * pending.rate
+      db.transaction((tx) => {
+        tx.update(riceRedemptions).set({ status: 'succeeded', transactionId: claim.transactionId, riceAmount: claim.amount, fertility, settledAt: now }).where(eq(riceRedemptions.id, pending.id)).run()
+        // 实际发放数量以稻米返回的为准，扣的肥力随之对齐
+        if (claim.amount !== pending.riceAmount) {
+          tx.update(fertilityLedger)
+            .set({ amount: -fertility, text: `兑换稻米 ${claim.amount} 稻米` })
+            .where(and(eq(fertilityLedger.source, 'redeem'), eq(fertilityLedger.refId, pending.id)))
+            .run()
+        }
+      })
+      return c.json({ status: 'succeeded', riceAmount: claim.amount, fertility })
+    } catch (e) {
+      if (!(e instanceof RiceError)) throw e
+      // 明确失败（额度用完、凭据无效等）退回肥力；网络或服务端错误结果未知，保留这一笔等重试
+      if (e.status >= 400 && e.status < 500 && e.status !== 429) {
+        refund()
+        if (e.code === 'budget_exhausted') throw conflict('budget_exhausted', '稻米发放额度已经用完了')
+        throw new HttpError(502, 'upstream_error', '稻米没有接受这次兑换，肥力已退回')
+      }
+      throw new HttpError(502, 'upstream_error', '稻米暂时不可用，请稍后再点一次，不会重复扣肥力')
+    }
+  })
+
+  // ── 稻米授权 ──
+  // 管理员发帖：申请发帖权限，令牌存在会话里。purpose=bind：任何登录用户绑定自己的稻米账号，只识别身份。
   app.get('/auth/rice/start', (c) => {
-    const user = requireRole(c, 'admin')
-    if (!publishEnabled()) throw bad('稻米社区发布还没有开通')
-    const { state, challenge } = beginOAuth(c, deps, 'rice', safeNext(c.req.query('next')), user.id)
+    const user = requireUser(c)
+    const bind = c.req.query('purpose') === 'bind'
+    if (!bind && user.role !== 'admin') throw forbidden()
+    if (!publishEnabled()) throw bad(bind ? '稻米账号绑定还没有开通' : '稻米社区发布还没有开通')
+    const { state, challenge } = beginOAuth(c, deps, bind ? 'rice_bind' : 'rice', safeNext(c.req.query('next')), user.id)
     const q = new URLSearchParams({
       client_id: env.rice.clientId,
       redirect_uri: env.rice.redirectUri,
       response_type: 'code',
-      scope: SCOPE,
+      scope: bind ? BIND_SCOPE : SCOPE,
       state,
       code_challenge_method: 'S256',
       code_challenge: challenge,
@@ -100,12 +188,17 @@ export function riceRoutes(deps: Deps) {
 
   app.get('/auth/rice/callback', async (c) => {
     const back = (next: string, result: string) => c.redirect(`${next}${next.includes('?') ? '&' : '?'}rice=${result}`, 302)
-    if (!singleParams(c, ['code', 'state', 'error'])) return back('/workbench/admin', 'failed')
-    const attempt = consumeOAuth(c, deps, 'rice', c.req.query('state'))
+    if (!singleParams(c, ['code', 'state', 'error'])) return back('/mine', 'failed')
+    // 两种用途共用一个回调地址，按发起时记录的用途区分
+    const stateParam = c.req.query('state')
+    const started = stateParam ? db.select().from(oauthStates).where(eq(oauthStates.state, stateParam)).get() : undefined
+    const bind = started?.provider === 'rice_bind'
+    const home = bind ? '/mine' : '/workbench/admin'
+    const attempt = consumeOAuth(c, deps, bind ? 'rice_bind' : 'rice', stateParam)
     const user = c.get('user')
     const sid = c.get('sid')
-    // 授权必须回到发起它的那个管理员会话
-    if (!attempt || !user || !sid || attempt.userId !== user.id || user.role !== 'admin') return back('/workbench/admin', 'failed')
+    // 授权必须回到发起它的那个会话；发帖授权还必须是管理员
+    if (!attempt || !user || !sid || attempt.userId !== user.id || (!bind && user.role !== 'admin')) return back(home, 'failed')
     const code = c.req.query('code')
     if (c.req.query('error') || !code) return back(attempt.next, 'denied')
 
@@ -122,10 +215,17 @@ export function riceRoutes(deps: Deps) {
       const scope = typeof token.data?.scope === 'string' ? token.data.scope.split(/\s+/) : []
       if (!token.ok || token.data?.token_type !== 'Bearer' || typeof accessToken !== 'string' || !accessToken) return back(attempt.next, 'failed')
       // 用户可能没有同意发帖权限
-      if (!scope.includes('posts:write')) return back(attempt.next, 'noscope')
+      if (!bind && !scope.includes('posts:write')) return back(attempt.next, 'noscope')
       const info = await getJson(deps, `${env.rice.apiUrl}/api/oauth/userinfo`, accessToken)
       const sub = typeof info.data?.sub === 'string' ? info.data.sub : ''
       if (!info.ok || !sub) return back(attempt.next, 'failed')
+      if (bind) {
+        // 一个稻米账号只能绑定一个本站账号，避免换号重复兑换
+        const other = db.select().from(users).where(and(eq(users.riceUserId, sub), ne(users.id, user.id))).get()
+        if (other) return back(attempt.next, 'taken')
+        db.update(users).set({ riceUserId: sub, riceHandle: typeof info.data?.handle === 'string' ? info.data.handle : '' }).where(eq(users.id, user.id)).run()
+        return back(attempt.next, 'bound')
+      }
       const expiresIn = Number(token.data?.expires_in) > 0 ? Number(token.data?.expires_in) : 900
       // 令牌只放在当前会话里，留 30 秒余量
       db.update(sessions).set({ riceToken: accessToken, riceTokenExpiresAt: deps.now() + (expiresIn - 30) * 1000 }).where(eq(sessions.id, sid)).run()

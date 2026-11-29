@@ -96,7 +96,7 @@
 | id | text PK | |
 | user_id | text → users | |
 | amount | int | 可为 0（如「回答获专家认可」这类记事） |
-| source | text | `delivery` / `task` / `exchange` / `honor` |
+| source | text | `delivery` / `task` / `exchange`（稻米换入）/ `redeem`（换出稻米，金额为负）/ `honor` |
 | ref_id | text | 对应的记录、领取、订单 ID |
 | station_id | text | 发生的站点（可空） |
 | text | text | 流水文字，如「投递 家用桶×1」 |
@@ -108,7 +108,7 @@
 统计口径：
 
 - 个人肥力（主页大数字）= 全部流水之和。
-- 排行肥力 = 排除 `source='exchange'` 之和，用于荣誉榜、站点肥力、热力图。
+- 排行肥力 = 排除 `exchange` 和 `redeem` 之和，用于荣誉榜、站点肥力、热力图。
 - 徽章只看行为次数（投递、任务确认等），不看兑换。
 
 ## 4. 动态与社区
@@ -134,6 +134,7 @@
 |---|---|
 | rice_exchange_orders | `id`（同时作为稻米的 `external_order_id`）、`user_id`、`rice_amount`、`rate`、`fertility`、`status`（`pending` / `succeeded` / `expired` / `canceled`）、`rice_intent_id`、`transaction_id`、`expires_at`、`created_at`、`settled_at` |
 | rice_publications | `id`、`target_type`（`activity` / `task` / `news`）、`target_id`、`status`（`pending` / `published`）、`idempotency_key`（发送前落库，同样的正文重试时沿用）、`rice_user_id`、`text`、`post_url`、`uri`、`cid`、`published_by`、`created_at`；唯一 `(target_type, target_id)` |
+| rice_redemptions | 肥力兑换稻米。`id`、`user_id`（唯一）、`rice_user_id`（唯一）、`rice_amount`、`rate`、`fertility`、`status`（`pending` / `succeeded`）、`transaction_id`、`created_at`、`settled_at`。明确失败时整行删除并退回肥力 |
 | settings | `key`、`value`。目前只有 `rice_rate`（1 稻米兑换多少肥力，默认 50） |
 
 ## 6. 徽章（实时计算，不落库）

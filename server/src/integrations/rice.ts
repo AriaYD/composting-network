@@ -76,6 +76,23 @@ export function validCheckoutUrl(deps: Deps, url: string | undefined) {
   }
 }
 
+/**
+ * 从应用钱包（Faucet）向一个稻米账号发放固定数量的积分。
+ * 稻米按「应用 + 稻米账号」终身只发一次，重复调用返回原交易，所以超时后可以用同一个账号重试。
+ */
+export async function claimFaucet(deps: Deps, riceUserId: string) {
+  const data = await call(deps, `/v1/faucet-apps/${encodeURIComponent(deps.env.rice.faucetAppId)}/claims`, {
+    method: 'POST',
+    bearer: deps.env.rice.faucetKey,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ user_id: riceUserId }),
+  })
+  const d = data?.data as { transaction_id?: unknown; amount?: unknown } | undefined
+  const amount = Number(d?.amount)
+  if (typeof d?.transaction_id !== 'string' || !d.transaction_id || !Number.isInteger(amount) || amount <= 0) throw new RiceError(502, 'bad_response')
+  return { transactionId: d.transaction_id, amount }
+}
+
 export type PostInput = { text: string; article: { url: string; title: string; description: string } }
 
 /** 以授权用户的身份发帖。超时或 429/503 时用同一个幂等键重试 */

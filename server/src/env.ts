@@ -50,6 +50,10 @@ export function loadEnv(src: Record<string, string | undefined> = process.env) {
       paymentKey: src.RICE_PAYMENT_KEY || (mockRice ? 'mock-rice-payment-key' : ''),
       pointId: src.RICE_POINT_ID || (mockRice ? 'mockricepoint' : ''),
       checkoutOrigin: trim(src.RICE_CHECKOUT_ORIGIN, mockRice ? publicBaseUrl : 'https://xjdao.net'),
+      // 肥力兑换稻米用的应用钱包（Faucet）：每个稻米账号只能领一次，数量在登记时固定
+      faucetAppId: src.RICE_FAUCET_APP_ID || (mockRice ? 'mock-faucet' : ''),
+      faucetKey: src.RICE_FAUCET_KEY || (mockRice ? 'mock-faucet-key' : ''),
+      faucetAmount: Math.max(1, Math.floor(Number(src.RICE_FAUCET_AMOUNT) || 1)),
     },
   }
 }

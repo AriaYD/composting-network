@@ -36,7 +36,7 @@ export const sessions = sqliteTable('sessions', {
 
 export const oauthStates = sqliteTable('oauth_states', {
   state: text('state').primaryKey(),
-  provider: text('provider').$type<'semi' | 'rice'>().notNull(),
+  provider: text('provider').$type<'semi' | 'rice' | 'rice_bind'>().notNull(),
   verifier: text('verifier').notNull(),
   next: text('next').notNull(),
   userId: text('user_id'),
@@ -184,7 +184,7 @@ export const fertilityLedger = sqliteTable(
     id: text('id').primaryKey(),
     userId: text('user_id').notNull(),
     amount: integer('amount').notNull(),
-    source: text('source').$type<'delivery' | 'task' | 'exchange' | 'honor'>().notNull(),
+    source: text('source').$type<'delivery' | 'task' | 'exchange' | 'redeem' | 'honor'>().notNull(),
     refId: text('ref_id').notNull(),
     stationId: text('station_id'),
     text: text('text').notNull(),
@@ -364,6 +364,24 @@ export const riceExchangeOrders = sqliteTable(
     settledAt: integer('settled_at'),
   },
   (t) => [index('rice_orders_user_idx').on(t.userId, t.createdAt), index('rice_orders_intent_idx').on(t.riceIntentId)],
+)
+
+/** 肥力兑换稻米：通过稻米的应用钱包（Faucet）发放，每个稻米账号终身只能领一次固定数量 */
+export const riceRedemptions = sqliteTable(
+  'rice_redemptions',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id').notNull(),
+    riceUserId: text('rice_user_id').notNull(),
+    riceAmount: integer('rice_amount').notNull(),
+    rate: integer('rate').notNull(),
+    fertility: integer('fertility').notNull(),
+    status: text('status').$type<'pending' | 'succeeded'>().notNull().default('pending'),
+    transactionId: text('transaction_id'),
+    createdAt: integer('created_at').notNull(),
+    settledAt: integer('settled_at'),
+  },
+  (t) => [uniqueIndex('rice_redeem_user_idx').on(t.userId), uniqueIndex('rice_redeem_rice_user_idx').on(t.riceUserId)],
 )
 
 export const ricePublications = sqliteTable(

@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ApiError, api, errorText } from '../lib/api'
-import { Empty, ErrorLine, Icon } from './ui'
+import { Empty, ErrorLine, Icon, Seg } from './ui'
 import './rice.css'
 
 type Candidate = { type: 'activity' | 'task' | 'news'; id: string; title: string; sub: string; postUrl: string | null }
@@ -22,6 +22,7 @@ export function RiceAdminPanel() {
   const [params, setParams] = useSearchParams()
   const [target, setTarget] = useState<Candidate | null>(null)
   const [authResult, setAuthResult] = useState<string | null>(null)
+  const [kind, setKind] = useState<Candidate['type']>('activity')
   const { data } = useQuery({ queryKey: ['admin-rice'], queryFn: () => api.get<RiceStatus>('/api/admin/rice') })
 
   // 稻米授权回来时带 ?rice=ok|denied|noscope|failed
@@ -36,6 +37,8 @@ export function RiceAdminPanel() {
 
   if (!data) return null
   const note = authResult ? AUTH_RESULT[authResult] : null
+  const shown = data.candidates.filter((c) => c.type === kind)
+  const countOf = (k: Candidate['type']) => data.candidates.filter((c) => c.type === k).length
 
   return (
     <div className="rz-admin">
@@ -45,15 +48,22 @@ export function RiceAdminPanel() {
           {data.enabled && <span className={data.authorized ? 'tag t-run' : 'tag t-prep'}>{data.authorized ? `已授权${data.handle ? ` @${data.handle}` : ''}` : '未授权'}</span>}
         </div>
         {!data.enabled && <Empty>稻米社区发布还没有开通</Empty>}
+        {data.enabled && (
+          <Seg
+            items={(['activity', 'task', 'news'] as const).map((k) => ({ key: k, name: `${TYPE_TEXT[k]} ${countOf(k)}` }))}
+            value={kind}
+            onChange={setKind}
+            style={{ display: 'flex', marginBottom: 6 }}
+            stretch
+          />
+        )}
         <div className="rz-list">
         {data.enabled &&
-          data.candidates.map((c) => (
+          shown.map((c) => (
             <div className="qi" key={c.type + c.id}>
               <span className="tx">
                 {c.title}
-                <small>
-                  {TYPE_TEXT[c.type]} · {c.sub}
-                </small>
+                <small>{c.sub}</small>
               </span>
               {c.postUrl ? (
                 <a className="rz-sm o" href={c.postUrl} target="_blank" rel="noopener noreferrer">
@@ -68,7 +78,7 @@ export function RiceAdminPanel() {
             </div>
           ))}
         </div>
-        {data.enabled && data.candidates.length === 0 && <Empty>没有可以发布的内容</Empty>}
+        {data.enabled && shown.length === 0 && <Empty>没有可以发布的{TYPE_TEXT[kind]}</Empty>}
         {note && (
           <div className={note.warn ? 'rz-note warn' : 'rz-note'} role="status">
             <Icon name={note.warn ? 'error' : 'check'} />

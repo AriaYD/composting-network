@@ -466,6 +466,26 @@ Semi 回调。成功后建立会话并 302 到 `next`；失败 302 到 `/login?e
 
 幂等：本地订单号即稻米的 `external_order_id`，同一订单重复创建稻米订单不会产生第二笔。
 
+响应里还有 `redeem`，描述肥力兑换稻米的状态：
+
+```json
+{ "enabled": true, "riceAmount": 1, "fertility": 50, "balance": 115,
+  "bound": true, "handle": "demo.xjdao", "status": null }
+```
+
+`status` 为 `null`（没换过）、`pending`（已预扣肥力，等稻米发放，可重试）或 `succeeded`。
+
+### POST /api/exchange/redeem
+
+登录。肥力兑换稻米，没有请求体：数量是应用钱包登记的固定值，扣的肥力 = 数量 × 兑换比例。
+
+- 稻米规定每个稻米账号终身只能领一次，所以每个账号只能成功一次；再次调用返回 `409 already_redeemed`。
+- 没绑定稻米账号：`400 rice_bind_required`，前端跳 `/auth/rice/start?purpose=bind&next=/mine`。
+- 肥力不够：`400 insufficient_fertility`，不扣肥力。
+- 稻米发放额度用完：`409 budget_exhausted`，预扣的肥力退回。
+- 稻米超时或 5xx：`502`，预扣的肥力保留为待完成；再次调用会重试同一笔，不会重复扣（稻米对同一账号重复发放返回原交易）。
+- 成功返回 `{ "status": "succeeded", "riceAmount": 1, "fertility": 50 }`。
+
 ### GET /exchange/return?rice_order_id=…
 
 稻米付款页「返回应用」的落地地址（浏览器访问）。服务端查询并核对订单后入账，302 到 `/mine?exchange=<ok|pending|failed>`。
@@ -478,7 +498,10 @@ Semi 回调。成功后建立会话并 302 到 `next`；失败 302 到 `/login?e
 
 ### GET /auth/rice/start?next=… · GET /auth/rice/callback
 
-管理员。稻米 OAuth（scope `identity profile posts:write`）。成功后把 access token 存入当前会话（900 秒）并回到 `next`。
+两种用途共用一个回调地址：
+
+- 管理员发帖授权（默认）：scope `identity profile posts:write`，成功后把 access token 存入当前会话（900 秒），回到 `next?rice=ok`。
+- 绑定稻米账号（`?purpose=bind`，任何登录用户）：scope `identity profile`，只记录稻米账号标识，不保存令牌，回到 `next?rice=bound`。一个稻米账号只能绑定一个本站账号，否则回到 `next?rice=taken`。
 
 ### GET /api/admin/rice
 

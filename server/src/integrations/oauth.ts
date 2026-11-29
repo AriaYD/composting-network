@@ -11,8 +11,11 @@ export function safeNext(next: string | undefined) {
   return next && /^\/(?![/\\])/.test(next) ? next : '/'
 }
 
+/** rice 是管理员的发帖授权，rice_bind 是普通用户绑定稻米账号 */
+type Provider = 'semi' | 'rice' | 'rice_bind'
+
 /** 发起一次授权：state 与 PKCE verifier 落库（一次性、10 分钟），并用 cookie 绑定当前浏览器 */
-export function beginOAuth(c: Ctx, deps: Deps, provider: 'semi' | 'rice', next: string, userId?: string) {
+export function beginOAuth(c: Ctx, deps: Deps, provider: Provider, next: string, userId?: string) {
   const state = randomToken()
   const verifier = randomToken()
   const now = deps.now()
@@ -29,7 +32,7 @@ export function beginOAuth(c: Ctx, deps: Deps, provider: 'semi' | 'rice', next: 
 }
 
 /** 校验回调里的 state：必须属于这个浏览器、未过期、未用过；通过后立即作废 */
-export function consumeOAuth(c: Ctx, deps: Deps, provider: 'semi' | 'rice', state: string | undefined) {
+export function consumeOAuth(c: Ctx, deps: Deps, provider: Provider, state: string | undefined) {
   const cookie = getCookie(c, `oauth_${provider}`)
   deleteCookie(c, `oauth_${provider}`, { path: '/auth' })
   if (!state || !cookie || cookie !== state) return null

@@ -235,3 +235,118 @@ describe('发布到稻米社区', () => {
     expect((await admin.post('/api/admin/rice/publish', { type: 'activity', id: 'nope', text: '' })).status).toBe(404)
   })
 })
+
+describe('肥力兑换稻米', () => {
+  /** 普通用户绑定稻米账号（只识别身份，不申请发帖权限） */
+  const bind = async (c: Awaited<ReturnType<T['as']>>, handle: string) => {
+    const start = await c.get('/auth/rice/start?purpose=bind&next=/mine')
+    const u = new URL(start.headers.get('Location')!)
+    expect(u.searchParams.get('scope')).toBe('identity profile')
+    const decide = await c.get(`/mock/rice/oauth/decide${u.search}&allow=all&handle=${handle}`)
+    return c.get(c.local(decide))
+  }
+  const give = (t: T, userId: string, amount: number) =>
+    t.db.insert(fertilityLedger).values({ id: `gift_${userId}_${amount}`, userId, amount, source: 'exchange', refId: `gift_${userId}_${amount}`, text: '稻米兑换', date: '2026-11-29', createdAt: t.deps.now() }).run()
+
+  it('没绑定稻米账号时要求先绑定；成员也可以绑定', async () => {
+    const t = setup()
+    const c = await t.as('m_zhou')
+    const info = (await c.json('GET', '/api/exchange')).redeem
+    expect(info).toMatchObject({ enabled: true, riceAmount: 1, fertility: 50, balance: 15, bound: false, status: null })
+    const res = await c.post('/api/exchange/redeem')
+    expect([res.status, (await res.json()).error]).toEqual([400, 'rice_bind_required'])
+    expect((await bind(c, 'zhou.xjdao')).headers.get('Location')).toBe('/mine?rice=bound')
+    expect((await c.json('GET', '/api/exchange')).redeem).toMatchObject({ bound: true, handle: 'zhou.xjdao' })
+    // 绑定不会给成员发帖授权
+    expect((await c.post('/api/admin/rice/publish', { type: 'activity', id: 'act_1', text: '' })).status).toBe(403)
+  })
+
+  it('肥力不够时不能兑换，也不扣肥力', async () => {
+    const t = setup()
+    const c = await t.as('m_zhou') // 15 肥力，需要 50
+    await bind(c, 'zhou.xjdao')
+    const res = await c.post('/api/exchange/redeem')
+    expect([res.status, (await res.json()).error]).toEqual([400, 'insufficient_fertility'])
+    expect((await c.json('GET', '/api/me/overview')).stats.fertility).toBe(15)
+    expect(t.mock.state.claims.size).toBe(0)
+  })
+
+  it('兑换成功：扣 50 肥力，稻米发放 1，流水有记录，排行不受影响', async () => {
+    const t = setup()
+    give(t, 'm_zhou', 100)
+    const c = await t.as('m_zhou')
+    await bind(c, 'zhou.xjdao')
+    expect(await c.json('POST', '/api/exchange/redeem')).toEqual({ status: 'succeeded', riceAmount: 1, fertility: 50 })
+    expect(t.mock.state.claims.size).toBe(1)
+    const me = await c.json('GET', '/api/me/overview')
+    expect(me.stats.fertility).toBe(15 + 100 - 50)
+    expect(me.records[0]).toMatchObject({ text: '兑换稻米 1 稻米', amount: -50, source: 'redeem' })
+    expect((await c.json('GET', '/api/exchange')).redeem).toMatchObject({ status: 'succeeded', balance: 65 })
+    const rank = await t.client().json('GET', '/api/rank')
+    expect(rank.person.find((r: any) => r.user.name === '示例·老周').fertility).toBe(15)
+  })
+
+  it('每个账号只能兑换一次，并发也只扣一次、只发一次', async () => {
+    const t = setup()
+    give(t, 'm_zhou', 500)
+    const c = await t.as('m_zhou')
+    await bind(c, 'zhou.xjdao')
+    const results = await Promise.all(Array.from({ length: 5 }, () => c.post('/api/exchange/redeem')))
+    expect(results.filter((r) => r.status === 200).length).toBeGreaterThanOrEqual(1)
+    const again = await c.post('/api/exchange/redeem')
+    expect([again.status, (await again.json()).error]).toEqual([409, 'already_redeemed'])
+    expect(t.mock.state.claims.size).toBe(1)
+    expect((await c.json('GET', '/api/me/overview')).stats.fertility).toBe(15 + 500 - 50)
+    expect(t.db.select().from(fertilityLedger).where(eq(fertilityLedger.source, 'redeem')).all()).toHaveLength(1)
+  })
+
+  it('一个稻米账号只能绑定一个本站账号', async () => {
+    const t = setup()
+    const a = await t.as('m_zhou')
+    const b = await t.as('m_xiaoman')
+    await bind(a, 'same.xjdao')
+    expect((await bind(b, 'same.xjdao')).headers.get('Location')).toBe('/mine?rice=taken')
+    expect((await b.json('GET', '/api/exchange')).redeem.bound).toBe(false)
+  })
+
+  it('稻米额度用完时退回肥力，可以以后再试', async () => {
+    const t = setup()
+    give(t, 'm_zhou', 100)
+    const c = await t.as('m_zhou')
+    await bind(c, 'zhou.xjdao')
+    t.mock.state.faucetBudget = 0
+    const res = await c.post('/api/exchange/redeem')
+    expect([res.status, (await res.json()).error]).toEqual([409, 'budget_exhausted'])
+    expect((await c.json('GET', '/api/me/overview')).stats.fertility).toBe(115)
+    expect((await c.json('GET', '/api/exchange')).redeem.status).toBeNull()
+    t.mock.state.faucetBudget = 10
+    expect((await c.post('/api/exchange/redeem')).status).toBe(200)
+  })
+
+  it('稻米超时或出错时保留这一笔，重试不会重复扣肥力', async () => {
+    const t = setup()
+    give(t, 'm_zhou', 100)
+    const c = await t.as('m_zhou')
+    await bind(c, 'zhou.xjdao')
+    t.mock.state.failNextClaim = { status: 503 }
+    expect((await c.post('/api/exchange/redeem')).status).toBe(502)
+    expect((await c.json('GET', '/api/me/overview')).stats.fertility).toBe(65) // 已预扣
+    expect((await c.json('GET', '/api/exchange')).redeem.status).toBe('pending')
+    expect((await c.post('/api/exchange/redeem')).status).toBe(200)
+    expect((await c.json('GET', '/api/me/overview')).stats.fertility).toBe(65)
+    expect(t.mock.state.claims.size).toBe(1)
+  })
+
+  it('没有配置应用钱包时兑换关闭', async () => {
+    const t = setup({ RICE_CLIENT_ID: 'real', RICE_CLIENT_SECRET: 'real', RICE_PAYMENT_KEY: 'k', RICE_POINT_ID: 'p' })
+    const c = await t.as('m_zhou')
+    expect((await c.json('GET', '/api/exchange')).redeem.enabled).toBe(false)
+    expect((await c.post('/api/exchange/redeem')).status).toBe(400)
+  })
+
+  it('未登录不能绑定或兑换', async () => {
+    const t = setup()
+    expect((await t.client().get('/auth/rice/start?purpose=bind')).status).toBe(401)
+    expect((await t.client().post('/api/exchange/redeem')).status).toBe(401)
+  })
+})

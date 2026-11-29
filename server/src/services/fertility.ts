@@ -1,11 +1,17 @@
-import { and, desc, eq, lt, ne, sql } from 'drizzle-orm'
+import { and, desc, eq, lt, notInArray, sql } from 'drizzle-orm'
 import type { Deps, User } from '../context.js'
 import { answers, fertilityLedger, records, rounds, stations, taskClaims, testRequests, users } from '../db/schema.js'
 import { SOLAR_TERMS } from '../lib/constants.js'
 import { bjDate } from '../lib/util.js'
 import { shortName } from './view.js'
 
-const RANKED = ne(fertilityLedger.source, 'exchange')
+// 稻米兑入和兑出都单列，不影响荣誉榜、站点肥力和热力图
+const RANKED = notInArray(fertilityLedger.source, ['exchange', 'redeem'])
+
+/** 可用肥力：全部流水之和 */
+export function fertilityBalance(db: Pick<Deps['db'], 'select'>, userId: string) {
+  return Number(db.select({ v: sql<number>`coalesce(sum(${fertilityLedger.amount}), 0)` }).from(fertilityLedger).where(eq(fertilityLedger.userId, userId)).get()?.v ?? 0)
+}
 
 /** 每个用户的排行肥力（不含兑换） */
 export function rankedFertilityByUser(deps: Deps) {

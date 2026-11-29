@@ -6,29 +6,47 @@ import { ErrorLine, Icon } from './ui'
 import './rice.css'
 
 type Order = { id: string; riceAmount: number; fertility: number; status: 'pending' | 'succeeded' | 'expired' | 'canceled'; time: string }
-type Exchange = { enabled: boolean; rate: number; orders: Order[] }
+type Redeem = { enabled: boolean; riceAmount: number; fertility: number; balance: number; bound: boolean; handle: string; status: 'pending' | 'succeeded' | null }
+type Exchange = { enabled: boolean; rate: number; orders: Order[]; redeem: Redeem }
 
 const RESULT: Record<string, { text: string; warn: boolean }> = {
   ok: { text: '兑换成功', warn: false },
   pending: { text: '付款确认中', warn: false },
   failed: { text: '兑换未完成', warn: true },
 }
+// 绑定稻米账号回来时带 ?rice=bound|taken|denied|failed
+const BIND_RESULT: Record<string, { text: string; warn: boolean }> = {
+  bound: { text: '稻米账号已绑定', warn: false },
+  taken: { text: '这个稻米账号已经绑定了别的账号', warn: true },
+  denied: { text: '你取消了稻米授权', warn: true },
+  failed: { text: '稻米账号绑定没有成功', warn: true },
+}
+const BIND_URL = '/auth/rice/start?purpose=bind&next=/mine'
 
-/** 「我的」页的稻米兑换：用稻米积分换肥力，付款在稻米收银台完成 */
+/** 「我的」页的稻米兑换：稻米换肥力在稻米收银台付款；肥力换稻米由稻米的应用钱包发放，每个账号限一次 */
 export function RiceCard() {
   const qc = useQueryClient()
   const [params, setParams] = useSearchParams()
   const [open, setOpen] = useState(false)
+  const [redeemOpen, setRedeemOpen] = useState(false)
   const [result, setResult] = useState<string | null>(null)
+  const [bindResult, setBindResult] = useState<string | null>(null)
   const { data } = useQuery({ queryKey: ['exchange'], queryFn: () => api.get<Exchange>('/api/exchange') })
 
   // 从稻米收银台回来时带 ?exchange=ok|pending|failed
   useEffect(() => {
     const r = params.get('exchange')
-    if (!r) return
-    setResult(r)
+    const b = params.get('rice')
+    if (!r && !b) return
+    if (r) setResult(r)
+    if (b) {
+      setBindResult(b)
+      // 绑定成功后直接回到兑换确认
+      if (b === 'bound') setRedeemOpen(true)
+    }
     const next = new URLSearchParams(params)
     next.delete('exchange')
+    next.delete('rice')
     setParams(next, { replace: true })
     void qc.invalidateQueries({ queryKey: ['exchange'] })
     void qc.invalidateQueries({ queryKey: ['me-overview'] })
@@ -42,8 +60,9 @@ export function RiceCard() {
     },
   })
 
-  if (!data?.enabled) return null
-  const note = result ? RESULT[result] : null
+  if (!data || (!data.enabled && !data.redeem.enabled)) return null
+  const note = result ? RESULT[result] : bindResult ? BIND_RESULT[bindResult] : null
+  const redeem = data.redeem
 
   return (
     <div className="rz-sec">
@@ -51,14 +70,31 @@ export function RiceCard() {
         <span className="h2">稻米兑换</span>
         <span className="tag t-prep">1 稻米 = {data.rate} 肥力</span>
       </div>
-      <button className="btn bp" style={{ width: '100%', marginTop: 14 }} onClick={() => setOpen(true)}>
-        <Icon name="eco" />
-        兑换肥力
-      </button>
+      {data.enabled && (
+        <button className="btn bp" style={{ width: '100%', marginTop: 14 }} onClick={() => setOpen(true)}>
+          <Icon name="eco" />
+          稻米换肥力
+        </button>
+      )}
+      {redeem.enabled && redeem.status !== 'succeeded' && (
+        <button className="btn bg" style={{ width: '100%', marginTop: 10 }} onClick={() => setRedeemOpen(true)}>
+          <Icon name="sell" />
+          肥力换稻米
+        </button>
+      )}
       {note && (
         <div className={note.warn ? 'rz-note warn' : 'rz-note'} role="status">
           <Icon name={note.warn ? 'error' : 'check'} />
           {note.text}
+        </div>
+      )}
+      {redeem.status === 'succeeded' && (
+        <div className="rz-row">
+          <span className="tx">
+            换出 {redeem.riceAmount} 稻米
+            <small>{redeem.handle ? `@${redeem.handle}` : '已到账'}</small>
+          </span>
+          <span className="pt">−{redeem.fertility}</span>
         </div>
       )}
       {data.orders.slice(0, 5).map((o) => (
@@ -80,6 +116,7 @@ export function RiceCard() {
         </div>
       ))}
       {open && <ExchangeSheet rate={data.rate} onClose={() => setOpen(false)} />}
+      {redeemOpen && <RedeemSheet redeem={redeem} onClose={() => setRedeemOpen(false)} />}
     </div>
   )
 }
@@ -142,6 +179,95 @@ function ExchangeSheet({ rate, onClose }: { rate: number; onClose: () => void })
             去稻米付款
           </button>
         </div>
+      </div>
+    </div>
+  )
+}
+
+function RedeemSheet({ redeem, onClose }: { redeem: Redeem; onClose: () => void }) {
+  const qc = useQueryClient()
+  const [error, setError] = useState('')
+  const [done, setDone] = useState<{ riceAmount: number; fertility: number } | null>(null)
+  const short = redeem.status !== 'pending' && redeem.balance < redeem.fertility
+
+  const submit = useMutation({
+    mutationFn: () => api.post<{ riceAmount: number; fertility: number }>('/api/exchange/redeem'),
+    onSuccess: (r) => setDone(r),
+    onError: (e) => setError(errorText(e)),
+    onSettled: () => {
+      void qc.invalidateQueries({ queryKey: ['exchange'] })
+      void qc.invalidateQueries({ queryKey: ['me-overview'] })
+    },
+  })
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+
+  return (
+    <div className="rz-dim" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="rz-sheet" role="dialog" aria-modal="true" aria-label="肥力兑换稻米">
+        <div className="rz-head">
+          <span className="h2">肥力兑换稻米</span>
+          <button className="x" aria-label="关闭" onClick={onClose}>
+            <Icon name="close" />
+          </button>
+        </div>
+        {done ? (
+          <>
+            <div className="rz-ok">
+              <div className="c">
+                <Icon name="check" />
+              </div>
+              <span className="h2">已换出 {done.riceAmount} 稻米</span>
+              <div className="mu">肥力 −{done.fertility}</div>
+            </div>
+            <div className="rz-foot">
+              <button className="btn bp" onClick={onClose}>
+                完成
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="rz-body">
+              <div className="rz-get" style={{ marginTop: 16 }}>
+                <b>{redeem.riceAmount}</b>
+                <span>稻米</span>
+                <span className="rate">扣 {redeem.fertility} 肥力</span>
+              </div>
+              <div className="rz-row" style={{ marginTop: 6 }}>
+                <span className="tx">我的肥力</span>
+                <span className="pt">{redeem.balance}</span>
+              </div>
+              <div className="rz-row" style={{ marginTop: 0 }}>
+                <span className="tx">稻米账号</span>
+                {redeem.bound ? <span>{redeem.handle ? `@${redeem.handle}` : '已绑定'}</span> : <span className="tag t-prep">未绑定</span>}
+              </div>
+              <div className="rz-row" style={{ marginTop: 0 }}>
+                <span className="tx">兑换次数</span>
+                <span className="tag rz-tag-off">每个账号限一次</span>
+              </div>
+              <ErrorLine text={error || (short ? `肥力不够，需要 ${redeem.fertility} 肥力` : '')} />
+            </div>
+            <div className="rz-foot">
+              <button className="btn bg" onClick={onClose}>
+                取消
+              </button>
+              {redeem.bound ? (
+                <button className="btn bp" disabled={submit.isPending || short} onClick={() => submit.mutate()}>
+                  确认兑换
+                </button>
+              ) : (
+                <a className="btn bp" href={BIND_URL}>
+                  绑定稻米账号
+                </a>
+              )}
+            </div>
+          </>
+        )}
       </div>
     </div>
   )
