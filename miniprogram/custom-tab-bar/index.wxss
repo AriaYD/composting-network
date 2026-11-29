@@ -1,0 +1,5 @@
+.tabbar { position:fixed; left:0; right:0; bottom:0; height:120rpx; background:#FFFFFF; border-top:1rpx solid #E6E3DA; display:flex; align-items:flex-start; padding-top:10rpx; z-index:99; }
+.tab { flex:1; display:flex; flex-direction:column; align-items:center; font-size:22rpx; color:#5c6656; }
+.tab .ico { font-size:40rpx; line-height:1.1; }
+.center { flex:1; display:flex; flex-direction:column; align-items:center; font-size:22rpx; color:#2E4B34; margin-top:-44rpx; }
+.center-btn { width:96rpx; height:96rpx; border-radius:50%; background:#2E4B34; color:#fff; font-size:56rpx; display:flex; align-items:center; justify-content:center; box-shadow:0 6rpx 18rpx rgba(46,75,52,.35); border:6rpx solid #FAF9F6; }

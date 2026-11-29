@@ -1,0 +1,50 @@
+[
+ {
+  "_id": "e1",
+  "roundId": "r_xz_1",
+  "type": "开轮",
+  "date": "2026-09-06",
+  "text": "开轮，整坑作取用段",
+  "photo": false
+ },
+ {
+  "_id": "e2",
+  "roundId": "r_xz_1",
+  "type": "翻堆",
+  "date": "2026-10-04",
+  "text": "翻堆一次，温度回升",
+  "photo": true
+ },
+ {
+  "_id": "e3",
+  "roundId": "r_xz_1",
+  "type": "取用",
+  "date": "2026-11-02",
+  "text": "取用约 6 大筐，去主站旁菜地",
+  "photo": true
+ },
+ {
+  "_id": "e4",
+  "roundId": "r_xz_1",
+  "type": "去向",
+  "date": "2026-11-02",
+  "text": "菜地种土豆",
+  "photo": false
+ },
+ {
+  "_id": "e5",
+  "roundId": "r_xz_3",
+  "type": "开轮",
+  "date": "2026-11-11",
+  "text": "3号坑开新一轮，只进段开放",
+  "photo": true
+ },
+ {
+  "_id": "e6",
+  "roundId": "r_xz_2",
+  "type": "封段",
+  "date": "2026-10-19",
+  "text": "封段发酵，不再进料",
+  "photo": true
+ }
+]

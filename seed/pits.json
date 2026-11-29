@@ -1,0 +1,30 @@
+[
+ {
+  "_id": "pit_xz_1",
+  "stationId": "st_xizhou",
+  "name": "1号坑",
+  "role": "harvest",
+  "code": "PIT-XZ-1"
+ },
+ {
+  "_id": "pit_xz_2",
+  "stationId": "st_xizhou",
+  "name": "2号坑",
+  "role": "sealed",
+  "code": "PIT-XZ-2"
+ },
+ {
+  "_id": "pit_xz_3",
+  "stationId": "st_xizhou",
+  "name": "3号坑",
+  "role": "fill",
+  "code": "PIT-XZ-3"
+ },
+ {
+  "_id": "pit_gc_1",
+  "stationId": "st_gucheng",
+  "name": "1号坑",
+  "role": "fill",
+  "code": "PIT-GC-1"
+ }
+]

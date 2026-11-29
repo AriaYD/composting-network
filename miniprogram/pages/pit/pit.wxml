@@ -1,0 +1,26 @@
+<view class="page" wx:if="{{pit}}">
+  <view class="h-title">{{pit.name}} · 公开页</view>
+  <view class="muted" style="margin:10rpx 0 18rpx">坑码 {{pit.code}} —— 扫码来到这一页，归属靠坑码与主理人确认，不靠定位。</view>
+  <view class="card">
+    <view class="row"><text class="h-sub">当前状态</text>
+      <text class="tag {{pit.role==='fill'?'tag-fill':(pit.role==='sealed'?'tag-seal':'tag-harvest')}}">{{pit.role==='fill'?'只进 · 填入中':(pit.role==='sealed'?'封存发酵':'可取用')}}</text></view>
+    <view wx:if="{{round}}" style="margin-top:10rpx">当前轮次：{{round.title}}（{{round.status}}）</view>
+  </view>
+  <view class="card">
+    <view class="h-sub">这一轮的记事链</view>
+    <view wx:for="{{events}}" wx:key="_id" style="margin-top:14rpx">
+      <text class="tag tag-run">{{item.type}}</text><text class="muted">{{item.date}}</text>
+      <view style="margin-top:6rpx">{{item.text}}<text wx:if="{{item.photo}}" class="muted">（附照片）</text></view>
+    </view>
+    <view wx:if="{{!events.length}}" class="muted" style="margin-top:10rpx">还没有记事。</view>
+  </view>
+  <view class="card" wx:if="{{tests.length}}">
+    <view class="h-sub">检测记录</view>
+    <view wx:for="{{tests}}" wx:key="_id" style="margin-top:12rpx">{{item.date}} · {{item.result}} <text wx:if="{{item.pass}}" class="tag tag-run">检测达标</text></view>
+  </view>
+  <view class="card">
+    <view class="h-sub">贡献者名单</view>
+    <view class="muted" style="margin:8rpx 0">只显示昵称；选了匿名的邻居显示为「一位邻居」。</view>
+    <text wx:for="{{contributors}}" wx:key="*this" class="chip">{{item}}</text>
+  </view>
+</view>

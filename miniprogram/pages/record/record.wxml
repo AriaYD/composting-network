@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="h-title">记一笔</view>
+  <view class="muted" style="margin:10rpx 0 18rpx">记事件不称重：选对坑和段，点一下容器大小就行。倒料 + 盖木屑，才算投完。</view>
+  <view class="label">1 · 选堆肥站</view>
+  <view><text wx:for="{{stations}}" wx:key="_id" class="chip {{stationId===item._id?'on':''}}" bindtap="tapStation" data-id="{{item._id}}">{{item.name}}</text></view>
+  <view class="label">2 · 选坑</view>
+  <view><text wx:for="{{pits}}" wx:key="_id" class="chip {{pitId===item._id?'on':''}}" bindtap="tapPit" data-id="{{item._id}}">{{item.name}}</text></view>
+  <view class="label">3 · 选段（封存段、取用段看得见但不能投）</view>
+  <view class="seg-list">
+    <view wx:for="{{segments}}" wx:key="_id" class="seg {{segmentId===item._id?'on':''}} {{item.role!=='fill'?'locked':''}}" bindtap="tapSeg" data-id="{{item._id}}">
+      <view class="row"><text>{{item.name}}</text>
+      <text class="tag {{item.role==='fill'?'tag-fill':(item.role==='sealed'?'tag-seal':'tag-harvest')}}">{{item.role==='fill'?'只进':(item.role==='sealed'?'封存中，不能投':'取用段，不能投')}}</text></view>
+    </view>
+  </view>
+  <view class="label">4 · 容器大小（自动折算标准桶）</view>
+  <view><text wx:for="{{containers}}" wx:key="key" class="chip {{containerKey===item.key?'on':''}}" bindtap="tapContainer" data-k="{{item.key}}">{{item.name}} ×{{item.factor}}</text></view>
+  <view class="row" style="margin:10rpx 0"><text>个数</text><input class="input" style="width:160rpx;margin:0" type="number" value="{{count}}" bindinput="setCount" /></view>
+  <view class="muted">折算：{{std}} 标准桶（只用于统计与活跃参考，不进入任何分配；肥力按次记 +1）</view>
+  <button class="btn btn-primary" style="margin-top:22rpx" bindtap="submit">提交这一笔</button>
+  <button class="btn btn-ghost" style="margin-top:14rpx" bindtap="nfc">NFC 碰一碰打卡（仅 Android）</button>
+</view>

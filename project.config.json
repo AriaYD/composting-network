@@ -1,0 +1,16 @@
+{
+  "description": "孢子生态社区 · 大理在地堆肥网络（体验版 MVP）",
+  "appid": "wxfc96700366f18fc6",
+  "projectname": "sporing-miniprogram",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": false
+  },
+  "condition": {}
+}

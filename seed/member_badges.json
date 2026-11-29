@@ -1,0 +1,44 @@
+[
+ {
+  "_id": "mb1",
+  "memberId": "m_zhou",
+  "badgeId": "b_first",
+  "current": 6,
+  "earned": true
+ },
+ {
+  "_id": "mb2",
+  "memberId": "m_zhou",
+  "badgeId": "b_harvest",
+  "current": 1,
+  "earned": true
+ },
+ {
+  "_id": "mb3",
+  "memberId": "m_zhou",
+  "badgeId": "b_host",
+  "current": 1,
+  "earned": true
+ },
+ {
+  "_id": "mb4",
+  "memberId": "m_xiaoman",
+  "badgeId": "b_first",
+  "current": 12,
+  "earned": true
+ },
+ {
+  "_id": "mb5",
+  "memberId": "m_xiaoman",
+  "badgeId": "b_10",
+  "current": 12,
+  "earned": true
+ },
+ {
+  "_id": "mb6",
+  "memberId": "m_xiaoman",
+  "badgeId": "b_harvest",
+  "current": 1,
+  "earned": true
+ }
+]

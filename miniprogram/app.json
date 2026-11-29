@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/map/map",
+    "pages/story/story",
+    "pages/support/support",
+    "pages/mine/mine",
+    "pages/record/record",
+    "pages/station/station",
+    "pages/pit/pit",
+    "pages/apply/apply",
+    "pages/partner/partner",
+    "pages/profile-edit/profile-edit",
+    "pages/workbench-review/workbench-review"
+  ],
+  "window": {
+    "navigationBarTitleText": "孢子生态社区",
+    "navigationBarBackgroundColor": "#FAF9F6",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FAF9F6"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8FA08A",
+    "selectedColor": "#2E4B34",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      {
+        "pagePath": "pages/map/map",
+        "text": "地图"
+      },
+      {
+        "pagePath": "pages/story/story",
+        "text": "故事"
+      },
+      {
+        "pagePath": "pages/support/support",
+        "text": "技术支持"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于在地图上显示你附近堆肥站的位置"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

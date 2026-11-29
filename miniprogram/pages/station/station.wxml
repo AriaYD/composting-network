@@ -1,0 +1,29 @@
+<view class="page" wx:if="{{station}}">
+  <view class="h-title">{{station.name}}</view>
+  <view style="margin:12rpx 0"><text class="tag {{station.status==='preparing'?'tag-prep':'tag-run'}}">{{station.status==='preparing'?'筹备中':'运行中'}}</text><text class="muted">{{station.area}}</text></view>
+
+  <view wx:if="{{profile}}" class="card">
+    <view class="h-sub">介绍与指引</view>
+    <view class="img-ph" style="height:280rpx;margin:16rpx 0">{{profile.coverText || '封面图'}}</view>
+    <view style="font-size:32rpx;line-height:1.5">{{profile.oneLine}}</view>
+    <view class="muted" style="margin-top:10rpx;line-height:1.6">{{profile.intro}}</view>
+    <view style="margin-top:12rpx"><text wx:for="{{profile.tags}}" wx:key="*this" class="chip">{{item}}</text></view>
+    <view wx:for="{{profile.images}}" wx:key="text" class="img-ph" style="height:150rpx;margin-top:12rpx">{{item.text}}</view>
+    <view class="label">怎么找到这里</view>
+    <view wx:for="{{profile.guide}}" wx:key="*this" style="line-height:1.7">{{index+1}}. {{item}}</view>
+    <view wx:if="{{profile.warning}}" class="notice" style="margin-top:14rpx">容易走错：{{profile.warning}}</view>
+    <view class="label">投递规则</view>
+    <view>开放时间：{{profile.openHours}}</view>
+    <view style="margin-top:8rpx">不能收：塑料、玻璃、金属、油污过重、化学清洁剂残留、病死畜禽、医疗废物</view>
+    <view wx:if="{{profile.extraReject}}" style="margin-top:8rpx">本站补充：{{profile.extraReject}}</view>
+    <view style="margin-top:8rpx">投完这样才算完成：倒料 → 盖木屑（盖到看不见厨余）→ 扫码或找主理人记一笔。</view>
+  </view>
+
+  <view class="h-sub" style="margin:10rpx 0 14rpx">这个站的坑（一坑一码）</view>
+  <view wx:for="{{pits}}" wx:key="_id" class="card" bindtap="goPit" data-id="{{item._id}}">
+    <view class="row"><text class="h-sub">{{item.name}}</text>
+      <text class="tag {{item.role==='fill'?'tag-fill':(item.role==='sealed'?'tag-seal':'tag-harvest')}}">{{item.role==='fill'?'只进':(item.role==='sealed'?'封存':'可取')}}</text></view>
+    <view class="muted">坑码 {{item.code}} · 点开看这一坑的轮次与贡献者 ›</view>
+  </view>
+  <view wx:if="{{station.type==='partner'}}" class="btn btn-ghost" bindtap="goPartner">看伙伴页</view>
+</view>

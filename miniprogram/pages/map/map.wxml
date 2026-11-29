@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="h-title">堆肥站地图 · 一桶厨余的旅程</view>
+  <view class="muted" style="margin:10rpx 0 18rpx">在地图上找到离你最近的堆肥站，把厨余送过去记一笔；这一轮的肥去了哪块地，都会回到你手里。</view>
+  <view wx:if="{{isLocal}}" class="notice">本地预览模式：正在使用示例种子数据。开通云开发并填入环境 ID 后自动切换云端数据。</view>
+  <view>
+    <text class="chip {{filter==='all'?'on':''}}" bindtap="setFilter" data-f="all">全部</text>
+    <text class="chip {{filter==='station'?'on':''}}" bindtap="setFilter" data-f="station">堆肥站</text>
+    <text class="chip {{filter==='partner'?'on':''}}" bindtap="setFilter" data-f="partner">伙伴商户</text>
+  </view>
+  <map style="width:100%;height:520rpx;border-radius:16rpx" latitude="{{center.latitude}}" longitude="{{center.longitude}}" markers="{{markers}}" bindmarkertap="onMarker" show-location></map>
+  <view wx:if="{{card}}" class="card" style="margin-top:16rpx" bindtap="openCard">
+    <view class="row"><text class="h-sub">{{card.name}}</text><text class="tag {{card.status==='preparing'?'tag-prep':'tag-run'}}">{{card.status==='preparing'?'筹备中':'运行中'}}</text></view>
+    <view class="muted">{{card.area}} · 点开看详情与到达指引 ›</view>
+  </view>
+  <view style="margin-top:20rpx">
+    <view wx:for="{{list}}" wx:key="_id" class="card" bindtap="tapCard" data-id="{{item._id}}">
+      <view class="row"><text class="h-sub">{{item.name}}</text><text class="tag {{item.status==='preparing'?'tag-prep':'tag-run'}}">{{item.status==='preparing'?'筹备中':'运行中'}}</text></view>
+      <view class="muted">{{item.area}} · {{item.type==='partner'?'伙伴商户':'堆肥站'}}</view>
+    </view>
+  </view>
+  <button class="btn btn-primary" bindtap="goApply">申请加入这个网络</button>
+  <view class="muted" style="text-align:center;margin-top:12rpx">想成为堆肥站 / 伙伴商户 / 参与成员，都从这里申请</view>
+</view>

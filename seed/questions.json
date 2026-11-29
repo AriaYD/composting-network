@@ -1,0 +1,23 @@
+[
+ {
+  "_id": "q1",
+  "title": "厨余倒进去以后发酸发臭怎么办？",
+  "askerId": "m_xiaoman",
+  "asker": "示例·小满",
+  "isPublic": true
+ },
+ {
+  "_id": "q2",
+  "title": "冬天堆肥还升温吗？",
+  "askerId": "m_nana",
+  "asker": "示例·娜娜",
+  "isPublic": true
+ },
+ {
+  "_id": "q3",
+  "title": "蚯蚓箱可以放柑橘皮吗？",
+  "askerId": "m_daliu",
+  "asker": "示例·大刘",
+  "isPublic": true
+ }
+]

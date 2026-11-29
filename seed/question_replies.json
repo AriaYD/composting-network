@@ -1,0 +1,20 @@
+[
+ {
+  "_id": "qr1",
+  "questionId": "q1",
+  "byId": "m_zhou",
+  "by": "示例·老周",
+  "role": "host",
+  "text": "先补干料：抓两把木屑盖满，再把最上面一层翻松。酸味多半是太湿太实。",
+  "endorsed": true
+ },
+ {
+  "_id": "qr2",
+  "questionId": "q2",
+  "byId": "m_chen",
+  "by": "示例·陈姐",
+  "role": "expert",
+  "text": "大理冬天升温慢但不会停，堆体做大一点、盖好保温，周期拉长即可。",
+  "endorsed": false
+ }
+]

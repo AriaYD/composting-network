@@ -1,0 +1,22 @@
+[
+ {
+  "_id": "ja1",
+  "identity": "station",
+  "nickname": "示例·阿杨",
+  "area": "喜洲",
+  "contact_channel": "wechat",
+  "contact": "xizhou-ayang",
+  "note": "自家院子想设一个堆肥站",
+  "status": "handled"
+ },
+ {
+  "_id": "ja2",
+  "identity": "member",
+  "nickname": "示例·小罗",
+  "area": "下关",
+  "contact_channel": "email",
+  "contact": "xiaoluo@example.com",
+  "note": "住在下关，想就近参加投递",
+  "status": "pending"
+ }
+]

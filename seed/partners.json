@@ -1,0 +1,28 @@
+[
+ {
+  "_id": "pt_coffee",
+  "name": "示例·山丘咖啡",
+  "type": "partner",
+  "status": "running",
+  "area": "大理古城",
+  "lat": 25.695,
+  "lng": 100.162,
+  "hostId": "m_zhou",
+  "deliveries": 6,
+  "stdBuckets": 12,
+  "note": "咖啡渣按家用桶×2 折算，单列统计；店内设寄卖位"
+ },
+ {
+  "_id": "pt_carpenter",
+  "name": "示例·阿杨木工房",
+  "type": "partner",
+  "status": "preparing",
+  "area": "喜洲镇",
+  "lat": 25.849,
+  "lng": 100.141,
+  "hostId": "m_ayang",
+  "deliveries": 0,
+  "stdBuckets": 0,
+  "note": "覆盖料（原木木屑）供应伙伴，筹备中"
+ }
+]

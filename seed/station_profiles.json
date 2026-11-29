@@ -1,0 +1,163 @@
+[
+ {
+  "_id": "prof_xizhou",
+  "stationId": "st_xizhou",
+  "name": "示例·喜洲主站",
+  "area": "喜洲镇",
+  "status": "published",
+  "oneLine": "喜洲镇上的社区堆肥站，3 个坑整坑轮换，肥去旁边的菜地。",
+  "intro": "由主理人老周照看的院落堆肥站，服务周边居民与小商户。厨余在这里变成肥，回到菜地里去。",
+  "tags": [
+   "有菜地",
+   "可参观",
+   "可停车"
+  ],
+  "address": "喜洲镇示例巷 1 号",
+  "showAddress": false,
+  "contactPublic": "",
+  "showContact": false,
+  "coverFileId": "",
+  "guide": [
+   "导航搜「喜洲镇」往四方街方向",
+   "看到白族照壁后右转进巷",
+   "巷子尽头木门，门边挂「孢子生态社区 · 1号坑」木牌",
+   "进门左手边就是坑位与覆盖料角"
+  ],
+  "warning": "不要导航到后门，后门是邻居家。",
+  "openHours": "每天 08:00–19:00",
+  "extraReject": "带汤水的厨余请先沥干再带来",
+  "completeness": 100
+ },
+ {
+  "_id": "prof_gucheng",
+  "stationId": "st_gucheng",
+  "name": "示例·古城南门站",
+  "area": "大理古城",
+  "status": "published",
+  "oneLine": "古城南门内的单坑站，三段轮换。",
+  "intro": "城市里的微型堆肥站，服务南门周边居民与伙伴商户的咖啡渣。",
+  "tags": [
+   "近公交"
+  ],
+  "address": "",
+  "showAddress": false,
+  "contactPublic": "",
+  "showContact": false,
+  "coverFileId": "",
+  "guide": [
+   "导航搜大理古城南门",
+   "进南门后东侧第一条巷子走到头"
+  ],
+  "warning": "巷子窄，汽车进不来，请步行或骑行。",
+  "openHours": "每天 09:00–18:00",
+  "extraReject": "",
+  "completeness": 100
+ },
+ {
+  "_id": "prof_yinqiao",
+  "stationId": "st_yinqiao",
+  "name": "示例·银桥站",
+  "area": "银桥镇",
+  "status": "draft",
+  "oneLine": "",
+  "intro": "",
+  "tags": [],
+  "address": "",
+  "showAddress": false,
+  "contactPublic": "",
+  "showContact": false,
+  "coverFileId": "",
+  "guide": [],
+  "warning": "",
+  "openHours": "",
+  "extraReject": "",
+  "completeness": 33
+ },
+ {
+  "_id": "prof_caicun",
+  "stationId": "st_caicun",
+  "name": "示例·才村站",
+  "area": "才村",
+  "status": "draft",
+  "oneLine": "筹备中的海边站。",
+  "intro": "",
+  "tags": [],
+  "address": "",
+  "showAddress": false,
+  "contactPublic": "",
+  "showContact": false,
+  "coverFileId": "",
+  "guide": [],
+  "warning": "",
+  "openHours": "",
+  "extraReject": "",
+  "completeness": 50
+ },
+ {
+  "_id": "prof_coffee",
+  "stationId": "pt_coffee",
+  "name": "示例·山丘咖啡",
+  "area": "大理古城",
+  "status": "published",
+  "oneLine": "古城里的伙伴咖啡店，每日咖啡渣送到古城南门站。",
+  "intro": "伙伴商户示例：咖啡渣单独称桶记录，店内设有网络寄卖位。",
+  "tags": [
+   "有寄卖"
+  ],
+  "address": "",
+  "showAddress": false,
+  "contactPublic": "",
+  "showContact": false,
+  "coverFileId": "",
+  "guide": [
+   "导航搜大理古城南门",
+   "店在南门内东侧巷口"
+  ],
+  "warning": "",
+  "openHours": "09:00–21:00",
+  "extraReject": "",
+  "completeness": 100
+ },
+ {
+  "_id": "prof_carpenter",
+  "stationId": "pt_carpenter",
+  "name": "示例·阿杨木工房",
+  "area": "喜洲镇",
+  "status": "draft",
+  "oneLine": "覆盖料供应伙伴，筹备中。",
+  "intro": "",
+  "tags": [],
+  "address": "",
+  "showAddress": false,
+  "contactPublic": "",
+  "showContact": false,
+  "coverFileId": "",
+  "guide": [],
+  "warning": "",
+  "openHours": "",
+  "extraReject": "",
+  "completeness": 50
+ },
+ {
+  "_id": "prof_pending_demo",
+  "stationId": "st_yinqiao",
+  "name": "示例·银桥站（待审演示）",
+  "area": "银桥镇",
+  "status": "pending",
+  "oneLine": "演示用待审资料卡",
+  "intro": "",
+  "tags": [],
+  "address": "",
+  "showAddress": false,
+  "contactPublic": "",
+  "showContact": false,
+  "coverFileId": "",
+  "guide": [
+   "示例步"
+  ],
+  "warning": "",
+  "openHours": "全天",
+  "extraReject": "",
+  "completeness": 83
+ }
+]

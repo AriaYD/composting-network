@@ -1,0 +1,67 @@
+<view class="page" wx:if="{{member}}">
+  <view class="h-title">我的</view>
+  <view class="card" style="margin-top:16rpx">
+    <view class="row"><text class="h-sub">{{member.nickname}}</text><text class="muted">NFC 卡：已绑定（演示）</text></view>
+    <view class="row" style="margin-top:16rpx;text-align:center">
+      <view><view style="font-size:44rpx;font-weight:700">{{member.total}}</view><view class="muted">肥力总账</view></view>
+      <view><view style="font-size:44rpx;font-weight:700">{{member.round}}</view><view class="muted">本轮肥力</view></view>
+      <view><view style="font-size:44rpx;font-weight:700">{{member.d90}}</view><view class="muted">近 90 天</view></view>
+    </view>
+    <view class="muted" style="margin-top:10rpx">荣誉用梯队看（萌芽 / 扎根 / 成荫），不按总量排座次；种子按轮分配，看的是本轮占比。</view>
+    <button class="btn btn-ghost" style="margin-top:12rpx" bindtap="bindCard">绑定 / 换绑 NFC 成员卡</button>
+  </view>
+
+  <view class="card">
+    <view class="h-sub">徽章架</view>
+    <view wx:for="{{badges}}" wx:key="id" style="margin-top:16rpx">
+      <view class="row"><text>{{item.earned?'◉':'◎'}} {{item.name}}</text><text class="muted">{{item.current}}/{{item.target}}</text></view>
+      <view class="muted">{{item.desc}}</view>
+      <view class="progress" style="margin-top:6rpx"><view style="width:{{item.progress}}%"></view></view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="h-sub">我的记录</view>
+    <view wx:for="{{records}}" wx:key="_id" class="row" style="padding:10rpx 0"><text>{{item.text}}</text><text>+{{item.fertility}}</text></view>
+  </view>
+
+  <view class="card">
+    <view class="h-sub">名字可见性</view>
+    <view style="margin-top:12rpx">
+      <text class="chip {{vis==='public'?'on':''}}" bindtap="setVis" data-v="public">公开（昵称+次数）</text>
+      <text class="chip {{vis==='station'?'on':''}}" bindtap="setVis" data-v="station">仅本节点可见</text>
+      <text class="chip {{vis==='anonymous'?'on':''}}" bindtap="setVis" data-v="anonymous">匿名（一位邻居）</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="h-sub">身份切换（演示）</view>
+    <view style="margin-top:12rpx">
+      <text class="chip {{role==='member'?'on':''}}" bindtap="setRole" data-r="member">成员</text>
+      <text class="chip {{role==='host'?'on':''}}" bindtap="setRole" data-r="host">主理人</text>
+      <text class="chip {{role==='expert'?'on':''}}" bindtap="setRole" data-r="expert">专家</text>
+      <text class="chip {{role==='admin'?'on':''}}" bindtap="setRole" data-r="admin">管理员</text>
+    </view>
+    <view wx:if="{{wb && role==='admin'}}" style="margin-top:10rpx">
+      <view class="muted">管理员待办：加入申请 {{wb.counts.applications||0}} · 留言待审 {{wb.counts.comments||0}} · 问答待答 {{wb.counts.questions||0}} · 站点资料待审 {{wb.counts.profiles||0}}</view>
+      <button class="btn btn-primary" style="margin-top:12rpx" bindtap="goReview">打开审核台（申请处理 / 资料审核）</button>
+      <button class="btn btn-ghost" style="margin-top:12rpx" bindtap="goEdit">站点资料管理</button>
+    </view>
+    <view wx:if="{{wb && role==='host'}}" style="margin-top:10rpx">
+      <view class="muted">主理人待办：本站事项 {{wb.counts.station||0}} 件（记录确认、公告报名确认）</view>
+      <button class="btn btn-ghost" style="margin-top:12rpx" bindtap="goEdit">编辑本站资料卡</button>
+    </view>
+    <view wx:if="{{wb && role==='expert'}}" style="margin-top:10rpx">
+      <view class="muted">专家待办：待检测 {{wb.counts.tests||0}} · 问答待答 {{wb.counts.questions||0}}（在技术支持页录入检测、认可回答）</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="h-sub">后续开放</view>
+    <view class="seg-list" style="margin-top:12rpx">
+      <view class="seg locked" bindtap="locked" data-msg="种子未开放：等有真实可兑换产出、并公示发行与分配规则后再开放。本期只记账，不发行。"><view class="row"><text>种子（流通积分）</text><text class="tag tag-lock">未开放</text></view></view>
+      <view class="seg locked" bindtap="locked" data-msg="论坛未开放：个人主体小程序不能开论坛类目，先用公开问答区与留言（先审后发）代替；等法律主体与内容安全接入齐备再评估。"><view class="row"><text>论坛</text><text class="tag tag-lock">未开放</text></view></view>
+      <view class="seg locked" bindtap="locked" data-msg="伙伴自助后台未开放：伙伴数量与数据量还小，先由主理人代为录入；需要自助时再开放。"><view class="row"><text>伙伴自助后台</text><text class="tag tag-lock">未开放</text></view></view>
+    </view>
+  </view>
+</view>

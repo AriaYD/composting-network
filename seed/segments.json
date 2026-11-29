@@ -1,0 +1,38 @@
+[
+ {
+  "_id": "seg_xz_1",
+  "pitId": "pit_xz_1",
+  "name": "整坑",
+  "role": "harvest"
+ },
+ {
+  "_id": "seg_xz_2",
+  "pitId": "pit_xz_2",
+  "name": "整坑",
+  "role": "sealed"
+ },
+ {
+  "_id": "seg_xz_3",
+  "pitId": "pit_xz_3",
+  "name": "整坑",
+  "role": "fill"
+ },
+ {
+  "_id": "seg_gc_e",
+  "pitId": "pit_gc_1",
+  "name": "东段",
+  "role": "fill"
+ },
+ {
+  "_id": "seg_gc_m",
+  "pitId": "pit_gc_1",
+  "name": "中段",
+  "role": "sealed"
+ },
+ {
+  "_id": "seg_gc_w",
+  "pitId": "pit_gc_1",
+  "name": "西段",
+  "role": "harvest"
+ }
+]

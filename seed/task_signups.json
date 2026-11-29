@@ -1,0 +1,23 @@
+[
+ {
+  "_id": "ts1",
+  "taskId": "t1",
+  "memberId": "m_xiaoman",
+  "nickname": "示例·小满",
+  "status": "signed"
+ },
+ {
+  "_id": "ts2",
+  "taskId": "t1",
+  "memberId": "m_nana",
+  "nickname": "示例·娜娜",
+  "status": "signed"
+ },
+ {
+  "_id": "ts3",
+  "taskId": "t2",
+  "memberId": "m_ayang",
+  "nickname": "示例·阿杨",
+  "status": "confirmed"
+ }
+]

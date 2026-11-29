@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="h-title">一桶厨余的旅程</view>
+  <view class="muted" style="margin:10rpx 0 18rpx;line-height:1.6">你送来的一桶厨余，进了某一轮，在坑里慢慢变成肥，去到一块地，种出东西——这条线，就是这个网络的故事。</view>
+  <view wx:if="{{round}}" class="card">
+    <view class="h-sub">{{round.title}}</view>
+    <view style="margin-top:10rpx;line-height:1.7">{{round.story}}</view>
+    <view style="margin-top:14rpx">
+      <view wx:for="{{events}}" wx:key="_id" style="margin-top:10rpx"><text class="tag tag-run">{{item.type}}</text><text class="muted">{{item.date}}</text><view>{{item.text}}</view></view>
+    </view>
+    <view wx:for="{{tests}}" wx:key="_id" style="margin-top:12rpx" class="muted">{{item.date}} 检测：{{item.result}} <text wx:if="{{item.pass}}" class="tag tag-run">检测达标</text></view>
+  </view>
+
+  <view class="card">
+    <view class="h-sub">留言</view>
+    <view wx:for="{{comments}}" wx:key="_id" style="margin-top:12rpx"><text style="font-weight:600">{{item.nickname}}：</text>{{item.text}}</view>
+    <input class="input" style="margin-top:16rpx" placeholder="写一句留言（先审后发）" value="{{commentText}}" bindinput="onComment" />
+    <button class="btn btn-ghost" bindtap="sendComment">提交留言</button>
+  </view>
+
+  <view wx:if="{{honors}}" class="card">
+    <view class="h-sub">全网荣誉榜</view>
+    <view class="muted" style="margin:8rpx 0">荣誉只做站内展示，不做全网排行。</view>
+    <view class="label">个人（按肥力）</view>
+    <view wx:for="{{honors.persons}}" wx:key="name" class="row" style="padding:8rpx 0"><text>{{item.name}}</text><text>{{item.total}} 肥力</text></view>
+    <view class="label">伙伴（单列）</view>
+    <view wx:for="{{honors.partners}}" wx:key="name" class="row" style="padding:8rpx 0"><text>{{item.name}}</text><text>{{item.deliveries}} 次 · {{item.stdBuckets}} 标准桶</text></view>
+  </view>
+  <button class="btn btn-primary" bindtap="goRecord">我也记一笔</button>
+</view>

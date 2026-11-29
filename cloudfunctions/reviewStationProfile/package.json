@@ -1,0 +1,9 @@
+{
+  "name": "reviewStationProfile",
+  "version": "1.0.0",
+  "description": "孢子生态社区云函数 reviewStationProfile",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "_id": "tr1",
+  "roundId": "r_xz_1",
+  "byId": "m_chen",
+  "by": "示例·陈姐",
+  "date": "2026-10-26",
+  "temperature": "38°C",
+  "moisture": "适中",
+  "ph": "7.0",
+  "result": "已腐熟",
+  "pass": true
+ },
+ {
+  "_id": "tr2",
+  "roundId": "r_xz_2",
+  "byId": "m_chen",
+  "by": "示例·陈姐",
+  "date": "2026-11-03",
+  "temperature": "55°C",
+  "moisture": "适中",
+  "ph": "",
+  "result": "升温期正常",
+  "pass": true
+ },
+ {
+  "_id": "tr3",
+  "roundId": "r_xz_3",
+  "byId": "m_zhou",
+  "by": "示例·老周",
+  "date": "2026-11-12",
+  "temperature": "",
+  "moisture": "",
+  "ph": "",
+  "result": "刚开轮，记录基线",
+  "pass": false
+ }
+]

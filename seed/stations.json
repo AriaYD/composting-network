@@ -1,0 +1,42 @@
+[
+ {
+  "_id": "st_xizhou",
+  "name": "示例·喜洲主站",
+  "type": "station",
+  "status": "running",
+  "area": "喜洲镇",
+  "lat": 25.854,
+  "lng": 100.128,
+  "hostId": "m_zhou"
+ },
+ {
+  "_id": "st_gucheng",
+  "name": "示例·古城南门站",
+  "type": "station",
+  "status": "running",
+  "area": "大理古城",
+  "lat": 25.687,
+  "lng": 100.157,
+  "hostId": "m_chen"
+ },
+ {
+  "_id": "st_yinqiao",
+  "name": "示例·银桥站",
+  "type": "station",
+  "status": "running",
+  "area": "银桥镇",
+  "lat": 25.763,
+  "lng": 100.128,
+  "hostId": "m_chen"
+ },
+ {
+  "_id": "st_caicun",
+  "name": "示例·才村站",
+  "type": "station",
+  "status": "preparing",
+  "area": "才村",
+  "lat": 25.717,
+  "lng": 100.197,
+  "hostId": "m_zhou"
+ }
+]

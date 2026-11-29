@@ -1,0 +1,36 @@
+<view class="page">
+  <view class="h-title">技术支持</view>
+  <view class="card" style="margin-top:16rpx"><text style="font-weight:600">堆肥医生 · 示例·陈姐</text><text class="muted">（专业农人 / 堆肥专家）拍下坑的照片、说清症状，就能问诊；好回答会被沉淀进科普卡。</text></view>
+  <view>
+    <text class="chip {{tab==='kepu'?'on':''}}" bindtap="setTab" data-t="kepu">科普</text>
+    <text class="chip {{tab==='fangshi'?'on':''}}" bindtap="setTab" data-t="fangshi">方式</text>
+    <text class="chip {{tab==='wenda'?'on':''}}" bindtap="setTab" data-t="wenda">问答</text>
+    <text class="chip {{tab==='jiance'?'on':''}}" bindtap="setTab" data-t="jiance">检测</text>
+  </view>
+
+  <view wx:if="{{tab==='kepu'}}">
+    <view wx:for="{{cards}}" wx:key="_id" class="card"><view class="h-sub" style="font-size:30rpx">{{item.title}}</view><view class="muted">知识卡 · 内容由专家签发口径</view></view>
+  </view>
+  <view wx:if="{{tab==='fangshi'}}">
+    <view wx:for="{{methods}}" wx:key="_id" class="card"><view class="h-sub" style="font-size:30rpx">{{item.title}}</view><view class="muted" style="margin-top:6rpx;line-height:1.6">{{item.note}}</view><view class="tag tag-lock" style="margin-top:8rpx">内容待专家审核</view></view>
+  </view>
+  <view wx:if="{{tab==='wenda'}}">
+    <view class="notice">这里是公开问答区（不是论坛）：问题默认公开，可追问；主理人可先答并标注「主理人经验」，专家可认可好答案。</view>
+    <view wx:for="{{questions}}" wx:key="_id" class="card">
+      <view style="font-weight:600">{{item.title}}</view><view class="muted">{{item.asker}} 提问</view>
+      <view wx:for="{{item.answers}}" wx:key="by" style="margin-top:10rpx">
+        <text class="tag {{item.role==='expert'?'tag-run':'tag-harvest'}}">{{item.role==='expert'?'专家':'主理人经验'}}</text>{{item.by}}：{{item.text}}
+        <text wx:if="{{item.endorsed}}" class="tag tag-run">专家认可</text>
+      </view>
+      <view wx:if="{{!item.answers.length}}" class="muted" style="margin-top:8rpx">还没有回答，来答第一句。</view>
+    </view>
+    <input class="input" placeholder="把你的问题写下来（可附照片说明）" value="{{qText}}" bindinput="onQ" />
+    <button class="btn btn-primary" bindtap="ask">提交问题</button>
+  </view>
+  <view wx:if="{{tab==='jiance'}}">
+    <view wx:for="{{tests}}" wx:key="_id" class="card">
+      <view class="row"><text style="font-weight:600">{{item.roundTitle}}</text><text wx:if="{{item.pass}}" class="tag tag-run">检测达标</text></view>
+      <view class="muted" style="margin-top:6rpx">{{item.date}} · {{item.by}} · {{item.result}}</view>
+    </view>
+  </view>
+</view>

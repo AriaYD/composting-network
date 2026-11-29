@@ -1,0 +1,53 @@
+<view class="page">
+  <view class="h-title">站点资料管理</view>
+  <view class="muted" style="margin:10rpx 0 16rpx">一个站一张资料卡：前台的介绍、图片与指引都从这里来。管理员管全部，主理人只管本站。</view>
+  <view><text wx:for="{{targets}}" wx:key="_id" class="chip {{targetId===item._id?'on':''}}" bindtap="pickTarget" data-id="{{item._id}}">{{item.name}}</text></view>
+
+  <view class="card">
+    <view class="row"><text class="h-sub">资料完整度 {{completeness}}%</text><text class="muted">必填六项</text></view>
+    <view class="progress" style="margin-top:10rpx"><view style="width:{{completeness}}%"></view></view>
+  </view>
+
+  <view class="card">
+    <view class="h-sub">基础信息</view>
+    <view class="label">站名</view><input class="input" value="{{form.name}}" data-k="name" bindinput="setF" />
+    <view class="label">所在区域</view><input class="input" value="{{form.area}}" data-k="area" bindinput="setF" />
+    <view class="row" style="margin-top:8rpx"><text>精确地址对前台公开</text><switch checked="{{form.showAddress}}" data-k="showAddress" bindchange="setSwitch" /></view>
+    <view class="row" style="margin-top:8rpx"><text>联系方式对前台公开</text><switch checked="{{form.showContact}}" data-k="showContact" bindchange="setSwitch" /></view>
+  </view>
+
+  <view class="card">
+    <view class="h-sub">介绍</view>
+    <view class="label">一句话介绍（地图卡与列表用）</view><input class="input" value="{{form.oneLine}}" data-k="oneLine" bindinput="setF" />
+    <view class="label">详细介绍</view><textarea class="input" style="height:150rpx" value="{{form.intro}}" data-k="intro" bindinput="setF" />
+    <view class="label">亮点标签（固定选项）</view>
+    <view><text wx:for="{{tagsAll}}" wx:key="*this" class="chip {{form.tags.indexOf(item)>=0?'on':''}}" bindtap="toggleTag" data-t="{{item}}">{{item}}</text></view>
+  </view>
+
+  <view class="card">
+    <view class="h-sub">图片</view>
+    <view wx:for="{{images}}" wx:key="text" class="row" style="padding:10rpx 0">
+      <text>{{item.text}}（{{item.type}}）</text>
+      <view><text class="chip" bindtap="setCover">设封面</text><text class="chip" bindtap="delImage" data-i="{{index}}">删除</text></view>
+    </view>
+    <button class="btn btn-ghost" bindtap="addImage">＋ 添加图片（上传到云存储 / 占位）</button>
+  </view>
+
+  <view class="card">
+    <view class="h-sub">到达指引（一步一行）</view>
+    <textarea class="input" style="height:190rpx" value="{{form.guideText}}" data-k="guideText" bindinput="setF" placeholder="导航搜……\n看到……后……\n最后一段路……" />
+    <view class="label">容易走错的提醒</view><input class="input" value="{{form.warning}}" data-k="warning" bindinput="setF" />
+  </view>
+
+  <view class="card">
+    <view class="h-sub">投递规则</view>
+    <view class="label">开放时间</view><input class="input" value="{{form.openHours}}" data-k="openHours" bindinput="setF" />
+    <view class="label">全网黑名单（锁定，不可删减）</view>
+    <view><text wx:for="{{blacklist}}" wx:key="*this" class="chip lock">{{item}}</text></view>
+    <view class="label">本站补充不可收</view><input class="input" value="{{form.extraReject}}" data-k="extraReject" bindinput="setF" />
+  </view>
+
+  <button class="btn btn-ghost" bindtap="save">保存草稿</button>
+  <button class="btn btn-ghost" style="margin-top:14rpx" bindtap="preview">预览前台效果</button>
+  <button class="btn btn-primary" style="margin-top:14rpx" bindtap="submit">提交审核</button>
+</view>

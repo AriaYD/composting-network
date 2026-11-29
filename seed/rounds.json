@@ -1,0 +1,42 @@
+[
+ {
+  "_id": "r_xz_1",
+  "pitId": "pit_xz_1",
+  "segmentId": "seg_xz_1",
+  "title": "第1轮 · 土豆轮",
+  "status": "harvesting",
+  "pendingTest": false,
+  "story": "这一轮的肥去了主站旁的菜地，种出的土豆在收获日分给了贡献者试吃。",
+  "createdAt": "2026-09-06"
+ },
+ {
+  "_id": "r_xz_2",
+  "pitId": "pit_xz_2",
+  "segmentId": "seg_xz_2",
+  "title": "第2轮",
+  "status": "fermenting",
+  "pendingTest": false,
+  "story": "",
+  "createdAt": "2026-10-19"
+ },
+ {
+  "_id": "r_xz_3",
+  "pitId": "pit_xz_3",
+  "segmentId": "seg_xz_3",
+  "title": "第3轮",
+  "status": "filling",
+  "pendingTest": true,
+  "story": "",
+  "createdAt": "2026-11-11"
+ },
+ {
+  "_id": "r_gc_1",
+  "pitId": "pit_gc_1",
+  "segmentId": "seg_gc_e",
+  "title": "第1轮",
+  "status": "filling",
+  "pendingTest": false,
+  "story": "",
+  "createdAt": "2026-10-28"
+ }
+]

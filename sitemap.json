@@ -1,0 +1,9 @@
+{
+  "desc": "孢子生态社区 sitemap",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+<view class="page">
+  <view class="h-title">申请加入</view>
+  <block wx:if="{{done}}">
+    <view class="card" style="margin-top:20rpx;text-align:center;padding:48rpx 24rpx">
+      <view style="font-size:56rpx">✿</view>
+      <view class="h-sub" style="margin-top:12rpx">申请已收到，我们会联系你</view>
+      <view class="muted" style="margin-top:10rpx">我们会通过你留的{{channel==='email'?'邮箱':(channel==='wechat'?'微信':'手机号')}}联系你，请留意。</view>
+    </view>
+  </block>
+  <block wx:elif="{{step===1}}">
+    <view class="muted" style="margin:12rpx 0 18rpx">先选你想以什么身份加入：</view>
+    <view class="card" bindtap="pick" data-id="station"><view class="h-sub" style="font-size:32rpx">想成为堆肥站 {{identity==='station'?'✓':''}}</view><view class="muted">条件：有场地和主理人，认同接收条件与记录规矩；从单坑起步也可以。</view></view>
+    <view class="card" bindtap="pick" data-id="partner"><view class="h-sub" style="font-size:32rpx">想成为伙伴商户 {{identity==='partner'?'✓':''}}</view><view class="muted">条件：从两周试运行开始，物料质量责任先说清；回流是优先购买、伙伴价与寄卖，不是免费拿菜。</view></view>
+    <view class="card" bindtap="pick" data-id="member"><view class="h-sub" style="font-size:32rpx">想成为参与成员 {{identity==='member'?'✓':''}}</view><view class="muted">就近找一个站，按接收条件投递，倒料 + 盖木屑即可。</view></view>
+    <button class="btn btn-primary" bindtap="next">下一步</button>
+  </block>
+  <block wx:else>
+    <view class="label">称呼（昵称即可）</view>
+    <input class="input" placeholder="比如：小罗" value="{{nickname}}" data-k="nickname" bindinput="setF" />
+    <view class="label">所在区域</view>
+    <input class="input" placeholder="比如：喜洲 / 古城 / 下关" value="{{area}}" data-k="area" bindinput="setF" />
+    <view class="label">联系方式（选一种，方便我们联系你）</view>
+    <view>
+      <text class="chip {{channel==='phone'?'on':''}}" bindtap="setChannel" data-c="phone">手机号</text>
+      <text class="chip {{channel==='wechat'?'on':''}}" bindtap="setChannel" data-c="wechat">微信</text>
+      <text class="chip {{channel==='email'?'on':''}}" bindtap="setChannel" data-c="email">邮箱</text>
+    </view>
+    <input class="input" placeholder="{{channel==='email'?'name@example.com':(channel==='wechat'?'微信号':'11 位手机号')}}" value="{{contact}}" data-k="contact" bindinput="setF" />
+    <view class="label">一句话说明</view>
+    <input class="input" placeholder="简单说说你的情况" value="{{note}}" data-k="note" bindinput="setF" />
+    <view wx:if="{{err}}" style="color:#B4653A;margin-bottom:12rpx">{{err}}</view>
+    <button class="btn btn-primary" bindtap="submit">提交申请</button>
+  </block>
+</view>

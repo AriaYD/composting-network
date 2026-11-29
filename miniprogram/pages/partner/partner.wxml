@@ -1,0 +1,17 @@
+<view class="page" wx:if="{{partner}}">
+  <view class="h-title">{{partner.name}}</view>
+  <view style="margin:12rpx 0"><text class="tag tag-run">伙伴商户</text><text class="muted">{{partner.area}}</text></view>
+  <view class="card">
+    <view class="h-sub">它为网络做的事</view>
+    <view style="margin-top:10rpx;line-height:1.7">{{partner.note}}</view>
+    <view class="row" style="margin-top:16rpx;text-align:center">
+      <view><view style="font-size:40rpx;font-weight:700">{{partner.deliveries}}</view><view class="muted">投递次数</view></view>
+      <view><view style="font-size:40rpx;font-weight:700">{{partner.stdBuckets}}</view><view class="muted">标准桶（单列）</view></view>
+      <view><view style="font-size:40rpx;font-weight:700">1</view><view class="muted">寄卖位</view></view>
+    </view>
+    <view class="muted" style="margin-top:10rpx">伙伴的贡献单独统计，不和个人肥力混排；可见度跟着贡献走，不是广告位。产出的菜优先购买、伙伴价、店内寄卖——菜是种菜人的，要卖钱过日子，不做免费回流。</view>
+  </view>
+  <view wx:if="{{profile}}" class="card"><view class="h-sub">介绍与指引</view><view style="margin-top:8rpx">{{profile.oneLine}}</view>
+    <view wx:for="{{profile.guide}}" wx:key="*this" style="margin-top:6rpx">{{index+1}}. {{item}}</view></view>
+  <button class="btn btn-primary" bindtap="goApply">我也想成为伙伴商户</button>
+</view>

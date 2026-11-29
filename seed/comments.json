@@ -1,0 +1,26 @@
+[
+ {
+  "_id": "c_a1",
+  "target": "story",
+  "memberId": "m_xiaoman",
+  "nickname": "示例·小满",
+  "text": "我投的那桶也在这一轮里，看到去向很开心",
+  "status": "approved"
+ },
+ {
+  "_id": "c_a2",
+  "target": "story",
+  "memberId": "m_daliu",
+  "nickname": "一位邻居",
+  "text": "跟着指引一次就找到了坑",
+  "status": "approved"
+ },
+ {
+  "_id": "c_p1",
+  "target": "story",
+  "memberId": "m_xiaolin",
+  "nickname": "示例·小林",
+  "text": "上次的土豆真好吃",
+  "status": "pending"
+ }
+]

@@ -1,0 +1,9 @@
+{
+  "name": "getStoryData",
+  "version": "1.0.0",
+  "description": "孢子生态社区云函数 getStoryData",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,46 @@
+[
+ {
+  "_id": "img1",
+  "profileId": "prof_xizhou",
+  "stationId": "st_xizhou",
+  "fileId": "",
+  "url": "",
+  "type": "cover",
+  "caption": "封面占位：主站院门",
+  "sort": 0,
+  "placeholder": true
+ },
+ {
+  "_id": "img2",
+  "profileId": "prof_xizhou",
+  "stationId": "st_xizhou",
+  "fileId": "",
+  "url": "",
+  "type": "环境",
+  "caption": "环境占位：院子全景",
+  "sort": 1,
+  "placeholder": true
+ },
+ {
+  "_id": "img3",
+  "profileId": "prof_xizhou",
+  "stationId": "st_xizhou",
+  "fileId": "",
+  "url": "",
+  "type": "坑位",
+  "caption": "坑位占位：1号坑木牌",
+  "sort": 2,
+  "placeholder": true
+ },
+ {
+  "_id": "img4",
+  "profileId": "prof_coffee",
+  "stationId": "pt_coffee",
+  "fileId": "",
+  "url": "",
+  "type": "cover",
+  "caption": "封面占位：咖啡店门头",
+  "sort": 0,
+  "placeholder": true
+ }
+]

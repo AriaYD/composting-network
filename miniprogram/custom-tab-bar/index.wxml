@@ -1,0 +1,8 @@
+<view class="tabbar">
+  <view class="tab" bindtap="goTab" data-path="pages/map/map"><text class="ico">◎</text><text>地图</text></view>
+  <view class="tab" bindtap="goTab" data-path="pages/story/story"><text class="ico">◉</text><text>故事</text></view>
+  <view class="center" bindtap="goRecord"><view class="center-btn">＋</view><text>记一笔</text></view>
+  <view class="tab" bindtap="goTab" data-path="pages/support/support"><text class="ico">✿</text><text>技术支持</text></view>
+  <view class="tab" bindtap="goTab" data-path="pages/mine/mine"><text class="ico">❀</text><text>我的</text></view>
+</view>
+<!-- 图标为占位字符（年轮/孢子点意象），正式版替换为手绘线条 SVG 图标 -->
