@@ -1,0 +1,9 @@
+node_modules
+**/node_modules
+data
+web/dist
+.env
+.git
+design
+miniprogram
+docs

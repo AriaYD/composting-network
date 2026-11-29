@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>社区 · 任务</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+body{margin:0}
+a{color:#2E4B34;text-decoration:none}a:hover{color:#23231F}
+.ph{width:390px;box-sizing:border-box;background:#FAF9F6;color:#23231F;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;position:relative;overflow:hidden}
+.nav{height:44px;display:flex;align-items:center;justify-content:center;position:relative;font-size:16px;font-weight:600}
+.nav .cap{position:absolute;right:8px;top:7px;width:80px;height:30px;border:1px solid #E6E3DA;border-radius:16px;display:flex;align-items:center;justify-content:space-around;font-size:13px;background:#fff;color:#23231F}
+.pg{padding:15px 15px 90px}
+.ht{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:23px;font-weight:600;line-height:1.3;margin:0}
+.hs{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:16.5px;font-weight:600}
+.mu{color:#8FA08A;font-size:13.5px;line-height:1.55}
+.card{display:block;background:#fff;border:1px solid #E6E3DA;border-radius:8px;padding:12px;margin-bottom:10px;color:#23231F}
+.chip{display:inline-block;padding:5px 13px;border-radius:999px;border:1px solid #E6E3DA;background:#fff;margin:0 6px 6px 0;font-size:14.5px;color:#23231F}
+.chip.on{background:#2E4B34;color:#fff;border-color:#2E4B34}
+.seg{display:flex;background:#EFEDE6;border-radius:8px;padding:3px;margin:4px 0 12px}
+.seg button{flex:1;border:0;background:transparent;font-family:inherit;font-size:14px;color:#5c6656;height:32px;border-radius:6px;cursor:pointer}
+.seg button.on{background:#fff;color:#23231F;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11.5px;margin-right:4px}
+.t-p{background:#E7EFE4;color:#2E4B34}.t-s{background:#F7ECD2;color:#8a6a14}.t-r{background:#F3E3D7;color:#B4653A}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.take{height:34px;padding:0 14px;border-radius:17px;border:1px solid #2E4B34;background:#2E4B34;color:#fff;font-size:14px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.take.done{background:#fff;color:#2E4B34}
+.take.full{background:#EDEBE4;border-color:#EDEBE4;color:#8FA08A;cursor:default}
+.fab{position:absolute;right:16px;bottom:78px;height:46px;padding:0 18px;border-radius:23px;background:#B4653A;color:#fff;font-size:15.5px;font-weight:600;display:flex;align-items:center;box-shadow:0 4px 12px rgba(180,101,58,.35)}
+.fab:hover{color:#fff}
+.tab{position:absolute;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:1px solid #E6E3DA;display:flex;align-items:flex-start;padding-top:5px}
+.tab a{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:#5c6656}
+.tab .ico{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;margin-bottom:2px}
+.tab a.on{color:#2E4B34;font-weight:600}
+.tab .ctr{margin-top:-23px;color:#2E4B34}
+.tab .cb{width:50px;height:50px;border-radius:50%;background:#2E4B34;color:#fff;font-size:29px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 9px rgba(46,75,52,.35);border:3px solid #FAF9F6}
+.tab .cb .ico{font-size:30px;margin:0;color:#fff}
+.user{display:inline-flex;align-items:center;gap:6px;color:#23231F;vertical-align:middle}
+.user:hover{color:#2E4B34}
+.user:hover .nm-u{text-decoration:underline}
+.uav{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:600;flex:none}
+</style>
+</helmet>
+<div class="ph" style="height: 1000px">
+  <div class="nav">孢子堆肥网络<span class="cap">··· ◯</span></div>
+  <div class="pg">
+    <h1 class="ht">社区</h1>
+    <div style="margin-top: 8px">
+      <a class="chip" href="Support.dc.html">科普</a><a class="chip" href="SupportEvents.dc.html">活动</a><a class="chip on" href="SupportTasks.dc.html">任务</a><a class="chip" href="SupportQA.dc.html">问答</a>
+    </div>
+    <div class="seg" role="tablist">
+      <sc-for list="{{ segs }}" as="s" hint-placeholder-count="3">
+        <button class="{{ s.cls }}" role="tab" onClick="{{ s.pick }}">{{ s.name }}</button>
+      </sc-for>
+    </div>
+    <sc-for list="{{ list }}" as="t" hint-placeholder-count="4">
+      <div class="card">
+        <div class="row" style="align-items: flex-start"><span class="hs">{{ t.title }}</span><span class="tag t-r" style="white-space: nowrap">{{ t.reward }}</span></div>
+        <div class="mu" style="margin-top: 3px">{{ t.place }} · {{ t.when }}</div>
+        <div style="margin-top: 5px; font-size: 14px; line-height: 1.55">{{ t.desc }}</div>
+        <div class="row" style="margin-top: 9px">
+          <span style="font-size: 13.5px"><a class="user" href="UserProfile.dc.html"><span class="uav" style="{{ t.avBg }}">{{ t.av }}</span><span class="nm-u">{{ t.by }}</span></a> <span class="{{ t.whoCls }}">{{ t.who }}</span><span class="mu">已领 {{ t.got }}/{{ t.need }}</span></span>
+          <button class="{{ t.btnCls }}" onClick="{{ t.toggle }}">{{ t.btn }}</button>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <a class="fab" href="TaskPublish.dc.html">＋ 发布任务</a>
+  <nav class="tab">
+    <a href="Main.dc.html"><span class="ico" aria-hidden="true">map</span>地图</a>
+    <a href="Feed.dc.html"><span class="ico" aria-hidden="true">filter_vintage</span>动态</a>
+    <a href="Login.dc.html" class="ctr"><span class="cb"><span class="ico" aria-hidden="true">add</span></span>记一笔</a>
+    <a href="Support.dc.html" class="on" aria-current="page"><span class="ico" aria-hidden="true">groups</span>社区</a>
+    <a href="Mine.dc.html"><span class="ico" aria-hidden="true">person</span>我的</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'all', mine: {} }; }
+  renderVals() {
+    const all = [
+      { id: 1, title: '每周三帮忙收咖啡渣', reward: '伙伴价 8 折', place: '示例·山丘咖啡 → 古城南门站', when: '每周三 18:00', desc: '从店里把两桶咖啡渣送到南门站，倒料盖木屑。', who: '商户', by: '示例·山丘咖啡', got: 1, need: 2 },
+      { id: 2, title: '周末翻堆帮手', reward: '肥力 +3', place: '示例·喜洲主站', when: '12-06 周六 09:00', desc: '一起翻堆、测温，主理人现场带，自备手套。', who: '个人', by: '示例·老周', got: 3, need: 4 },
+      { id: 3, title: '覆盖料木屑搬运', reward: '寄卖位 1 周', place: '示例·阿杨木工房 → 才村站', when: '12-09 前', desc: '木工房攒了 6 袋木屑，需要有车的邻居帮忙运到才村站。', who: '商户', by: '示例·阿杨木工房', got: 0, need: 1 },
+      { id: 4, title: '收获日试吃摊志愿者', reward: '肥力 +2', place: '示例·银桥站', when: '12-14 周日 下午', desc: '帮忙摆摊、登记贡献者领取，讲讲这一轮的肥去了哪里。', who: '个人', by: '示例·小林', got: 5, need: 5 }
+    ];
+    const PAL = ['#2E4B34', '#B4653A', '#5f7f86', '#8a6a14', '#6b7d4f', '#7a4f6d'];
+    const avOf = (n) => { const c = n.replace('示例·', '').slice(0, 1); return { av: c, avBg: 'background:' + PAL[c.charCodeAt(0) % PAL.length] }; };
+    const f = this.state.f, mine = this.state.mine;
+    const list = all.filter((t) => f === 'all' || (f === 'person' ? t.who === '个人' : t.who === '商户')).map((t) => {
+      const taken = !!mine[t.id];
+      const got = t.got + (taken ? 1 : 0);
+      const full = !taken && got >= t.need;
+      return { ...t, got, full,
+        whoCls: t.who === '商户' ? 'tag t-s' : 'tag t-p', ...avOf(t.by),
+        btn: taken ? '已领取' : full ? '已满员' : '领取',
+        btnCls: taken ? "take done" : full ? "take full" : "take",
+        toggle: () => full ? null : this.setState({ mine: { ...mine, [t.id]: !taken } }) };
+    });
+    return {
+      segs: [{ k: 'all', name: '全部' }, { k: 'person', name: '个人发布' }, { k: 'shop', name: '商户发布' }].map((s) => ({ name: s.name, cls: s.k === f ? 'on' : '', pick: () => this.setState({ f: s.k }) })),
+      list
+    };
+  }
+}
+</script>
+</body>
+</html>

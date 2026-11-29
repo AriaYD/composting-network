@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>孢子堆肥网络 · 个人主页</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9F6;color:#23231F;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.5}
+a{color:#2E4B34;text-decoration:none}
+button{font-family:inherit}
+.ms{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;font-size:20px;vertical-align:middle}
+.serif{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-weight:600}
+.top{position:sticky;top:0;z-index:30;height:64px;background:#fff;border-bottom:1px solid #E6E3DA}
+.top .in{max-width:1280px;margin:0 auto;height:100%;display:flex;align-items:center;gap:36px;padding:0 32px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Noto Serif SC","Songti SC",serif;font-size:19px;font-weight:600;color:#23231F;white-space:nowrap}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:#2E4B34;color:#fff;display:flex;align-items:center;justify-content:center}
+.mainnav{display:flex;gap:4px}
+.mainnav a{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:8px;color:#5c6656}
+.mainnav a:hover{background:#F3F5F1;color:#23231F}
+.mainnav a.on{background:#EFF4EC;color:#2E4B34;font-weight:600}
+.act{margin-left:auto;display:flex;align-items:center;gap:16px}
+.rec{display:flex;align-items:center;gap:4px;height:40px;padding:0 18px 0 14px;border-radius:20px;background:#2E4B34;color:#fff;font-weight:600}
+.rec:hover{background:#25402b;color:#fff}
+.me{display:flex;align-items:center;gap:8px;color:#23231F;padding:4px 10px 4px 4px;border-radius:22px}
+.me:hover{background:#F3F5F1;color:#23231F}
+.av{width:34px;height:34px;border-radius:50%;background:#2E4B34;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:none}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 32px 56px}
+.card{background:#fff;border:1px solid #E6E3DA;border-radius:12px;padding:18px}
+.h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:28px;font-weight:600;margin:0;line-height:1.3}
+.h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:18px;font-weight:600;margin:0}
+.mu{color:#8FA08A;font-size:13.5px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 14px;border-radius:17px;border:1px solid #E6E3DA;background:#fff;color:#23231F;font-size:14.5px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:#2E4B34}
+.chip.on{background:#2E4B34;border-color:#2E4B34;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 20px;border-radius:8px;font-size:15.5px;cursor:pointer;border:0;white-space:nowrap}
+.bp{background:#2E4B34;color:#fff}.bp:hover{background:#25402b;color:#fff}
+.bg{background:#fff;color:#2E4B34;border:1px solid #2E4B34}.bg:hover{background:#F3F5F1}
+.tag{display:inline-block;padding:1px 8px;border-radius:4px;font-size:12px;white-space:nowrap}
+.t-run{background:#E7EFE4;color:#2E4B34}.t-prep{background:#F7ECD2;color:#8a6a14}.t-o{background:#F3E3D7;color:#B4653A}
+.seg{display:inline-flex;background:#EFEDE6;border-radius:9px;padding:3px}
+.seg button{border:0;background:transparent;font-size:14.5px;color:#5c6656;height:34px;padding:0 16px;border-radius:7px;cursor:pointer}
+.seg button.on{background:#fff;color:#23231F;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.user{display:inline-flex;align-items:center;gap:7px;color:#23231F}
+.user:hover{color:#2E4B34}.user:hover .un{text-decoration:underline}
+.uav{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:600;flex:none}
+.mtab{display:none;position:fixed;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:1px solid #E6E3DA;align-items:flex-start;padding-top:6px;z-index:30}
+.mtab a{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:#5c6656;gap:2px}
+.mtab a.on{color:#2E4B34;font-weight:600}
+.mtab .ms{font-size:24px}
+.mtab .ctr{margin-top:-24px;color:#2E4B34}
+.mtab .cb{width:50px;height:50px;border-radius:50%;background:#2E4B34;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 9px rgba(46,75,52,.35);border:3px solid #FAF9F6}
+.mtab .cb .ms{font-size:30px}
+@media (max-width:767px){
+  .top{height:48px}
+  .top .in{padding:0 14px;justify-content:center}
+  .brand{font-size:16px}.brand .logo{width:28px;height:28px}.brand .logo .ms{font-size:17px}
+  .mainnav,.act{display:none}
+  .wrap{padding:14px 14px 92px}
+  .h1{font-size:22px}
+  .mtab{display:flex}
+}
+
+.mine{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start}
+.pc .big{width:88px;height:88px;border-radius:50%;background:#2E4B34;color:#fff;font-size:34px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.pc .nm{font-family:"Noto Serif SC","Songti SC",serif;font-size:24px;font-weight:600;margin-top:12px}
+.pc .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.stats div{background:#FAF9F6;border-radius:10px;padding:12px}
+.stats b{display:block;font-size:24px;color:#2E4B34;line-height:1.2}
+.stats span{font-size:12.5px;color:#5c6656}
+.sec{margin-top:18px;padding-top:16px;border-top:1px solid #F0EEE7}
+.sec .t{font-size:14px;color:#5c6656;margin-bottom:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips .chip{height:32px;font-size:13.5px;padding:0 12px}
+.right{display:flex;flex-direction:column;gap:18px;min-width:0}
+.hmw{overflow-x:auto;padding-bottom:4px}
+.hm{display:flex;gap:3px;margin-top:12px;width:max-content}
+.hm .col{display:flex;flex-direction:column;gap:3px}
+.hm i{display:block;width:13px;height:13px;border-radius:3px;background:#EDEBE4}
+.hm i.l1{background:#CFE0C8}.hm i.l2{background:#93B489}.hm i.l3{background:#5C8455}.hm i.l4{background:#2E4B34}
+.months{display:flex;justify-content:space-between;font-size:11.5px;color:#8FA08A;margin-top:10px;width:832px}
+.legend{display:flex;align-items:center;justify-content:flex-end;gap:3px;font-size:11.5px;color:#8FA08A;margin-top:8px}
+.legend i{display:block;width:11px;height:11px;border-radius:2px}
+.badges{display:grid;grid-template-columns:repeat(10,1fr);gap:14px 6px;margin-top:14px}
+.bdg{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;text-align:center}
+.bdg .ic{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#E7EFE4;color:#2E4B34;border:2px solid #CFE0C8}
+.bdg .ic .ms{font-size:26px}
+.bdg.off{color:#A9B0A4}.bdg.off .ic{background:#F1EFE8;color:#C5C9BF;border-color:#ECEAE3}
+.tbl{margin-top:8px;font-size:14.5px}
+.tr{display:grid;grid-template-columns:90px 1fr 160px 70px;gap:10px;padding:11px 0;border-bottom:1px solid #F0EEE7;align-items:center}
+.tr:last-child{border-bottom:0}
+.tr.th{color:#8FA08A;font-size:13px;padding:8px 0}
+.tr .pt{text-align:right;font-weight:700;color:#2E4B34}
+.tr.th .pt{font-weight:400;color:#8FA08A}
+.backl{display:inline-flex;align-items:center;gap:4px;margin-bottom:14px;color:#5c6656}
+@media (max-width:767px){
+  .mine{grid-template-columns:1fr;gap:14px}
+  .badges{grid-template-columns:repeat(5,1fr)}
+  .tr{grid-template-columns:56px 1fr 50px}
+  .tr .st{display:none}
+}
+</style>
+</helmet>
+<div class="app">
+<header class="top"><div class="in"><a class="brand" href="WebMap.dc.html"><span class="logo"><span class="ms" aria-hidden="true">eco</span></span>孢子堆肥网络</a><nav class="mainnav" aria-label="主导航"><a href="WebMap.dc.html"><span class="ms" aria-hidden="true">map</span>地图</a><a href="WebFeed.dc.html"><span class="ms" aria-hidden="true">filter_vintage</span>动态</a><a href="WebCommunity.dc.html" class="on" aria-current="page"><span class="ms" aria-hidden="true">groups</span>社区</a></nav><div class="act"><a class="rec" href="WebRecord.dc.html"><span class="ms" aria-hidden="true">add</span>记一笔</a><a class="me" href="WebMine.dc.html" aria-label="我的"><span class="av">周</span><span class="nm">示例·老周</span></a></div></div></header>
+<main class="wrap"><a class="backl" href="WebCommunity.dc.html"><span class="ms" aria-hidden="true">arrow_back</span>返回社区</a><div class="mine">
+    <aside class="card pc">
+      <div class="big">周</div>
+      <div class="nm">示例·老周</div>
+      <div class="tags"><span class="tag t-o">主理人</span><span class="tag t-run">喜洲主站</span><span class="tag t-run">扎根</span></div>
+      <div class="mu" style="margin-top: 8px">2026-08 加入</div>
+      <div class="stats"><div><b>15</b><span>肥力</span></div><div><b>6</b><span>投递</span></div><div><b>2</b><span>劳作</span></div><div><b>3</b><span>回答</span></div></div>
+    </aside>
+    <div class="right">
+      <div class="card">
+        <div class="row"><span class="h2">肥力热力图</span><span class="mu">近一年</span></div>
+        <div class="hmw">
+          <div class="months"><span>12月</span><span>2月</span><span>4月</span><span>6月</span><span>8月</span><span>10月</span><span>11月</span></div>
+          <div class="hm" role="img" aria-label="近一年每日肥力热力图">
+            <sc-for list="{{ weeks }}" as="w" hint-placeholder-count="52"><div class="col"><sc-for list="{{ w.days }}" as="d" hint-placeholder-count="7"><i class="{{ d.cls }}" title="{{ d.tip }}"></i></sc-for></div></sc-for>
+          </div>
+        </div>
+        <div class="legend">少<i style="background: #EDEBE4"></i><i style="background: #CFE0C8"></i><i style="background: #93B489"></i><i style="background: #5C8455"></i><i style="background: #2E4B34"></i>多</div>
+      </div>
+      <div class="card">
+        <div class="row"><span class="h2">徽章架</span><span class="mu">{{ got }}/{{ total }}</span></div>
+        <div class="badges"><sc-for list="{{ badges }}" as="b" hint-placeholder-count="10"><div class="{{ b.cls }}" title="{{ b.name }}"><span class="ic"><span class="ms" aria-hidden="true">{{ b.icon }}</span></span>{{ b.name }}</div></sc-for></div>
+      </div>
+      <div class="card">
+        <span class="h2">TA 的记录</span>
+        <div class="tbl" role="table">
+          <div class="tr th" role="row"><span role="columnheader">日期</span><span role="columnheader">事项</span><span class="st" role="columnheader">站点</span><span class="pt" role="columnheader">肥力</span></div>
+          <sc-for list="{{ recs }}" as="r" hint-placeholder-count="5"><div class="tr" role="row"><span class="mu" role="cell">{{ r.date }}</span><span role="cell">{{ r.t }}</span><span class="st mu" role="cell">{{ r.st }}</span><span class="pt" role="cell">{{ r.pt }}</span></div></sc-for>
+        </div>
+      </div>
+    </div>
+  </div></main>
+<nav class="mtab" aria-label="底部导航"><a href="WebMap.dc.html"><span class="ms" aria-hidden="true">map</span>地图</a><a href="WebFeed.dc.html"><span class="ms" aria-hidden="true">filter_vintage</span>动态</a><a href="WebRecord.dc.html" class="ctr"><span class="cb"><span class="ms" aria-hidden="true">add</span></span>记一笔</a><a href="WebCommunity.dc.html" class="on" aria-current="page"><span class="ms" aria-hidden="true">groups</span>社区</a><a href="WebMine.dc.html"><span class="ms" aria-hidden="true">person</span>我的</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { vis: 0 }; }
+  renderVals() {
+    let seed = 11;
+    const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const weeks = [];
+    for (let w = 0; w < 52; w++) {
+      const days = [];
+      const busy = w < 36 ? 0 : w < 40 ? 0.6 : 1;
+      for (let d = 0; d < 7; d++) {
+        const r = rnd() * busy;
+        const lv = r > 0.86 ? 4 : r > 0.74 ? 3 : r > 0.6 ? 2 : r > 0.45 ? 1 : 0;
+        days.push({ cls: lv ? 'l' + lv : '', tip: lv ? lv + ' 肥力' : '无记录' });
+      }
+      weeks.push({ days });
+    }
+    const all = [['初投', 'eco', 1], ['十投', 'star', 0], ['五十投', 'workspace_premium', 0], ['连投四周', 'calendar_month', 0], ['劳作五次', 'handyman', 0], ['专家认可', 'verified', 0], ['节气限定', 'wb_sunny', 0], ['同轮收获', 'agriculture', 1], ['主理人', 'home_work', 1], ['检测员', 'science', 0]];
+    const vis = ['公开', '仅本节点', '匿名'];
+    return {
+      weeks,
+      badges: all.map((b) => ({ name: b[0], icon: b[1], cls: b[2] ? 'bdg' : 'bdg off' })),
+      got: all.filter((b) => b[2]).length, total: all.length,
+      vis: vis.map((v, i) => ({ name: v, cls: i === this.state.vis ? 'chip on' : 'chip', pick: () => this.setState({ vis: i }) })),
+      recs: [
+        { date: '11-26', t: '投递 家用桶×1', st: '喜洲主站', pt: '+1' },
+        { date: '11-20', t: '回答获专家认可', st: '问答', pt: '' },
+        { date: '11-14', t: '大活：搬运木屑', st: '喜洲主站', pt: '+6' },
+        { date: '10-04', t: '普通劳作：翻堆', st: '喜洲主站', pt: '+3' },
+        { date: '09-06', t: '投递 大筐×1', st: '喜洲主站', pt: '+1' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

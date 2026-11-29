@@ -1,0 +1,4 @@
+/* 任务 / 活动落地页（没有设计稿）：返回链接沿用 WebFeedPost.dc.html 的 .backl，内容宽度沿用 .art */
+.dt-box{max-width:760px;margin:0 auto}
+.dt-back{display:inline-flex;align-items:center;gap:4px;margin-bottom:16px;color:#5c6656}
+.dt-back:hover{color:#2E4B34}

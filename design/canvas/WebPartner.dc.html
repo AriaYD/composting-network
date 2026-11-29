@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>孢子堆肥网络 · 伙伴商户</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9F6;color:#23231F;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.5}
+a{color:#2E4B34;text-decoration:none}
+button{font-family:inherit}
+.ms{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;font-size:20px;vertical-align:middle}
+.serif{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-weight:600}
+.top{position:sticky;top:0;z-index:30;height:64px;background:#fff;border-bottom:1px solid #E6E3DA}
+.top .in{max-width:1280px;margin:0 auto;height:100%;display:flex;align-items:center;gap:36px;padding:0 32px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Noto Serif SC","Songti SC",serif;font-size:19px;font-weight:600;color:#23231F;white-space:nowrap}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:#2E4B34;color:#fff;display:flex;align-items:center;justify-content:center}
+.mainnav{display:flex;gap:4px}
+.mainnav a{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:8px;color:#5c6656}
+.mainnav a:hover{background:#F3F5F1;color:#23231F}
+.mainnav a.on{background:#EFF4EC;color:#2E4B34;font-weight:600}
+.act{margin-left:auto;display:flex;align-items:center;gap:16px}
+.rec{display:flex;align-items:center;gap:4px;height:40px;padding:0 18px 0 14px;border-radius:20px;background:#2E4B34;color:#fff;font-weight:600}
+.rec:hover{background:#25402b;color:#fff}
+.me{display:flex;align-items:center;gap:8px;color:#23231F;padding:4px 10px 4px 4px;border-radius:22px}
+.me:hover{background:#F3F5F1;color:#23231F}
+.av{width:34px;height:34px;border-radius:50%;background:#2E4B34;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:none}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 32px 56px}
+.card{background:#fff;border:1px solid #E6E3DA;border-radius:12px;padding:18px}
+.h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:28px;font-weight:600;margin:0;line-height:1.3}
+.h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:18px;font-weight:600;margin:0}
+.mu{color:#8FA08A;font-size:13.5px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 14px;border-radius:17px;border:1px solid #E6E3DA;background:#fff;color:#23231F;font-size:14.5px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:#2E4B34}
+.chip.on{background:#2E4B34;border-color:#2E4B34;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 20px;border-radius:8px;font-size:15.5px;cursor:pointer;border:0;white-space:nowrap}
+.bp{background:#2E4B34;color:#fff}.bp:hover{background:#25402b;color:#fff}
+.bg{background:#fff;color:#2E4B34;border:1px solid #2E4B34}.bg:hover{background:#F3F5F1}
+.tag{display:inline-block;padding:1px 8px;border-radius:4px;font-size:12px;white-space:nowrap}
+.t-run{background:#E7EFE4;color:#2E4B34}.t-prep{background:#F7ECD2;color:#8a6a14}.t-o{background:#F3E3D7;color:#B4653A}
+.seg{display:inline-flex;background:#EFEDE6;border-radius:9px;padding:3px}
+.seg button{border:0;background:transparent;font-size:14.5px;color:#5c6656;height:34px;padding:0 16px;border-radius:7px;cursor:pointer}
+.seg button.on{background:#fff;color:#23231F;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.user{display:inline-flex;align-items:center;gap:7px;color:#23231F}
+.user:hover{color:#2E4B34}.user:hover .un{text-decoration:underline}
+.uav{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:600;flex:none}
+.mtab{display:none;position:fixed;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:1px solid #E6E3DA;align-items:flex-start;padding-top:6px;z-index:30}
+.mtab a{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:#5c6656;gap:2px}
+.mtab a.on{color:#2E4B34;font-weight:600}
+.mtab .ms{font-size:24px}
+.mtab .ctr{margin-top:-24px;color:#2E4B34}
+.mtab .cb{width:50px;height:50px;border-radius:50%;background:#2E4B34;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 9px rgba(46,75,52,.35);border:3px solid #FAF9F6}
+.mtab .cb .ms{font-size:30px}
+@media (max-width:767px){
+  .top{height:48px}
+  .top .in{padding:0 14px;justify-content:center}
+  .brand{font-size:16px}.brand .logo{width:28px;height:28px}.brand .logo .ms{font-size:17px}
+  .mainnav,.act{display:none}
+  .wrap{padding:14px 14px 92px}
+  .h1{font-size:22px}
+  .mtab{display:flex}
+}
+
+.backl{display:inline-flex;align-items:center;gap:4px;margin-bottom:16px;color:#5c6656}
+.backl:hover{color:#2E4B34}
+.ph-img{border-radius:12px;display:flex;align-items:flex-end;padding:10px 12px;color:#fff;font-size:12.5px}
+.sec{margin-top:22px}
+.sec:first-child{margin-top:0}
+.st{font-size:14px;color:#5c6656;margin-bottom:8px}
+.fl{display:inline-flex;align-items:center;gap:4px;font-size:22px;font-weight:700;color:#2E4B34}
+.fl small{font-size:13px;font-weight:400;color:#5c6656}
+.fl .ms{font-size:22px}
+
+.ph-head{display:flex;align-items:center;gap:20px}
+.logo2{width:96px;height:96px;border-radius:20px;background:#B4653A;color:#fff;font-size:40px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.ph-head h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:30px;font-weight:600;margin:0}
+.ph-head .meta{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.ph-head .join{margin-left:auto}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.kpi{background:#fff;border:1px solid #E6E3DA;border-radius:12px;padding:18px 20px}
+.kpi .ic{width:40px;height:40px;border-radius:10px;background:#F3E3D7;color:#B4653A;display:flex;align-items:center;justify-content:center}
+.kpi b{display:block;font-size:30px;color:#23231F;margin-top:10px;line-height:1.2}
+.kpi span{font-size:13.5px;color:#5c6656}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.perk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #F0EEE7;font-size:15px;line-height:1.6}
+.perk:last-child{border-bottom:0}
+.perk .ms{color:#B4653A;font-size:22px}
+.steps{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.step{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.step b{width:26px;height:26px;border-radius:50%;background:#2E4B34;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.cover{height:180px;border-radius:12px;background:linear-gradient(135deg,#b4653a,#7a4022);display:flex;align-items:flex-end;padding:10px 12px;color:#fff;font-size:12.5px;margin-bottom:14px}
+@media (max-width:767px){
+  .ph-head{flex-wrap:wrap;gap:14px}
+  .logo2{width:64px;height:64px;font-size:28px;border-radius:14px}
+  .ph-head h1{font-size:22px}
+  .ph-head .join{margin-left:0;width:100%}
+  .kpis{grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+  .kpi{padding:12px}
+  .kpi .ic{display:none}
+  .kpi b{font-size:22px;margin-top:0}
+  .cols{grid-template-columns:1fr}
+}
+</style>
+</helmet>
+<div class="app">
+<header class="top"><div class="in"><a class="brand" href="WebMap.dc.html"><span class="logo"><span class="ms" aria-hidden="true">eco</span></span>孢子堆肥网络</a><nav class="mainnav" aria-label="主导航"><a href="WebMap.dc.html" class="on" aria-current="page"><span class="ms" aria-hidden="true">map</span>地图</a><a href="WebFeed.dc.html"><span class="ms" aria-hidden="true">filter_vintage</span>动态</a><a href="WebCommunity.dc.html"><span class="ms" aria-hidden="true">groups</span>社区</a></nav><div class="act"><a class="rec" href="WebRecord.dc.html"><span class="ms" aria-hidden="true">add</span>记一笔</a><a class="me" href="WebMine.dc.html" aria-label="我的"><span class="av">周</span><span class="nm">示例·老周</span></a></div></div></header>
+<main class="wrap">
+  <a class="backl" href="WebMap.dc.html"><span class="ms" aria-hidden="true">arrow_back</span>返回地图</a>
+  <div class="ph-head">
+    <div class="logo2">山</div>
+    <div>
+      <h1>示例·山丘咖啡</h1>
+      <div class="meta"><span class="tag t-o">伙伴商户</span><span class="tag t-run">运行中</span><span class="mu">大理古城 · 2026-08 加入</span></div>
+    </div>
+    <a class="btn bp join" href="WebLogin.dc.html"><span class="ms" aria-hidden="true">handshake</span>我也想成为伙伴商户</a>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span class="ic"><span class="ms" aria-hidden="true">recycling</span></span><b>6</b><span>投递次数</span></div>
+    <div class="kpi"><span class="ic"><span class="ms" aria-hidden="true">delete</span></span><b>12</b><span>标准桶</span></div>
+    <div class="kpi"><span class="ic"><span class="ms" aria-hidden="true">storefront</span></span><b>1</b><span>寄卖位</span></div>
+  </div>
+  <div class="cols">
+    <div class="card">
+      <div class="cover">图：店内寄卖位</div>
+      <span class="h2">它为社区做的事</span>
+      <div style="margin-top: 8px">
+        <div class="perk"><span class="ms" aria-hidden="true">coffee</span>每日咖啡渣送到古城南门站，按家用桶×2 折算</div>
+        <div class="perk"><span class="ms" aria-hidden="true">storefront</span>店内设寄卖位，代售站点种出的菜</div>
+        <div class="perk"><span class="ms" aria-hidden="true">sell</span>社区成员享伙伴价</div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="h2">介绍与指引</span>
+      <p style="margin: 10px 0 0; font-size: 15.5px; line-height: 1.7">古城里的伙伴咖啡店，每日咖啡渣送到古城南门站。</p>
+      <div class="steps">
+        <div class="step"><b>1</b>导航搜大理古城南门</div>
+        <div class="step"><b>2</b>店在南门内东侧巷口</div>
+      </div>
+      <a class="btn bg" style="margin-top: 18px" href="WebStation.dc.html"><span class="ms" aria-hidden="true">place</span>对接站点：示例·古城南门站</a>
+    </div>
+  </div>
+</main>
+<nav class="mtab" aria-label="底部导航"><a href="WebMap.dc.html" class="on" aria-current="page"><span class="ms" aria-hidden="true">map</span>地图</a><a href="WebFeed.dc.html"><span class="ms" aria-hidden="true">filter_vintage</span>动态</a><a href="WebRecord.dc.html" class="ctr"><span class="cb"><span class="ms" aria-hidden="true">add</span></span>记一笔</a><a href="WebCommunity.dc.html"><span class="ms" aria-hidden="true">groups</span>社区</a><a href="WebMine.dc.html"><span class="ms" aria-hidden="true">person</span>我的</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+/* 取自 design/canvas/WebMap.dc.html 的页面样式，限定在 .pg-map 内 */
+.pg-map {
+  .mapw{display:grid;grid-template-columns:400px 1fr;grid-template-rows:auto 1fr;grid-template-areas:"filters map" "list map";gap:16px 24px;padding-top:20px}
+  .filters{grid-area:filters;display:flex;align-items:center;gap:8px;position:relative;z-index:6}
+  .apply{margin-left:auto;display:inline-flex;align-items:center;gap:2px;height:34px;padding:0 14px 0 10px;border-radius:17px;background:#B4653A;color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+  .apply:hover{background:#9c5530;color:#fff}
+  .apply .ms{font-size:18px}
+  .dd{position:relative}
+  .menu{position:absolute;left:0;top:40px;min-width:190px;background:#fff;border:1px solid #E6E3DA;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:4px;z-index:20}
+  .menu button{display:flex;align-items:center;width:100%;height:42px;border:0;background:none;border-radius:7px;padding:0 10px;font-size:15px;color:#23231F;cursor:pointer;text-align:left}
+  .menu button:hover{background:#F3F5F1}
+  .menu button.sub{padding-left:28px}
+  .menu button.on{color:#2E4B34;font-weight:600}
+  .menu .n{margin-left:auto;color:#8FA08A;font-size:13px;font-weight:400}
+  .menu .ck{width:18px;color:#2E4B34}
+  .mapbox{grid-area:map;position:relative;min-height:800px;border-radius:14px;overflow:hidden;background:#EEF0E8;border:1px solid #E6E3DA}
+  .lake{position:absolute;left:46%;top:6%;width:30%;height:88%;border-radius:58% 42% 46% 54%;background:#D6E4E6;transform:rotate(-10deg)}
+  .mtn{position:absolute;left:0;top:0;bottom:0;width:9%;background:linear-gradient(90deg,#DCE3D3,#EEF0E8)}
+  .road{position:absolute;top:0;bottom:0;left:36%;width:6px;background:#E2E0D6;transform:rotate(6deg)}
+  .geo{position:absolute;font-size:13px;color:#8FA08A;letter-spacing:4px}
+  .pin{position:absolute;display:flex;align-items:center;gap:6px;transform:translate(-14px,-14px);cursor:default}
+  .pin b{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);flex:none}
+  .pin.st b{background:#2E4B34}.pin.prep b{background:#D9A441;color:#23231F}.pin.shop b{background:#B4653A}
+  .pin .lbl{background:#fff;border-radius:6px;padding:3px 8px;font-size:12.5px;box-shadow:0 1px 4px rgba(0,0,0,.12);white-space:nowrap}
+  .pin .lbl em{font-style:normal;color:#2E4B34;font-weight:700;margin-left:4px}
+  .me-dot{position:absolute;width:16px;height:16px;border-radius:50%;background:#3d7be0;border:3px solid #fff;box-shadow:0 0 0 6px rgba(61,123,224,.18);transform:translate(-8px,-8px)}
+  .loc{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:12px;background:#fff;border:0;box-shadow:0 1px 3px rgba(0,0,0,.3),0 4px 8px 3px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;color:#2E4B34;cursor:pointer}
+  .loc.on{color:#3d7be0}
+  .loc .ms{font-size:24px}
+  .legend{position:absolute;left:16px;bottom:16px;display:flex;gap:12px;background:#fff;border-radius:8px;padding:7px 12px;font-size:12.5px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .toast{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:rgba(35,35,31,.85);color:#fff;font-size:13px;padding:6px 14px;border-radius:16px;white-space:nowrap}
+  .listbox{grid-area:list;max-height:735px;overflow:auto;padding-right:4px}
+  .search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E6E3DA;border-radius:22px;height:44px;padding:0 14px;margin-bottom:10px}
+  .search input{flex:1;border:0;outline:0;background:transparent;font-size:15px;font-family:inherit;color:#23231F;min-width:0}
+  .search .ms{color:#5c6656}
+  .item{display:block;background:#fff;border:1px solid #E6E3DA;border-radius:10px;padding:12px 14px;margin-bottom:8px;color:#23231F}
+  .item:hover{border-color:#2E4B34;color:#23231F}
+  .item .nm{font-family:"Noto Serif SC","Songti SC",serif;font-size:16.5px;font-weight:600}
+  .fl{display:inline-flex;align-items:center;gap:3px;font-size:17px;font-weight:700;color:#2E4B34;white-space:nowrap}
+  .fl small{font-size:12px;font-weight:400;color:#5c6656}
+  .fl .ms{font-size:18px}
+  .rk{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #F0EEE7}
+  .rk:last-child{border-bottom:0}
+  .no{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#F1EFE8;color:#5c6656;flex:none}
+  .no.g1{background:#D9A441;color:#fff}.no.g2{background:#A9B0A4;color:#fff}.no.g3{background:#B4653A;color:#fff}
+  .rk .nm2{flex:1;min-width:0}
+  .rk small{display:block;color:#8FA08A;font-size:12px}
+  .rk .val{font-weight:700;color:#2E4B34}
+  @media (max-width:767px){
+    .mapw{grid-template-columns:1fr;grid-template-areas:"filters" "map" "list";padding-top:0;gap:12px}
+    .mapbox{min-height:300px}
+    .pin .lbl,.legend{display:none}
+    .listbox{max-height:none;overflow:visible;padding:0}
+  }
+  /* 以下为接入真实地图（Leaflet）所需的补充，不改动设计稿样式 */
+  .leaf{position:absolute;inset:0;z-index:0;background:#EEF0E8;font-family:inherit}
+  .leaf .leaflet-tile-pane{filter:saturate(.55) sepia(.12) brightness(1.03)}
+  .leaf .pin{position:absolute}
+  .legend,.loc{z-index:5}
+  .toast{z-index:6}
+  .leaf .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.7)}
+}

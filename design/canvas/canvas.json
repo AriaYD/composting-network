@@ -1,0 +1,544 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-29T10:00:00Z"
+ },
+ "title": "孢子堆肥网络 · 全部界面",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 1220,
+   "title": "地图（Tab 1）",
+   "is_interactive": true
+  },
+  "Record.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "记一笔（已登录）",
+   "is_interactive": true
+  },
+  "Support.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 900,
+   "title": "社区 · 科普（Tab 3）",
+   "is_interactive": true
+  },
+  "Mine.dc.html": {
+   "x": 0,
+   "y": 6464,
+   "w": 390,
+   "h": 1640,
+   "title": "我的 · 成员视角（Tab 5）",
+   "is_interactive": true
+  },
+  "Station.dc.html": {
+   "x": 0,
+   "y": 2000,
+   "w": 390,
+   "h": 1440,
+   "title": "站详情 · 介绍与指引",
+   "is_interactive": true
+  },
+  "Partner.dc.html": {
+   "x": 470,
+   "y": 2000,
+   "w": 390,
+   "h": 760,
+   "title": "伙伴商户页",
+   "is_interactive": true
+  },
+  "ApplyStep1.dc.html": {
+   "x": 470,
+   "y": 3660,
+   "w": 390,
+   "h": 844,
+   "title": "申请加入 · 第 1 步 选身份",
+   "is_interactive": true
+  },
+  "ApplyStep2.dc.html": {
+   "x": 940,
+   "y": 3660,
+   "w": 390,
+   "h": 844,
+   "title": "申请加入 · 第 2 步 填信息",
+   "is_interactive": true
+  },
+  "ApplyDone.dc.html": {
+   "x": 1410,
+   "y": 3660,
+   "w": 390,
+   "h": 844,
+   "title": "申请加入 · 已提交",
+   "is_interactive": true
+  },
+  "SupportQA.dc.html": {
+   "x": 1410,
+   "y": 4864,
+   "w": 390,
+   "h": 980,
+   "title": "社区 · 问答",
+   "is_interactive": true
+  },
+  "MineHost.dc.html": {
+   "x": 470,
+   "y": 6464,
+   "w": 390,
+   "h": 844,
+   "title": "我的 · 主理人工作台",
+   "is_interactive": true
+  },
+  "MineAdmin.dc.html": {
+   "x": 940,
+   "y": 6464,
+   "w": 390,
+   "h": 844,
+   "title": "我的 · 管理员工作台",
+   "is_interactive": true
+  },
+  "MineExpert.dc.html": {
+   "x": 1410,
+   "y": 6464,
+   "w": 390,
+   "h": 844,
+   "title": "我的 · 专家工作台",
+   "is_interactive": true
+  },
+  "ProfileEdit.dc.html": {
+   "x": 1880,
+   "y": 6464,
+   "w": 390,
+   "h": 1960,
+   "title": "站点资料管理（编辑资料卡）",
+   "is_interactive": true
+  },
+  "Review.dc.html": {
+   "x": 2350,
+   "y": 6464,
+   "w": 390,
+   "h": 844,
+   "title": "管理员审核台",
+   "is_interactive": true
+  },
+  "SupportEvents.dc.html": {
+   "x": 0,
+   "y": 4864,
+   "w": 390,
+   "h": 1060,
+   "title": "社区 · 活动（按地区 / 就近推荐）",
+   "is_interactive": true
+  },
+  "SupportTasks.dc.html": {
+   "x": 470,
+   "y": 4864,
+   "w": 390,
+   "h": 1000,
+   "title": "社区 · 任务",
+   "is_interactive": true
+  },
+  "TaskPublish.dc.html": {
+   "x": 940,
+   "y": 4864,
+   "w": 390,
+   "h": 1240,
+   "title": "任务发布页",
+   "is_interactive": true
+  },
+  "Feed.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 1100,
+   "title": "动态 · 活动（Tab 2）",
+   "is_interactive": true
+  },
+  "FeedNews.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 1100,
+   "title": "动态 · 最新近况",
+   "is_interactive": true
+  },
+  "FeedPost.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 1200,
+   "title": "最新近况 · 图文详情",
+   "is_interactive": true
+  },
+  "MainRank.dc.html": {
+   "x": 940,
+   "y": 2000,
+   "w": 390,
+   "h": 1000,
+   "title": "地图 · 全网荣誉榜分页",
+   "is_interactive": true
+  },
+  "Login.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "记一笔 · 未登录时先注册登录",
+   "is_interactive": true
+  },
+  "LoginApply.dc.html": {
+   "x": 0,
+   "y": 3660,
+   "w": 390,
+   "h": 844,
+   "title": "申请加入 · 未登录时先注册登录",
+   "is_interactive": true
+  },
+  "UserProfile.dc.html": {
+   "x": 1880,
+   "y": 4864,
+   "w": 390,
+   "h": 1180,
+   "title": "用户个人主页（点头像进入）",
+   "is_interactive": true
+  },
+  "WebMap.dc.html": {
+   "x": 0,
+   "y": 8964,
+   "w": 1440,
+   "h": 960,
+   "title": "Web · 地图（左列表 + 右大地图 / 全网荣誉榜）",
+   "is_interactive": true
+  },
+  "WebFeed.dc.html": {
+   "x": 1520,
+   "y": 8964,
+   "w": 1440,
+   "h": 1000,
+   "title": "Web · 动态（活动 / 最新近况）",
+   "is_interactive": true
+  },
+  "WebCommunity.dc.html": {
+   "x": 3040,
+   "y": 8964,
+   "w": 1440,
+   "h": 1000,
+   "title": "Web · 社区（左侧分类：科普 / 活动 / 任务 / 问答）",
+   "is_interactive": true
+  },
+  "WebMine.dc.html": {
+   "x": 4560,
+   "y": 8964,
+   "w": 1440,
+   "h": 1000,
+   "title": "Web · 我的",
+   "is_interactive": true
+  },
+  "WebLogin.dc.html": {
+   "x": 0,
+   "y": 10464,
+   "w": 1440,
+   "h": 900,
+   "title": "Web · 注册登录（微信扫码 / 手机号）",
+   "is_interactive": true
+  },
+  "WebRecord.dc.html": {
+   "x": 1520,
+   "y": 10464,
+   "w": 1440,
+   "h": 900,
+   "title": "Web · 记一笔（弹窗）",
+   "is_interactive": true
+  },
+  "WebProfile.dc.html": {
+   "x": 3040,
+   "y": 10464,
+   "w": 1440,
+   "h": 960,
+   "title": "Web · 用户个人主页",
+   "is_interactive": true
+  },
+  "WebMapMobile.dc.html": {
+   "x": 4560,
+   "y": 10464,
+   "w": 390,
+   "h": 1200,
+   "title": "同一套 Web 代码 · 手机宽度 · 地图",
+   "is_interactive": true
+  },
+  "WebCommunityMobile.dc.html": {
+   "x": 5030,
+   "y": 10464,
+   "w": 390,
+   "h": 1300,
+   "title": "同一套 Web 代码 · 手机宽度 · 社区",
+   "is_interactive": true
+  },
+  "WebStation.dc.html": {
+   "x": 0,
+   "y": 12304,
+   "w": 1440,
+   "h": 1400,
+   "title": "Web · 站点详情",
+   "is_interactive": true
+  },
+  "WebPartner.dc.html": {
+   "x": 1520,
+   "y": 12304,
+   "w": 1440,
+   "h": 960,
+   "title": "Web · 伙伴商户页",
+   "is_interactive": true
+  },
+  "WebFeedPost.dc.html": {
+   "x": 3040,
+   "y": 12304,
+   "w": 1440,
+   "h": 1700,
+   "title": "Web · 近况图文详情",
+   "is_interactive": true
+  },
+  "WebApply1.dc.html": {
+   "x": 4560,
+   "y": 12304,
+   "w": 1440,
+   "h": 820,
+   "title": "Web · 申请加入 · 选身份",
+   "is_interactive": true
+  },
+  "WebApply2.dc.html": {
+   "x": 6080,
+   "y": 12304,
+   "w": 1440,
+   "h": 820,
+   "title": "Web · 申请加入 · 填信息",
+   "is_interactive": true
+  },
+  "WebApplyDone.dc.html": {
+   "x": 7600,
+   "y": 12304,
+   "w": 1440,
+   "h": 720,
+   "title": "Web · 申请加入 · 已提交",
+   "is_interactive": true
+  },
+  "WebTaskPublish.dc.html": {
+   "x": 0,
+   "y": 14544,
+   "w": 1440,
+   "h": 1080,
+   "title": "Web · 发布任务（左表单 + 右实时预览）",
+   "is_interactive": true
+  },
+  "WebHost.dc.html": {
+   "x": 1520,
+   "y": 14544,
+   "w": 1440,
+   "h": 900,
+   "title": "Web · 主理人工作台",
+   "is_interactive": true
+  },
+  "WebExpert.dc.html": {
+   "x": 3040,
+   "y": 14544,
+   "w": 1440,
+   "h": 820,
+   "title": "Web · 专家工作台",
+   "is_interactive": true
+  },
+  "WebAdmin.dc.html": {
+   "x": 4560,
+   "y": 14544,
+   "w": 1440,
+   "h": 860,
+   "title": "Web · 管理员工作台",
+   "is_interactive": true
+  },
+  "WebProfileEdit.dc.html": {
+   "x": 6080,
+   "y": 14544,
+   "w": 1440,
+   "h": 1500,
+   "title": "Web · 站点资料管理",
+   "is_interactive": true
+  },
+  "WebReview.dc.html": {
+   "x": 7600,
+   "y": 14544,
+   "w": 1440,
+   "h": 820,
+   "title": "Web · 管理员审核台",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Feed.dc.html",
+  "FeedNews.dc.html",
+  "FeedPost.dc.html",
+  "Login.dc.html",
+  "Record.dc.html",
+  "Support.dc.html",
+  "MainRank.dc.html",
+  "Station.dc.html",
+  "Partner.dc.html",
+  "LoginApply.dc.html",
+  "ApplyStep1.dc.html",
+  "ApplyStep2.dc.html",
+  "ApplyDone.dc.html",
+  "SupportEvents.dc.html",
+  "SupportTasks.dc.html",
+  "TaskPublish.dc.html",
+  "SupportQA.dc.html",
+  "UserProfile.dc.html",
+  "Mine.dc.html",
+  "MineHost.dc.html",
+  "MineAdmin.dc.html",
+  "MineExpert.dc.html",
+  "ProfileEdit.dc.html",
+  "Review.dc.html",
+  "WebMap.dc.html",
+  "WebFeed.dc.html",
+  "WebCommunity.dc.html",
+  "WebMine.dc.html",
+  "WebLogin.dc.html",
+  "WebRecord.dc.html",
+  "WebProfile.dc.html",
+  "WebMapMobile.dc.html",
+  "WebCommunityMobile.dc.html",
+  "WebStation.dc.html",
+  "WebPartner.dc.html",
+  "WebFeedPost.dc.html",
+  "WebApply1.dc.html",
+  "WebApply2.dc.html",
+  "WebApplyDone.dc.html",
+  "WebTaskPublish.dc.html",
+  "WebHost.dc.html",
+  "WebExpert.dc.html",
+  "WebAdmin.dc.html",
+  "WebProfileEdit.dc.html",
+  "WebReview.dc.html"
+ ],
+ "notes": {
+  "rowA": {
+   "x": 0,
+   "y": -260,
+   "text": "底部四个 Tab 与「记一笔」",
+   "kind": "title1",
+   "maxW": 3210
+  },
+  "rowB": {
+   "x": 0,
+   "y": 1740,
+   "text": "从地图下钻：全网荣誉榜 · 站点 · 伙伴",
+   "kind": "title1",
+   "maxW": 1330
+  },
+  "rowC": {
+   "x": 0,
+   "y": 3400,
+   "text": "申请加入：先登录，再两步提交",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "rowD": {
+   "x": 0,
+   "y": 4604,
+   "text": "社区：活动 · 任务 · 问答 · 个人主页",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "rowE": {
+   "x": 0,
+   "y": 6204,
+   "text": "我的（Tab 5）：成员与角色工作台",
+   "kind": "title1",
+   "maxW": 2740
+  },
+  "stA": {
+   "x": 3290,
+   "y": 0,
+   "w": 380,
+   "fill": "green",
+   "size": "m",
+   "text": "底部导航：地图 / 动态 / 中央凸起「记一笔」/ 社区 / 我的（自定义 tabBar）。\n\n记一笔需要登录：未登录用户点「＋记一笔」先跳到注册登录页（微信手机号一键登录，或手机号验证码；首次即注册），登录成功后直接进入记一笔。登录态长期保存（本地缓存 token，过期前静默续期），只登录一次，之后点「记一笔」直接进入。\n\n动态：「活动」由社区管理员发起，成员报名一起做；「最新近况」是管理员撰写的图文博文。\n\n地图：筛选标签与「申请加入」同排，下方搜索框可搜本生态区的站与伙伴；地图右下角「◎」回到当前位置。\n\n记一笔：堆肥站下拉按 GPS 自动选最近站（可手动改）→ 选填照片（最多 3 张）→ 容器大小。容器折算 小盆×0.5 / 家用桶×1 / 大筐×2，只做统计，肥力按次 +1。同人同站同日只计一次。\n\n地图页筛选行：「全部 ▾」（下拉子分类：堆肥站 / 伙伴商户）+「全网荣誉榜」分页（个人 / 商户肥力值排行）。"
+  },
+  "stB": {
+   "x": 1410,
+   "y": 2000,
+   "w": 380,
+   "fill": "teal",
+   "size": "m",
+   "text": "已取消「坑」和「段」：投递只记到站，站详情直接展示本站这一轮的记事、检测与去向。\n\n贡献者名单按可见性三档渲染：公开 / 仅本节点 / 匿名（显示「一位邻居」）。\n\n伙伴贡献单列统计，不和个人肥力混排；回流是优先购买、伙伴价、寄卖，不是免费拿菜。"
+  },
+  "stC": {
+   "x": 1880,
+   "y": 3660,
+   "w": 380,
+   "fill": "orange",
+   "size": "m",
+   "text": "未登录用户点「申请加入」（地图页、伙伴商户页）先进注册登录页，登录后进入申请流程；已登录直接进入。登录态长期保存。\n\n三种身份：堆肥站 / 伙伴商户 / 参与成员。\n\n联系方式直接使用登录手机号，不再单独填写。\n\n提交后落库 join_applications，进入管理员审核台。"
+  },
+  "stD": {
+   "x": 2350,
+   "y": 4864,
+   "w": 380,
+   "fill": "blue",
+   "size": "m",
+   "text": "社区页签顺序：科普 / 活动 / 任务 / 问答（「方式」「检测」已移除）。\n\n科普分四个子类，同一行显示：高温好氧堆肥 / 蚯蚓塔 / 黑水虻堆肥 / 酵素液肥。\n\n活动：面向大理以外各地成员与商户，按地区筛选；默认按 IP / GPS 定位推荐最近的最新活动。\n\n任务：个人或商户发布，可领取；回报只用肥力值或伙伴权益，先审后发。\n\n问答区不是论坛（个人主体类目限制）：问题默认公开、可追问。\n\n活动、任务、问答里每个互动用户都显示头像，点头像或昵称进入 TA 的个人主页：肥力统计、肥力热力图、徽章架、TA 的记录。按本人「名字可见性」设置展示：选匿名的显示「一位邻居」且不可点开，选仅本节点的只对同站成员开放。"
+  },
+  "stE": {
+   "x": 2820,
+   "y": 6464,
+   "w": 380,
+   "fill": "purple",
+   "size": "m",
+   "text": "权限在云函数端按 members.role 校验，「身份切换」只是演示入口。\n\n资料卡必填六项：站名、区域、一句话介绍、封面、到达指引、开放时间；保存草稿 → 提交审核 → 管理员通过发布或退回。\n\n积分只有肥力一种，不设种子。\n\n后续开放：论坛、伙伴自助后台可见但未开放。"
+  },
+  "rowF": {
+   "x": 0,
+   "y": 8704,
+   "text": "电脑端 Web App · 宽屏布局",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "rowG": {
+   "x": 0,
+   "y": 10204,
+   "text": "电脑端 Web App · 登录 / 记一笔 / 个人主页 · 手机宽度自适应",
+   "kind": "title1",
+   "maxW": 5420
+  },
+  "stF": {
+   "x": 6080,
+   "y": 8964,
+   "w": 380,
+   "fill": "blue",
+   "size": "m",
+   "text": "响应式规则（同一套页面代码）：\n\n≥768px：顶部导航（地图 / 动态 / 社区）+ 右上「记一笔」按钮和头像；内容区最大宽 1280px，多栏布局。\n\n<768px：顶部导航收起，底部出现 5 键导航（地图 / 动态 / ＋记一笔 / 社区 / 我的）；多栏改为单栏，社区左侧分类变成横向标签，记一笔弹窗变成底部抽屉。\n\n电脑端登录用微信扫码，手机端用微信手机号一键登录。"
+  },
+  "rowH": {
+   "x": 0,
+   "y": 12044,
+   "text": "电脑端 Web App · 详情页与申请加入",
+   "kind": "title1",
+   "maxW": 9040
+  },
+  "rowI": {
+   "x": 0,
+   "y": 14284,
+   "text": "电脑端 Web App · 发布任务与角色工作台",
+   "kind": "title1",
+   "maxW": 9040
+  }
+ },
+ "designSystems": []
+}

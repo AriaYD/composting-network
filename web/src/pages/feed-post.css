@@ -1,0 +1,29 @@
+/* 取自 design/canvas/WebFeedPost.dc.html 的页面样式，限定在 .pg-feed-post 内 */
+.pg-feed-post {
+  .backl{display:inline-flex;align-items:center;gap:4px;margin-bottom:16px;color:#5c6656}
+  .backl:hover{color:#2E4B34}
+  .ph-img{border-radius:12px;display:flex;align-items:flex-end;padding:10px 12px;color:#fff;font-size:12.5px}
+  .sec{margin-top:22px}
+  .sec:first-child{margin-top:0}
+  .st{font-size:14px;color:#5c6656;margin-bottom:8px}
+  .fl{display:inline-flex;align-items:center;gap:4px;font-size:22px;font-weight:700;color:#2E4B34}
+  .fl small{font-size:13px;font-weight:400;color:#5c6656}
+  .fl .ms{font-size:22px}
+  .art{max-width:760px;margin:0 auto}
+  .art h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:34px;font-weight:600;line-height:1.35;margin:12px 0 0}
+  .byline{display:flex;align-items:center;gap:10px;margin:16px 0 26px;color:#5c6656;font-size:14px}
+  .fig{margin:0 0 26px}
+  .fig .ph-img{height:400px}
+  .fig figcaption{text-align:center;color:#8FA08A;font-size:13px;margin-top:8px}
+  .art p.b{font-size:17.5px;line-height:1.95;margin:0 0 22px;color:#2b2f27}
+  .acts{display:flex;gap:10px;margin-top:10px;padding-top:22px;border-top:1px solid #E6E3DA}
+  .acts .btn{flex:1}
+  @media (max-width:767px){
+    .art h1{font-size:24px}
+    .fig .ph-img{height:220px}
+    .art p.b{font-size:16px;line-height:1.85}
+    .acts{flex-direction:column}
+  }
+  /* 修正：设计稿在手机宽度下把这一行改成纵向排列后，flex:1 会把固定高度的控件压扁 */
+  @media (max-width:767px){.acts .btn{flex:none}}
+}

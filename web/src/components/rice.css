@@ -1,0 +1,66 @@
+/*
+ * 稻米兑换与稻米社区发布（设计稿之外的新增功能）。
+ * 颜色、圆角、字号、阴影全部取自设计稿：弹窗/底部抽屉同 WebRecord，列表行和小按钮同工作台。
+ */
+.rz-dim{position:fixed;inset:0;z-index:60;background:rgba(20,22,18,.45);display:flex;align-items:center;justify-content:center;padding:24px}
+.rz-sheet{width:560px;max-width:100%;max-height:100%;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.rz-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid #F0EEE7}
+.rz-head .x{width:36px;height:36px;border:0;background:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#5c6656;cursor:pointer}
+.rz-head .x:hover{background:#F3F5F1}
+.rz-body{padding:6px 22px 4px}
+.rz-lb{display:block;font-size:14px;color:#5c6656;margin:16px 0 8px}
+.rz-foot{display:flex;gap:10px;padding:18px 22px 22px}
+.rz-foot .btn{flex:1}
+.rz-foot .btn:disabled{opacity:.55;cursor:default}
+
+.rz-cnt{display:flex;align-items:center;gap:14px}
+.rz-step{display:inline-flex;align-items:center;border:1px solid #E6E3DA;border-radius:8px;overflow:hidden}
+.rz-step button{width:40px;height:40px;border:0;background:#fff;cursor:pointer;color:#2E4B34;display:flex;align-items:center;justify-content:center}
+.rz-step button:hover{background:#F3F5F1}
+.rz-step input{width:72px;height:40px;border:0;outline:0;text-align:center;font-size:16px;font-family:inherit;color:#23231F;font-weight:700;-moz-appearance:textfield}
+.rz-step input::-webkit-outer-spin-button,.rz-step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.rz-unit{font-size:15px;color:#5c6656}
+.rz-get{display:flex;align-items:baseline;gap:8px;margin-top:18px;padding:16px;border-radius:10px;background:#FAF9F6}
+.rz-get b{font-size:34px;line-height:1.1;color:#2E4B34}
+.rz-get span{font-size:14px;color:#5c6656}
+.rz-get .rate{margin-left:auto;color:#8FA08A;font-size:13px}
+
+/* 与「我的」页左栏的 .sec 分区一致 */
+.rz-sec{margin-top:18px;padding-top:16px;border-top:1px solid #F0EEE7}
+.rz-list{max-height:460px;overflow-y:auto;border-bottom:1px solid #F0EEE7}
+.rz-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rz-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #F0EEE7;font-size:14.5px}
+.rz-row:first-of-type{margin-top:14px}
+.rz-row .tx{flex:1;min-width:0}
+.rz-row .tx small{display:block;color:#8FA08A;font-size:12.5px}
+.rz-row .pt{font-weight:700;color:#2E4B34;white-space:nowrap}
+.rz-tag-off{background:#EDEBE4;color:#8FA08A}
+.rz-text{border:0;background:none;padding:0;color:#2E4B34;font-size:13.5px;font-family:inherit;cursor:pointer;text-decoration:underline;white-space:nowrap}
+.rz-note{display:flex;align-items:center;gap:4px;font-size:13px;margin-top:10px;color:#2E4B34}
+.rz-note.warn{color:#B4653A}
+.rz-note .ms{font-size:16px}
+
+.rz-admin{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start;margin-top:16px}
+.rz-sm{height:32px;padding:0 14px;border-radius:16px;font-size:13.5px;font-family:inherit;cursor:pointer;border:1px solid #2E4B34;background:#2E4B34;color:#fff;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.rz-sm.o{background:#fff;color:#2E4B34}
+.rz-sm .ms{font-size:16px}
+.rz-sm:disabled{background:#fff;color:#8FA08A;border-color:#E6E3DA;cursor:default}
+.rz-link{background:#FAF9F6;border:1px solid #E6E3DA;border-radius:10px;padding:12px 14px;margin-top:16px}
+.rz-link b{display:block;font-family:"Noto Serif SC","Songti SC",serif;font-size:16.5px;font-weight:600}
+.rz-link small{display:block;color:#8FA08A;font-size:12.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rz-area{display:block;width:100%;min-height:120px;border:1px solid #E6E3DA;border-radius:8px;padding:12px 14px;font-size:15.5px;font-family:inherit;line-height:1.6;color:#23231F;resize:vertical;background:#fff}
+.rz-area:focus,.rz-rate input:focus{outline:2px solid #2E4B34;outline-offset:-1px}
+.rz-count{text-align:right;font-size:12.5px;color:#8FA08A;margin-top:4px}
+.rz-rate{display:flex;align-items:center;gap:8px;font-size:15px;flex-wrap:wrap}
+.rz-rate input{width:92px;height:44px;border:1px solid #E6E3DA;border-radius:8px;padding:0 12px;font-size:15.5px;font-family:inherit;text-align:center;background:#fff}
+
+@media (max-width:767px){
+  .rz-dim{align-items:flex-end;padding:0}
+  .rz-sheet{border-radius:16px 16px 0 0;width:100%}
+  .rz-foot{flex-direction:column-reverse}
+  .rz-admin{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rz-sheet{animation:rz-in .18s ease-out}
+  @keyframes rz-in{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+}

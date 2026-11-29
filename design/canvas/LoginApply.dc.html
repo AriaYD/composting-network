@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>注册登录 · 申请加入</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+body{margin:0}
+a{color:#2E4B34;text-decoration:none}a:hover{color:#23231F}
+.ph{width:390px;box-sizing:border-box;background:#FAF9F6;color:#23231F;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;position:relative;overflow:hidden}
+.nav{height:44px;display:flex;align-items:center;justify-content:center;position:relative;font-size:16px;font-weight:600}
+.nav .back{position:absolute;left:10px;top:6px;font-size:24px;line-height:30px;padding:0 6px;color:#23231F}
+.nav .cap{position:absolute;right:8px;top:7px;width:80px;height:30px;border:1px solid #E6E3DA;border-radius:16px;display:flex;align-items:center;justify-content:space-around;font-size:13px;background:#fff;color:#23231F}
+.pg{padding:28px 24px 40px}
+.ht{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:24px;font-weight:600;line-height:1.3;margin:0;text-align:center}
+.mu{color:#5c6656;font-size:14px;line-height:1.55}
+.ms{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased}
+.logo{width:72px;height:72px;border-radius:20px;background:#2E4B34;color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.logo .ms{font-size:40px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:25px;font-size:16.5px;width:100%;box-sizing:border-box;font-family:inherit;cursor:pointer;margin-top:12px}
+.bp{background:#2E4B34;color:#fff;border:0}
+.bp:hover{background:#25402b;color:#fff}
+.bg{background:#fff;border:1px solid #2E4B34;color:#2E4B34}
+.btn .ms{font-size:22px}
+.input{display:block;width:100%;box-sizing:border-box;background:#fff;border:1px solid #E6E3DA;border-radius:8px;height:48px;padding:0 12px;font-size:16px;color:#23231F;font-family:inherit}
+.code{display:flex;gap:8px;margin-top:10px}
+.code button{flex:none;width:112px;border:1px solid #2E4B34;background:#fff;color:#2E4B34;border-radius:8px;font-size:14px;font-family:inherit;cursor:pointer}
+.agree{display:flex;align-items:flex-start;gap:8px;margin-top:18px;font-size:13px;line-height:1.55;color:#5c6656}
+.agree .cb{border:0;background:none;padding:0;margin:-1px 0 0;cursor:pointer;color:#2E4B34;flex:none;line-height:1}
+.agree .cb .ms{font-size:22px}
+.agree a{text-decoration:underline}
+.err{display:flex;align-items:center;gap:4px;color:#B4653A;font-size:13px;margin-top:6px}
+.err .ms{font-size:16px}
+.switch{display:block;text-align:center;margin-top:16px;font-size:14px;color:#2E4B34;background:none;border:0;width:100%;font-family:inherit;cursor:pointer;padding:8px 0}
+.ok{width:72px;height:72px;border-radius:50%;background:#E7EFE4;color:#2E4B34;display:flex;align-items:center;justify-content:center;margin:20px auto 14px}
+.ok .ms{font-size:40px}
+.keep{display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;color:#5c6656;margin-top:8px}
+.keep .ms{font-size:16px;color:#2E4B34}
+</style>
+</helmet>
+<div class="ph" style="height: 844px">
+  <div class="nav"><a class="back" href="Main.dc.html" aria-label="返回">‹</a>孢子堆肥网络<span class="cap">··· ◯</span></div>
+  <div class="pg">
+    <sc-if value="{{ form }}" hint-placeholder-val="{{ true }}">
+      <div class="logo"><span class="ms" aria-hidden="true">eco</span></div>
+      <h1 class="ht">登录后申请加入</h1>
+      <p class="mu" style="text-align: center; margin: 6px 0 22px">首次使用将自动注册</p>
+      <sc-if value="{{ wx }}" hint-placeholder-val="{{ true }}">
+        <button class="btn bp" onClick="{{ login }}"><span class="ms" aria-hidden="true">smartphone</span>微信手机号一键登录</button>
+      </sc-if>
+      <sc-if value="{{ phone }}" hint-placeholder-val="{{ false }}">
+        <input class="input" type="tel" aria-label="手机号" placeholder="手机号" value="{{ tel }}" onInput="{{ setTel }}">
+        <div class="code">
+          <input class="input" inputmode="numeric" aria-label="验证码" placeholder="验证码">
+          <button onClick="{{ sendCode }}">{{ codeText }}</button>
+        </div>
+        <sc-if value="{{ telErr }}" hint-placeholder-val="{{ false }}">
+          <div class="err"><span class="ms" aria-hidden="true">error</span>请输入 11 位手机号</div>
+        </sc-if>
+        <button class="btn bp" onClick="{{ login }}">登录 / 注册</button>
+      </sc-if>
+      <div class="agree"><button class="cb" role="checkbox" aria-checked="{{ agreed }}" aria-label="同意协议" onClick="{{ toggleAgree }}"><span class="ms" aria-hidden="true">{{ cbIcon }}</span></button><span>我已阅读并同意<a href="#">《用户协议》</a>和<a href="#">《隐私政策》</a></span></div>
+      <sc-if value="{{ agreeErr }}" hint-placeholder-val="{{ false }}">
+        <div class="err"><span class="ms" aria-hidden="true">error</span>请先勾选同意协议</div>
+      </sc-if>
+      <button class="switch" onClick="{{ switchMode }}">{{ switchText }}</button>
+    </sc-if>
+    <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+      <div class="ok"><span class="ms" aria-hidden="true">check</span></div>
+      <h1 class="ht">登录成功</h1>
+      <div class="keep"><span class="ms" aria-hidden="true">verified_user</span>已保持登录，下次无需再登录</div>
+      <a class="btn bp" style="margin-top: 28px" href="ApplyStep1.dc.html">继续申请加入</a>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'wx', agreed: false, agreeErr: false, tel: '', telErr: false, sent: false, done: false }; }
+  renderVals() {
+    const s = this.state;
+    const isPhone = s.mode === 'phone';
+    return {
+      form: !s.done, done: s.done,
+      wx: !isPhone, phone: isPhone,
+      tel: s.tel,
+      setTel: (e) => this.setState({ tel: e.target.value, telErr: false }),
+      telErr: s.telErr,
+      codeText: s.sent ? '已发送 59s' : '获取验证码',
+      sendCode: () => (/^\d{11}$/.test(s.tel) ? this.setState({ sent: true }) : this.setState({ telErr: true })),
+      agreed: s.agreed,
+      toggleAgree: () => this.setState({ agreed: !s.agreed, agreeErr: false }),
+      cbIcon: s.agreed ? 'check_box' : 'check_box_outline_blank',
+      agreeErr: s.agreeErr,
+      login: () => {
+        if (!s.agreed) return this.setState({ agreeErr: true });
+        if (isPhone && !/^\d{11}$/.test(s.tel)) return this.setState({ telErr: true });
+        this.setState({ done: true });
+      },
+      switchText: isPhone ? '使用微信手机号一键登录' : '使用其他手机号登录',
+      switchMode: () => this.setState({ mode: isPhone ? 'wx' : 'phone', agreeErr: false, telErr: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

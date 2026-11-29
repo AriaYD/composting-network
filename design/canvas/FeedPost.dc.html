@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>近况详情</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap">
+<style>
+body{margin:0}
+a{color:#2E4B34;text-decoration:none}a:hover{color:#23231F}
+.ph{width:390px;box-sizing:border-box;background:#FAF9F6;color:#23231F;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;position:relative;overflow:hidden}
+.nav{height:44px;display:flex;align-items:center;justify-content:center;position:relative;font-size:16px;font-weight:600}
+.nav .back{position:absolute;left:10px;top:6px;font-size:24px;line-height:30px;padding:0 6px;color:#23231F}
+.nav .cap{position:absolute;right:8px;top:7px;width:80px;height:30px;border:1px solid #E6E3DA;border-radius:16px;display:flex;align-items:center;justify-content:space-around;font-size:13px;background:#fff;color:#23231F}
+.nav .me{position:absolute;right:96px;top:7px;width:30px;height:30px;border-radius:50%;background:#2E4B34;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.nav .me:hover{color:#fff;background:#23231F}
+.pg{padding:12px 15px 90px}
+.ht{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:23px;font-weight:600;line-height:1.3;margin:0}
+.hs{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:17px;font-weight:600;line-height:1.4}
+.mu{color:#8FA08A;font-size:13.5px;line-height:1.55}
+.card{display:block;background:#fff;border:1px solid #E6E3DA;border-radius:8px;padding:12px;margin-bottom:10px;color:#23231F}
+a.card:hover{color:#23231F;border-color:#2E4B34}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:7px;font-size:16px;width:100%;box-sizing:border-box;font-family:inherit;cursor:pointer}
+.bp{background:#2E4B34;color:#fff;border:0}
+.bg{background:#fff;border:1px solid #2E4B34;color:#2E4B34}
+.top{display:flex;border-bottom:1px solid #E6E3DA;margin:0 -15px 12px;padding:0 15px}
+.top button{flex:1;text-align:center;padding:10px 0;font-size:16px;color:#5c6656;border:0;background:none;border-bottom:3px solid transparent;font-family:inherit;cursor:pointer}
+.top button.on{color:#23231F;font-weight:600;border-bottom-color:#2E4B34}
+.tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11.5px;margin-right:4px}
+.t-n{background:#F3E3D7;color:#B4653A}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.date{width:46px;flex:none;text-align:center;border-radius:6px;background:#EFF4EC;padding:5px 0;align-self:flex-start}
+.date b{display:block;font-size:18px;line-height:1.1;color:#2E4B34}
+.date span{font-size:11px;color:#5c6656}
+.join{height:34px;padding:0 14px;border-radius:17px;border:1px solid #2E4B34;background:#2E4B34;color:#fff;font-size:14px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.join.done{background:#fff;color:#2E4B34}
+.cover{border-radius:6px;height:150px;margin:-2px -2px 10px;display:flex;align-items:flex-end;padding:8px 10px;box-sizing:border-box;color:#fff;font-size:12px}
+.admin{display:flex;align-items:center;gap:8px;background:#FBF6EA;border:1px dashed #D9A441;color:#7a5c10;border-radius:6px;padding:8px 10px;font-size:13px;margin-bottom:10px}
+.admin a{margin-left:auto;background:#B4653A;color:#fff;border-radius:14px;padding:4px 11px;font-size:13px;white-space:nowrap}
+.tab{position:absolute;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:1px solid #E6E3DA;display:flex;align-items:flex-start;padding-top:5px}
+.tab a{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:#5c6656}
+.tab .ico{font-size:21px;line-height:1.1}
+.tab .ctr{margin-top:-23px;color:#2E4B34}
+.tab .cb{width:50px;height:50px;border-radius:50%;background:#2E4B34;color:#fff;font-size:29px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 9px rgba(46,75,52,.35);border:3px solid #FAF9F6}
+.p{line-height:1.8;margin:0 0 12px;font-size:16px}
+</style>
+</helmet>
+<div class="ph" style="height: 1200px">
+  <div class="nav"><a class="back" href="FeedNews.dc.html" aria-label="返回">‹</a>孢子堆肥网络<span class="cap">··· ◯</span></div>
+  <div class="pg" style="padding-bottom: 40px">
+    <div><span class="tag t-n">月度近况</span></div>
+    <h1 class="ht" style="margin-top: 6px">11 月小结：三个站共接收 46 标准桶</h1>
+    <div class="mu" style="margin: 6px 0 12px">管理员·示例·阿木 · 2026-11-28 · 312 阅读</div>
+    <div class="cover" style="background: linear-gradient(135deg,#5f7a52,#2E4B34); height: 190px; margin: 0 0 6px">图：南门站十一月投递墙</div>
+    <p class="mu" style="margin: 0 0 14px; text-align: center">古城南门站门口的投递记录墙</p>
+    <p class="p">这个月三个运行中的站一共接收了 46 标准桶厨余，比十月多了 11 桶。新增 18 位投递邻居，其中 7 位是跟着孩子学校的开放日来的。</p>
+    <p class="p">古城南门站第一次超过喜洲主站，成为投递次数最多的站点。主理人说，地图上加了搜索之后，很多游客也能直接找到站点。</p>
+    <div class="cover" style="background: linear-gradient(135deg,#c69a52,#8a6a14); height: 150px; margin: 0 0 6px">图：覆盖料角快见底了</div>
+    <p class="mu" style="margin: 0 0 14px; text-align: center">喜洲主站的覆盖料角</p>
+    <p class="p">冬天最大的缺口是覆盖料。12 月 20 日起的「覆盖料收集周」，欢迎把落叶和干净木屑带到最近的站点。</p>
+    <div class="row" style="gap: 8px; margin-top: 6px">
+      <button class="btn bg" style="flex: 1" onClick="{{ like }}">{{ likeText }}</button>
+      <button class="btn bg" style="flex: 1">转发给邻居</button>
+    </div>
+    <a class="btn bp" style="margin-top: 8px" href="Feed.dc.html">去看本月活动</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { liked: false }; }
+  renderVals() {
+    return { likeText: this.state.liked ? '♥ 已点赞 43' : '♡ 点赞 42', like: () => this.setState({ liked: !this.state.liked }) };
+  }
+}
+</script>
+</body>
+</html>

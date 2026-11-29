@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>申请加入 · 选身份</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap">
+<style>
+body{margin:0}
+a{color:#2E4B34;text-decoration:none}a:hover{color:#23231F}
+.ph{width:390px;box-sizing:border-box;background:#FAF9F6;color:#23231F;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;position:relative;overflow:hidden}
+.nav{height:44px;display:flex;align-items:center;justify-content:center;position:relative;font-size:16px;font-weight:600}
+.nav .back{position:absolute;left:10px;top:6px;font-size:24px;line-height:30px;padding:0 6px;color:#23231F}
+.nav .cap{position:absolute;right:8px;top:7px;width:80px;height:30px;border:1px solid #E6E3DA;border-radius:16px;display:flex;align-items:center;justify-content:space-around;font-size:13px;background:#fff;color:#23231F}
+.pg{padding:15px 15px 40px}
+.ht{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:23px;font-weight:600;line-height:1.3;margin:0}
+.hs{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:16.5px;font-weight:600}
+.mu{color:#8FA08A;font-size:13.5px;line-height:1.55}
+.card{display:block;width:100%;box-sizing:border-box;text-align:left;background:#fff;border:1px solid #E6E3DA;border-radius:8px;padding:12px;margin-bottom:10px;color:#23231F;font-family:inherit;cursor:pointer}
+.card.on{border-color:#2E4B34;background:#EFF4EC}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:7px;font-size:16.5px;width:100%;box-sizing:border-box;font-family:inherit;cursor:pointer}
+.bp{background:#2E4B34;color:#fff;border:0}
+</style>
+</helmet>
+<div class="ph" style="height: 844px">
+  <div class="nav"><a class="back" href="Main.dc.html" aria-label="返回">‹</a>孢子堆肥网络<span class="cap">··· ◯</span></div>
+  <div class="pg">
+    <h1 class="ht">申请加入</h1>
+    <p class="mu" style="margin: 6px 0 9px">先选你想以什么身份加入：</p>
+    <sc-for list="{{ ids }}" as="it" hint-placeholder-count="3">
+      <button class="{{ it.cls }}" onClick="{{ it.pick }}">
+        <div class="hs">{{ it.title }} {{ it.mark }}</div>
+        <div class="mu">{{ it.cond }}</div>
+      </button>
+    </sc-for>
+    <a class="btn bp" href="ApplyStep2.dc.html">下一步</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { id: 'member' }; }
+  renderVals() {
+    const list = [
+      { id: 'station', title: '想成为堆肥站', cond: '条件：有场地和主理人，认同接收条件与记录规矩；从小规模起步也可以。' },
+      { id: 'partner', title: '想成为伙伴商户', cond: '条件：从两周试运行开始，物料质量责任先说清；回流是优先购买、伙伴价与寄卖，不是免费拿菜。' },
+      { id: 'member', title: '想成为参与成员', cond: '就近找一个站，按接收条件投递，倒料 + 盖木屑即可。' }
+    ];
+    return {
+      ids: list.map((x) => ({ ...x, cls: x.id === this.state.id ? 'card on' : 'card', mark: x.id === this.state.id ? '✓' : '', pick: () => this.setState({ id: x.id }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

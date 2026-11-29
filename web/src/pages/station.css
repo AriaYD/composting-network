@@ -1,0 +1,60 @@
+/* 取自 design/canvas/WebStation.dc.html 的页面样式，限定在 .pg-station 内 */
+.pg-station {
+  .backl{display:inline-flex;align-items:center;gap:4px;margin-bottom:16px;color:#5c6656}
+  .backl:hover{color:#2E4B34}
+  .ph-img{border-radius:12px;display:flex;align-items:flex-end;padding:10px 12px;color:#fff;font-size:12.5px}
+  .sec{margin-top:22px}
+  .sec:first-child{margin-top:0}
+  .st{font-size:14px;color:#5c6656;margin-bottom:8px}
+  .fl{display:inline-flex;align-items:center;gap:4px;font-size:22px;font-weight:700;color:#2E4B34}
+  .fl small{font-size:13px;font-weight:400;color:#5c6656}
+  .fl .ms{font-size:22px}
+  .hero{position:relative;height:300px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#5f7a52,#2E4B34);display:flex;align-items:flex-end}
+  .hero .cap{position:absolute;right:16px;top:14px;color:#fff;opacity:.8;font-size:12.5px}
+  .hero .in{padding:24px 28px;color:#fff;width:100%;background:linear-gradient(0deg,rgba(0,0,0,.35),rgba(0,0,0,0))}
+  .hero h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:32px;font-weight:600;margin:0}
+  .hero .meta{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+  .hero .tag{background:rgba(255,255,255,.18);color:#fff}
+  .hero .fl{color:#fff}.hero .fl small{color:rgba(255,255,255,.8)}
+  .cols{display:grid;grid-template-columns:1fr 380px;gap:24px;margin-top:24px;align-items:start}
+  .side{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px}
+  .lead{font-size:17px;line-height:1.7;margin:0}
+  .desc{font-size:15px;line-height:1.75;color:#3c4237;margin:8px 0 0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chips span{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 12px;border-radius:15px;background:#EFF4EC;color:#2E4B34;font-size:13.5px}
+  .chips .ms{font-size:16px}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .gallery .ph-img{height:140px}
+  .steps{display:flex;flex-direction:column;gap:10px}
+  .step{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.6}
+  .step b{width:26px;height:26px;border-radius:50%;background:#2E4B34;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+  .warn{display:flex;align-items:center;gap:8px;margin-top:12px;background:#FBF6EA;border:1px dashed #D9A441;color:#7a5c10;border-radius:8px;padding:10px 12px;font-size:14px}
+  .warn .ms{font-size:20px}
+  .rules{display:grid;grid-template-columns:110px 1fr;gap:10px 14px;font-size:15px;line-height:1.6}
+  .rules dt{color:#5c6656;margin:0}
+  .rules dd{margin:0}
+  .ban{display:flex;gap:6px;flex-wrap:wrap}
+  .ban span{height:28px;display:inline-flex;align-items:center;padding:0 10px;border-radius:14px;background:#F1EFE8;color:#5c6656;font-size:13px}
+  .tl{position:relative;margin-top:6px}
+  .tl .it{position:relative;padding:0 0 16px 26px}
+  .tl .it:last-child{padding-bottom:0}
+  .tl .it::before{content:"";position:absolute;left:6px;top:8px;bottom:-8px;width:2px;background:#E6E3DA}
+  .tl .it:last-child::before{display:none}
+  .tl .dot{position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:#2E4B34;border:3px solid #E7EFE4}
+  .tl .d{font-size:12.5px;color:#8FA08A}
+  .tl .t{font-size:14.5px;line-height:1.55}
+  .ppl{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:8px}
+  .anon{display:inline-flex;align-items:center;gap:7px;color:#5c6656}
+  .anon .uav{background:#C5C9BF}
+  @media (max-width:767px){
+    .hero{height:220px;border-radius:12px}
+    .hero h1{font-size:24px}
+    .hero .in{padding:16px}
+    .cols{grid-template-columns:1fr;gap:14px;margin-top:14px}
+    .side{position:static}
+    .gallery{grid-template-columns:1fr 1fr}
+    .gallery .ph-img{height:110px}
+    .rules{grid-template-columns:1fr;gap:4px}
+    .rules dd{margin-bottom:8px}
+  }
+}

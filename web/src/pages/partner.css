@@ -1,0 +1,41 @@
+/* 取自 design/canvas/WebPartner.dc.html 的页面样式，限定在 .pg-partner 内 */
+.pg-partner {
+  .backl{display:inline-flex;align-items:center;gap:4px;margin-bottom:16px;color:#5c6656}
+  .backl:hover{color:#2E4B34}
+  .ph-img{border-radius:12px;display:flex;align-items:flex-end;padding:10px 12px;color:#fff;font-size:12.5px}
+  .sec{margin-top:22px}
+  .sec:first-child{margin-top:0}
+  .st{font-size:14px;color:#5c6656;margin-bottom:8px}
+  .fl{display:inline-flex;align-items:center;gap:4px;font-size:22px;font-weight:700;color:#2E4B34}
+  .fl small{font-size:13px;font-weight:400;color:#5c6656}
+  .fl .ms{font-size:22px}
+  .ph-head{display:flex;align-items:center;gap:20px}
+  .logo2{width:96px;height:96px;border-radius:20px;background:#B4653A;color:#fff;font-size:40px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+  .ph-head h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:30px;font-weight:600;margin:0}
+  .ph-head .meta{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .ph-head .join{margin-left:auto}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+  .kpi{background:#fff;border:1px solid #E6E3DA;border-radius:12px;padding:18px 20px}
+  .kpi .ic{width:40px;height:40px;border-radius:10px;background:#F3E3D7;color:#B4653A;display:flex;align-items:center;justify-content:center}
+  .kpi b{display:block;font-size:30px;color:#23231F;margin-top:10px;line-height:1.2}
+  .kpi span{font-size:13.5px;color:#5c6656}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .perk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #F0EEE7;font-size:15px;line-height:1.6}
+  .perk:last-child{border-bottom:0}
+  .perk .ms{color:#B4653A;font-size:22px}
+  .steps{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .step{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+  .step b{width:26px;height:26px;border-radius:50%;background:#2E4B34;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+  .cover{height:180px;border-radius:12px;background:linear-gradient(135deg,#b4653a,#7a4022);display:flex;align-items:flex-end;padding:10px 12px;color:#fff;font-size:12.5px;margin-bottom:14px}
+  @media (max-width:767px){
+    .ph-head{flex-wrap:wrap;gap:14px}
+    .logo2{width:64px;height:64px;font-size:28px;border-radius:14px}
+    .ph-head h1{font-size:22px}
+    .ph-head .join{margin-left:0;width:100%}
+    .kpis{grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+    .kpi{padding:12px}
+    .kpi .ic{display:none}
+    .kpi b{font-size:22px;margin-top:0}
+    .cols{grid-template-columns:1fr}
+  }
+}

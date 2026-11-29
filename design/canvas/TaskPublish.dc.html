@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>发布任务</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap">
+<style>
+body{margin:0}
+a{color:#2E4B34;text-decoration:none}a:hover{color:#23231F}
+.ph{width:390px;box-sizing:border-box;background:#FAF9F6;color:#23231F;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;position:relative;overflow:hidden}
+.nav{height:44px;display:flex;align-items:center;justify-content:center;position:relative;font-size:16px;font-weight:600}
+.nav .back{position:absolute;left:10px;top:6px;font-size:24px;line-height:30px;padding:0 6px;color:#23231F}
+.nav .cap{position:absolute;right:8px;top:7px;width:80px;height:30px;border:1px solid #E6E3DA;border-radius:16px;display:flex;align-items:center;justify-content:space-around;font-size:13px;background:#fff;color:#23231F}
+.pg{padding:15px 15px 40px}
+.ht{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:23px;font-weight:600;line-height:1.3;margin:0}
+.mu{color:#8FA08A;font-size:13.5px;line-height:1.55}
+.card{background:#fff;border:1px solid #E6E3DA;border-radius:8px;padding:4px 12px 12px;margin-bottom:10px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:7px;font-size:16.5px;width:100%;box-sizing:border-box;font-family:inherit;cursor:pointer}
+.bp{background:#2E4B34;color:#fff;border:0}
+.bg{background:#fff;border:1px solid #2E4B34;color:#2E4B34}
+.chip{display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #E6E3DA;background:#fff;margin:0 6px 6px 0;font-size:14.5px;color:#23231F;font-family:inherit;cursor:pointer}
+.chip.on{background:#2E4B34;color:#fff;border-color:#2E4B34}
+.lb{display:block;font-size:13.5px;color:#5c6656;margin:12px 0 6px}
+.lb i{font-style:normal;color:#B4653A}
+.input{display:block;width:100%;box-sizing:border-box;background:#fff;border:1px solid #E6E3DA;border-radius:6px;padding:11px;font-size:15.5px;color:#23231F;font-family:inherit;line-height:1.5;resize:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.who{display:flex;gap:8px}
+.who button{flex:1;text-align:left;border:1px solid #E6E3DA;border-radius:8px;background:#fff;padding:10px 12px;font-family:inherit;cursor:pointer;color:#23231F}
+.who button.on{border-color:#2E4B34;background:#EFF4EC}
+.who b{display:block;font-size:15.5px}
+.who span{font-size:12.5px;color:#5c6656}
+.err{color:#B4653A;font-size:13px;margin-top:5px}
+.done{text-align:center;padding:40px 10px 20px}
+.done .ok{width:64px;height:64px;border-radius:50%;background:#E7EFE4;color:#2E4B34;font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.sw{width:46px;height:28px;accent-color:#2E4B34}
+</style>
+</helmet>
+<div class="ph" style="height: 1240px">
+  <div class="nav"><a class="back" href="SupportTasks.dc.html" aria-label="返回">‹</a>孢子堆肥网络<span class="cap">··· ◯</span></div>
+  <div class="pg">
+    <sc-if value="{{ editing }}" hint-placeholder-val="{{ true }}">
+      <h1 class="ht">发布任务</h1>
+      <p class="mu" style="margin: 5px 0 10px">说清要做什么、在哪、给什么回报。提交后先审后发，通常半天内上线。</p>
+      <div class="card">
+        <span class="lb">以什么身份发布</span>
+        <div class="who">
+          <sc-for list="{{ whos }}" as="w" hint-placeholder-count="2">
+            <button class="{{ w.cls }}" onClick="{{ w.pick }}"><b>{{ w.name }}</b><span>{{ w.sub }}</span></button>
+          </sc-for>
+        </div>
+        <label class="lb" for="tp-title">任务标题 <i>*</i></label>
+        <input id="tp-title" class="input" placeholder="例如：周末帮忙翻堆" value="{{ title }}" onInput="{{ setTitle }}">
+        <sc-if value="{{ showErr }}" hint-placeholder-val="{{ false }}"><div class="err">请填写任务标题</div></sc-if>
+        <span class="lb">任务类型</span>
+        <div>
+          <sc-for list="{{ types }}" as="t" hint-placeholder-count="5">
+            <button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.name }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div class="card">
+        <label class="lb" for="tp-place">地点</label>
+        <select id="tp-place" class="input" style="appearance: auto">
+          <option>示例·古城南门站（距你 0.6 km）</option>
+          <option>示例·喜洲主站</option>
+          <option>示例·银桥站</option>
+          <option>自定义地址…</option>
+        </select>
+        <div class="row">
+          <span style="flex: 1"><label class="lb" for="tp-time">时间</label><input id="tp-time" class="input" placeholder="12-06 周六 09:00"></span>
+          <span style="width: 110px"><label class="lb" for="tp-n">需要人数</label><input id="tp-n" class="input" type="number" min="1" value="2"></span>
+        </div>
+        <span class="lb">给领取人的回报</span>
+        <div>
+          <sc-for list="{{ rewards }}" as="r" hint-placeholder-count="4">
+            <button class="{{ r.cls }}" onClick="{{ r.pick }}">{{ r.name }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div class="card">
+        <label class="lb" for="tp-desc">任务说明</label>
+        <textarea id="tp-desc" class="input" style="height: 90px" placeholder="要做什么、带什么、注意什么"></textarea>
+        <div class="row" style="margin-top: 12px"><label for="tp-contact">领取后才显示我的联系方式</label><input id="tp-contact" class="sw" type="checkbox" checked></div>
+      </div>
+      <button class="btn bp" onClick="{{ submit }}">提交审核</button>
+      <a class="btn bg" style="margin-top: 8px" href="SupportTasks.dc.html">取消</a>
+    </sc-if>
+    <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+      <div class="done">
+        <div class="ok">✓</div>
+        <h1 class="ht">已提交，等待审核</h1>
+        <p class="mu" style="margin-top: 8px">「{{ title }}」审核通过后会出现在任务列表里，有人领取时会通知你。</p>
+      </div>
+      <a class="btn bp" href="SupportTasks.dc.html">回到任务列表</a>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1240}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { who: 'person', type: 0, reward: 0, title: '', err: false, sent: false }; }
+  renderVals() {
+    const s = this.state;
+    const types = ['翻堆帮手', '厨余运送', '覆盖料收集', '活动志愿', '其他'];
+    const rewards = ['肥力 +1', '肥力 +3', '伙伴价/优惠', '无偿互助'];
+    return {
+      editing: !s.sent, submitted: s.sent,
+      whos: [{ k: 'person', name: '个人', sub: '以我的成员身份' }, { k: 'shop', name: '商户', sub: '示例·山丘咖啡' }].map((w) => ({ ...w, cls: w.k === s.who ? 'on' : '', pick: () => this.setState({ who: w.k }) })),
+      title: s.title,
+      setTitle: (e) => this.setState({ title: e.target.value, err: false }),
+      showErr: s.err,
+      types: types.map((n, i) => ({ name: n, cls: i === s.type ? 'chip on' : 'chip', pick: () => this.setState({ type: i }) })),
+      rewards: rewards.map((n, i) => ({ name: n, cls: i === s.reward ? 'chip on' : 'chip', pick: () => this.setState({ reward: i }) })),
+      submit: () => (s.title.trim() ? this.setState({ sent: true }) : this.setState({ err: true }))
+    };
+  }
+}
+</script>
+</body>
+</html>

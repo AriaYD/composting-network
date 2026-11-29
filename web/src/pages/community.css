@@ -1,0 +1,46 @@
+/* 取自 design/canvas/WebCommunity.dc.html 的页面样式，限定在 .pg-community 内 */
+.pg-community {
+  .comm{display:grid;grid-template-columns:220px 1fr;gap:28px}
+  .snav{display:flex;flex-direction:column;gap:4px}
+  .snav button{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border:0;border-radius:9px;background:none;font-size:15.5px;color:#3c4237;cursor:pointer;text-align:left}
+  .snav button:hover{background:#F3F5F1}
+  .snav button.on{background:#2E4B34;color:#fff;font-weight:600}
+  .doc{margin-top:18px;padding:14px}
+  .doc .row{justify-content:flex-start}
+  .subs{display:flex;border-bottom:1px solid #E6E3DA;margin-bottom:16px;overflow-x:auto}
+  .subs button{flex:none;border:0;background:none;font-size:15px;color:#5c6656;padding:11px 18px;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
+  .subs button.on{color:#2E4B34;font-weight:600;border-bottom-color:#2E4B34}
+  .intro{background:#EFF4EC;border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.7;color:#2E4B34;margin-bottom:16px}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .kc .ic{width:40px;height:40px;border-radius:10px;background:#EFF4EC;color:#2E4B34;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .kc .t{font-family:"Noto Serif SC","Songti SC",serif;font-size:16.5px;font-weight:600;line-height:1.45}
+  .bar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .bar .r{margin-left:auto}
+  .locb{display:inline-flex;align-items:center;gap:6px;background:#EEF3FC;color:#2c4f8f;border-radius:17px;height:34px;padding:0 14px;font-size:14px}
+  .ct{font-family:"Noto Serif SC","Songti SC",serif;font-size:17px;font-weight:600}
+  .date{width:54px;flex:none;text-align:center;border-radius:9px;background:#F1EFE8;padding:6px 0;align-self:flex-start}
+  .date b{display:block;font-size:21px;line-height:1.1}
+  .date span{font-size:11.5px;color:#5c6656}
+  .take{height:34px;padding:0 16px;border-radius:17px;border:1px solid #2E4B34;background:#2E4B34;color:#fff;font-size:14px;cursor:pointer}
+  .take.done{background:#fff;color:#2E4B34}
+  .take.full{background:#EDEBE4;border-color:#EDEBE4;color:#8FA08A;cursor:default}
+  .ask{display:flex;gap:10px;margin-bottom:16px}
+  .ask input{flex:1;height:46px;border:1px solid #E6E3DA;border-radius:8px;padding:0 14px;font-size:15px;font-family:inherit;background:#fff}
+  .qa .q{font-size:16.5px;font-weight:600}
+  .qa .a{margin-top:12px;padding:12px 14px;background:#FAF9F6;border-radius:8px;line-height:1.7;font-size:14.5px}
+  @media (max-width:767px){
+    .comm{grid-template-columns:1fr;gap:12px}
+    .snav{flex-direction:row;overflow-x:auto}
+    .snav button{flex:none;height:38px;padding:0 14px;border:1px solid #E6E3DA;background:#fff;border-radius:19px}
+    .snav button .ms{display:none}
+    .doc{display:none}
+    .g3,.g2{grid-template-columns:1fr}
+    .ask{flex-direction:column}
+  }
+  /* 修正：设计稿在手机宽度下把这一行改成纵向排列后，flex:1 会把固定高度的控件压扁 */
+  @media (max-width:767px){.ask input{flex:none}}
+  .take{white-space:nowrap;flex:none}
+  /* 新增的回答行：手机上保持一行，不像提问框那样占两行 */
+  @media (max-width:767px){.ask.ans{flex-direction:row}.ask.ans input{flex:1;min-width:0}.ask.ans .btn{padding:0 16px}}
+}

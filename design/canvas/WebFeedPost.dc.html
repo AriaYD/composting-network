@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>孢子堆肥网络 · 近况详情</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9F6;color:#23231F;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.5}
+a{color:#2E4B34;text-decoration:none}
+button{font-family:inherit}
+.ms{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;font-size:20px;vertical-align:middle}
+.serif{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-weight:600}
+.top{position:sticky;top:0;z-index:30;height:64px;background:#fff;border-bottom:1px solid #E6E3DA}
+.top .in{max-width:1280px;margin:0 auto;height:100%;display:flex;align-items:center;gap:36px;padding:0 32px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Noto Serif SC","Songti SC",serif;font-size:19px;font-weight:600;color:#23231F;white-space:nowrap}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:#2E4B34;color:#fff;display:flex;align-items:center;justify-content:center}
+.mainnav{display:flex;gap:4px}
+.mainnav a{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:8px;color:#5c6656}
+.mainnav a:hover{background:#F3F5F1;color:#23231F}
+.mainnav a.on{background:#EFF4EC;color:#2E4B34;font-weight:600}
+.act{margin-left:auto;display:flex;align-items:center;gap:16px}
+.rec{display:flex;align-items:center;gap:4px;height:40px;padding:0 18px 0 14px;border-radius:20px;background:#2E4B34;color:#fff;font-weight:600}
+.rec:hover{background:#25402b;color:#fff}
+.me{display:flex;align-items:center;gap:8px;color:#23231F;padding:4px 10px 4px 4px;border-radius:22px}
+.me:hover{background:#F3F5F1;color:#23231F}
+.av{width:34px;height:34px;border-radius:50%;background:#2E4B34;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:none}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 32px 56px}
+.card{background:#fff;border:1px solid #E6E3DA;border-radius:12px;padding:18px}
+.h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:28px;font-weight:600;margin:0;line-height:1.3}
+.h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:18px;font-weight:600;margin:0}
+.mu{color:#8FA08A;font-size:13.5px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 14px;border-radius:17px;border:1px solid #E6E3DA;background:#fff;color:#23231F;font-size:14.5px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:#2E4B34}
+.chip.on{background:#2E4B34;border-color:#2E4B34;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 20px;border-radius:8px;font-size:15.5px;cursor:pointer;border:0;white-space:nowrap}
+.bp{background:#2E4B34;color:#fff}.bp:hover{background:#25402b;color:#fff}
+.bg{background:#fff;color:#2E4B34;border:1px solid #2E4B34}.bg:hover{background:#F3F5F1}
+.tag{display:inline-block;padding:1px 8px;border-radius:4px;font-size:12px;white-space:nowrap}
+.t-run{background:#E7EFE4;color:#2E4B34}.t-prep{background:#F7ECD2;color:#8a6a14}.t-o{background:#F3E3D7;color:#B4653A}
+.seg{display:inline-flex;background:#EFEDE6;border-radius:9px;padding:3px}
+.seg button{border:0;background:transparent;font-size:14.5px;color:#5c6656;height:34px;padding:0 16px;border-radius:7px;cursor:pointer}
+.seg button.on{background:#fff;color:#23231F;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.user{display:inline-flex;align-items:center;gap:7px;color:#23231F}
+.user:hover{color:#2E4B34}.user:hover .un{text-decoration:underline}
+.uav{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:600;flex:none}
+.mtab{display:none;position:fixed;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:1px solid #E6E3DA;align-items:flex-start;padding-top:6px;z-index:30}
+.mtab a{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:#5c6656;gap:2px}
+.mtab a.on{color:#2E4B34;font-weight:600}
+.mtab .ms{font-size:24px}
+.mtab .ctr{margin-top:-24px;color:#2E4B34}
+.mtab .cb{width:50px;height:50px;border-radius:50%;background:#2E4B34;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 9px rgba(46,75,52,.35);border:3px solid #FAF9F6}
+.mtab .cb .ms{font-size:30px}
+@media (max-width:767px){
+  .top{height:48px}
+  .top .in{padding:0 14px;justify-content:center}
+  .brand{font-size:16px}.brand .logo{width:28px;height:28px}.brand .logo .ms{font-size:17px}
+  .mainnav,.act{display:none}
+  .wrap{padding:14px 14px 92px}
+  .h1{font-size:22px}
+  .mtab{display:flex}
+}
+
+.backl{display:inline-flex;align-items:center;gap:4px;margin-bottom:16px;color:#5c6656}
+.backl:hover{color:#2E4B34}
+.ph-img{border-radius:12px;display:flex;align-items:flex-end;padding:10px 12px;color:#fff;font-size:12.5px}
+.sec{margin-top:22px}
+.sec:first-child{margin-top:0}
+.st{font-size:14px;color:#5c6656;margin-bottom:8px}
+.fl{display:inline-flex;align-items:center;gap:4px;font-size:22px;font-weight:700;color:#2E4B34}
+.fl small{font-size:13px;font-weight:400;color:#5c6656}
+.fl .ms{font-size:22px}
+
+.art{max-width:760px;margin:0 auto}
+.art h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:34px;font-weight:600;line-height:1.35;margin:12px 0 0}
+.byline{display:flex;align-items:center;gap:10px;margin:16px 0 26px;color:#5c6656;font-size:14px}
+.fig{margin:0 0 26px}
+.fig .ph-img{height:400px}
+.fig figcaption{text-align:center;color:#8FA08A;font-size:13px;margin-top:8px}
+.art p.b{font-size:17.5px;line-height:1.95;margin:0 0 22px;color:#2b2f27}
+.acts{display:flex;gap:10px;margin-top:10px;padding-top:22px;border-top:1px solid #E6E3DA}
+.acts .btn{flex:1}
+@media (max-width:767px){
+  .art h1{font-size:24px}
+  .fig .ph-img{height:220px}
+  .art p.b{font-size:16px;line-height:1.85}
+  .acts{flex-direction:column}
+}
+</style>
+</helmet>
+<div class="app">
+<header class="top"><div class="in"><a class="brand" href="WebMap.dc.html"><span class="logo"><span class="ms" aria-hidden="true">eco</span></span>孢子堆肥网络</a><nav class="mainnav" aria-label="主导航"><a href="WebMap.dc.html"><span class="ms" aria-hidden="true">map</span>地图</a><a href="WebFeed.dc.html" class="on" aria-current="page"><span class="ms" aria-hidden="true">filter_vintage</span>动态</a><a href="WebCommunity.dc.html"><span class="ms" aria-hidden="true">groups</span>社区</a></nav><div class="act"><a class="rec" href="WebRecord.dc.html"><span class="ms" aria-hidden="true">add</span>记一笔</a><a class="me" href="WebMine.dc.html" aria-label="我的"><span class="av">周</span><span class="nm">示例·老周</span></a></div></div></header>
+<main class="wrap">
+  <article class="art">
+    <a class="backl" href="WebFeed.dc.html"><span class="ms" aria-hidden="true">arrow_back</span>返回动态</a>
+    <div><span class="tag t-o">月度近况</span></div>
+    <h1>11 月小结：三个站共接收 46 标准桶</h1>
+    <div class="byline"><span class="uav" style="background: #5f7f86">木</span>管理员·示例·阿木 · 2026-11-28 · 312 阅读</div>
+    <figure class="fig"><div class="ph-img" style="background: linear-gradient(135deg,#5f7a52,#2E4B34)">图：南门站十一月投递墙</div><figcaption>古城南门站门口的投递记录墙</figcaption></figure>
+    <p class="b">这个月三个运行中的站一共接收了 46 标准桶厨余，比十月多了 11 桶。新增 18 位投递邻居，其中 7 位是跟着孩子学校的开放日来的。</p>
+    <p class="b">古城南门站第一次超过喜洲主站，成为投递次数最多的站点。主理人说，地图上加了搜索之后，很多游客也能直接找到站点。</p>
+    <figure class="fig"><div class="ph-img" style="background: linear-gradient(135deg,#c69a52,#8a6a14); height: 300px">图：覆盖料角快见底了</div><figcaption>喜洲主站的覆盖料角</figcaption></figure>
+    <p class="b">冬天最大的缺口是覆盖料。12 月 20 日起的「覆盖料收集周」，欢迎把落叶和干净木屑带到最近的站点。</p>
+    <div class="acts">
+      <button class="btn bg" onClick="{{ like }}"><span class="ms" aria-hidden="true">{{ likeIcon }}</span>{{ likeText }}</button>
+      <button class="btn bg"><span class="ms" aria-hidden="true">share</span>转发给邻居</button>
+      <a class="btn bp" href="WebFeed.dc.html"><span class="ms" aria-hidden="true">event</span>去看本月活动</a>
+    </div>
+  </article>
+</main>
+<nav class="mtab" aria-label="底部导航"><a href="WebMap.dc.html"><span class="ms" aria-hidden="true">map</span>地图</a><a href="WebFeed.dc.html" class="on" aria-current="page"><span class="ms" aria-hidden="true">filter_vintage</span>动态</a><a href="WebRecord.dc.html" class="ctr"><span class="cb"><span class="ms" aria-hidden="true">add</span></span>记一笔</a><a href="WebCommunity.dc.html"><span class="ms" aria-hidden="true">groups</span>社区</a><a href="WebMine.dc.html"><span class="ms" aria-hidden="true">person</span>我的</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { liked: false }; }
+  renderVals() {
+    const l = this.state.liked;
+    return { likeText: l ? '已点赞 43' : '点赞 42', likeIcon: l ? 'favorite' : 'favorite_border', like: () => this.setState({ liked: !l }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+/* 取自 design/canvas/WebRecord.dc.html 的页面样式，限定在 .pg-record 内 */
+.pg-record {
+  .backdrop{position:relative;min-height:836px;background:#EEF0E8;overflow:hidden}
+  .backdrop .lake{position:absolute;left:52%;top:8%;width:26%;height:86%;border-radius:58% 42% 46% 54%;background:#D6E4E6;transform:rotate(-10deg)}
+  .dim{position:absolute;inset:0;background:rgba(20,22,18,.45);display:flex;align-items:center;justify-content:center;padding:24px}
+  .sheet{width:560px;max-width:100%;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden}
+  .shead{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid #F0EEE7}
+  .shead .x{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#5c6656}
+  .shead .x:hover{background:#F3F5F1}
+  .sbody{padding:6px 22px 4px}
+  .lb{display:block;font-size:14px;color:#5c6656;margin:16px 0 8px}
+  .lb em{font-style:normal;color:#8FA08A}
+  .sel{position:relative}
+  .sel select{appearance:none;-webkit-appearance:none;width:100%;height:48px;background:#fff;border:1px solid #E6E3DA;border-radius:8px;padding:0 40px 0 14px;font-size:15.5px;color:#23231F;font-family:inherit;cursor:pointer}
+  .sel .ms{position:absolute;right:12px;top:12px;color:#5c6656;pointer-events:none;font-size:24px}
+  .gps{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#2E4B34;margin-top:8px}
+  .gps .ms{font-size:18px;color:#3d7be0}
+  .gps button{margin-left:auto;border:0;background:none;color:#2E4B34;font-size:13.5px;cursor:pointer;text-decoration:underline}
+  .photos{display:flex;gap:10px}
+  .ph-add{width:84px;height:84px;border:1px dashed #A9B0A4;border-radius:10px;background:#FAF9F6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#5c6656;font-size:12.5px;cursor:pointer}
+  .ph-add .ms{font-size:26px;color:#2E4B34}
+  .ph-img{width:84px;height:84px;border-radius:10px;background:linear-gradient(135deg,#9bb08f,#5f7a52);position:relative}
+  .ph-img button{position:absolute;right:-7px;top:-7px;width:24px;height:24px;border-radius:50%;border:0;background:#23231F;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .ph-img button .ms{font-size:15px}
+  .cnt{display:flex;align-items:center;gap:14px;margin-top:12px}
+  .step{display:inline-flex;align-items:center;border:1px solid #E6E3DA;border-radius:8px;overflow:hidden}
+  .step button{width:40px;height:40px;border:0;background:#fff;cursor:pointer;color:#2E4B34;display:flex;align-items:center;justify-content:center}
+  .step button:hover{background:#F3F5F1}
+  .step b{min-width:44px;text-align:center;font-size:16px}
+  .std{font-size:15px;color:#2E4B34;font-weight:600}
+  .sfoot{display:flex;gap:10px;padding:18px 22px 22px}
+  .sfoot .btn{flex:1}
+  .ok{text-align:center;padding:40px 22px 30px}
+  .ok .c{width:72px;height:72px;border-radius:50%;background:#E7EFE4;color:#2E4B34;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+  .ok .c .ms{font-size:40px}
+  @media (max-width:767px){
+    .backdrop{min-height:calc(100vh - 48px)}
+    .dim{align-items:flex-end;padding:0}
+    .sheet{border-radius:16px 16px 0 0;width:100%}
+    .sfoot{flex-direction:column;padding-bottom:84px}
+  }
+  /* 修正：设计稿在手机宽度下把这一行改成纵向排列后，flex:1 会把固定高度的控件压扁 */
+  @media (max-width:767px){.sfoot .btn{flex:none}}
+}

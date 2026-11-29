@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>记一笔</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap">
+<style>
+body{margin:0}
+a{color:#2E4B34;text-decoration:none}a:hover{color:#23231F}
+.ph{width:390px;box-sizing:border-box;background:#FAF9F6;color:#23231F;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;position:relative;overflow:hidden}
+.nav{height:44px;display:flex;align-items:center;justify-content:center;position:relative;font-size:16px;font-weight:600}
+.nav .back{position:absolute;left:10px;top:6px;font-size:24px;line-height:30px;padding:0 6px;color:#23231F}
+.nav .cap{position:absolute;right:8px;top:7px;width:80px;height:30px;border:1px solid #E6E3DA;border-radius:16px;display:flex;align-items:center;justify-content:space-around;font-size:13px;background:#fff;color:#23231F}
+.pg{padding:15px 15px 40px}
+.ht{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:23px;font-weight:600;line-height:1.3;margin:0}
+.mu{color:#8FA08A;font-size:13.5px;line-height:1.55}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:7px;font-size:16.5px;width:100%;box-sizing:border-box;font-family:inherit;cursor:pointer}
+.bp{background:#2E4B34;color:#fff;border:0}
+.bg{background:#fff;border:1px solid #2E4B34;color:#2E4B34}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;border:1px solid #E6E3DA;background:#fff;margin:0 6px 6px 0;font-size:14.5px;color:#23231F;font-family:inherit;cursor:pointer}
+.chip.on{background:#2E4B34;color:#fff;border-color:#2E4B34}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lb{font-size:13.5px;color:#5c6656;margin:14px 0 6px}
+.lb em{font-style:normal;color:#8FA08A}
+.input{background:#fff;border:1px solid #E6E3DA;border-radius:6px;padding:11px;font-size:15.5px;color:#23231F;font-family:inherit}
+.sel{position:relative}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;height:48px;background:#fff;border:1px solid #E6E3DA;border-radius:6px;padding:0 36px 0 12px;font-size:16px;color:#23231F;font-family:inherit;cursor:pointer}
+.sel::after{content:"▾";position:absolute;right:13px;top:13px;color:#5c6656;pointer-events:none}
+.gps{display:flex;align-items:center;gap:6px;font-size:13px;color:#2E4B34;margin-top:6px}
+.gps .dot{width:8px;height:8px;border-radius:50%;background:#3d7be0;box-shadow:0 0 0 3px rgba(61,123,224,.2)}
+.gps button{margin-left:auto;border:0;background:none;color:#2E4B34;font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit;padding:4px 0}
+.photos{display:flex;gap:8px}
+.ph-add{width:76px;height:76px;border:1px dashed #A9B0A4;border-radius:8px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5c6656;font-size:12px;cursor:pointer;font-family:inherit}
+.ph-add b{font-size:24px;font-weight:400;line-height:1;color:#2E4B34}
+.ph-img{width:76px;height:76px;border-radius:8px;background:linear-gradient(135deg,#9bb08f,#5f7a52);position:relative}
+.ph-img button{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#23231F;color:#fff;font-size:12px;cursor:pointer}
+</style>
+</helmet>
+<div class="ph" style="height: 844px">
+  <div class="nav"><a class="back" href="Main.dc.html" aria-label="返回">‹</a>孢子堆肥网络<span class="cap">··· ◯</span></div>
+  <div class="pg">
+    <h1 class="ht">记一笔</h1>
+    <div class="lb">1 · 堆肥站</div>
+    <div class="sel">
+      <select aria-label="选择堆肥站" onChange="{{ setStation }}">
+        <sc-for list="{{ stations }}" as="s" hint-placeholder-count="4">
+          <option value="{{ s.key }}">{{ s.name }} · {{ s.dist }}</option>
+        </sc-for>
+      </select>
+    </div>
+    <div class="gps"><span class="dot"></span>{{ gpsText }}<button onClick="{{ relocate }}">重新定位</button></div>
+    <div class="lb">2 · 照片 <em>（选填）</em></div>
+    <div class="photos">
+      <sc-for list="{{ photos }}" as="p" hint-placeholder-count="0">
+        <div class="ph-img"><button aria-label="删除照片" onClick="{{ p.del }}">✕</button></div>
+      </sc-for>
+      <sc-if value="{{ canAdd }}" hint-placeholder-val="{{ true }}">
+        <button class="ph-add" onClick="{{ addPhoto }}"><b>＋</b>拍照/相册</button>
+      </sc-if>
+    </div>
+    <div class="lb">3 · 容器大小</div>
+    <div>
+      <sc-for list="{{ containers }}" as="c" hint-placeholder-count="3">
+        <button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.name }} ×{{ c.factor }}</button>
+      </sc-for>
+    </div>
+    <div class="row" style="margin: 6px 0">
+      <label for="rec-count">个数</label>
+      <input id="rec-count" class="input" style="width: 70px" type="number" min="1" value="{{ count }}" onChange="{{ setCount }}">
+    </div>
+    <div class="mu">= {{ std }} 标准桶</div>
+    <button class="btn bp" style="margin-top: 12px">提交这一笔</button>
+    <button class="btn bg" style="margin-top: 8px">NFC 碰一碰打卡（仅 Android）</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { key: 'bucket', count: 1, st: 'gucheng', manual: false, photos: 0 }; }
+  renderVals() {
+    const list = [{ key: 'small', name: '小盆', factor: 0.5 }, { key: 'bucket', name: '家用桶', factor: 1 }, { key: 'basket', name: '大筐', factor: 2 }];
+    const sts = [
+      { key: 'gucheng', name: '示例·古城南门站', dist: '0.6 km' },
+      { key: 'yinqiao', name: '示例·银桥站', dist: '7.8 km' },
+      { key: 'caicun', name: '示例·才村站（筹备中）', dist: '9.1 km' },
+      { key: 'xizhou', name: '示例·喜洲主站', dist: '18.4 km' }
+    ];
+    const cur = list.filter((x) => x.key === this.state.key)[0];
+    const st = sts.filter((s) => s.key === this.state.st)[0];
+    const n = this.state.photos;
+    return {
+      stations: sts.map((s) => ({ ...s, sel: s.key === this.state.st })),
+      setStation: (e) => this.setState({ st: e.target.value, manual: true }),
+      gpsText: this.state.manual ? '距你 ' + st.dist : '已定位 · 最近 ' + st.dist,
+      relocate: () => this.setState({ st: 'gucheng', manual: false }),
+      photos: Array.from({ length: n }, (_, i) => ({ del: () => this.setState({ photos: n - 1 }) })),
+      canAdd: n < 3,
+      addPhoto: () => this.setState({ photos: Math.min(3, n + 1) }),
+      containers: list.map((x) => ({ ...x, cls: x.key === this.state.key ? 'chip on' : 'chip', pick: () => this.setState({ key: x.key }) })),
+      count: this.state.count,
+      std: cur.factor * this.state.count,
+      setCount: (e) => this.setState({ count: Math.max(1, parseInt(e.target.value, 10) || 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+/* 取自 design/canvas/WebReview.dc.html 的页面样式，限定在 .pg-review 内 */
+.pg-review {
+  .backl{display:inline-flex;align-items:center;gap:4px;margin-bottom:14px;color:#5c6656}
+  .rv{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-top:18px}
+  .col .ch{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .cnt{min-width:24px;height:24px;border-radius:12px;background:#B4653A;color:#fff;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 7px}
+  .cnt.z{background:#EDEBE4;color:#8FA08A}
+  .rc{display:flex;flex-direction:column;gap:10px}
+  .rc .meta{display:grid;grid-template-columns:72px 1fr;gap:6px 10px;font-size:14.5px}
+  .rc .meta span:nth-child(odd){color:#8FA08A}
+  .input{display:block;width:100%;background:#fff;border:1px solid #E6E3DA;border-radius:8px;padding:11px 12px;font-size:15px;font-family:inherit}
+  .prog{height:6px;background:#EDEBE4;border-radius:3px;overflow:hidden;width:120px}
+  .prog div{height:100%;background:#D9A441}
+  .miss{display:flex;gap:6px;flex-wrap:wrap}
+  .btns{display:flex;gap:10px}
+  .btns .btn{flex:1}
+  .empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:40px 0;color:#8FA08A}
+  .empty .ms{font-size:40px;color:#CFE0C8}
+  @media (max-width:767px){
+    .rv{grid-template-columns:1fr;gap:18px}
+  }
+}

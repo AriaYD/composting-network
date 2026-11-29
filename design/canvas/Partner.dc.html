@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>伙伴商户页</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap">
+<style>
+body{margin:0}
+a{color:#2E4B34;text-decoration:none}a:hover{color:#23231F}
+.ph{width:390px;box-sizing:border-box;background:#FAF9F6;color:#23231F;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;position:relative;overflow:hidden}
+.nav{height:44px;display:flex;align-items:center;justify-content:center;position:relative;font-size:16px;font-weight:600}
+.nav .back{position:absolute;left:10px;top:6px;font-size:24px;line-height:30px;padding:0 6px;color:#23231F}
+.nav .cap{position:absolute;right:8px;top:7px;width:80px;height:30px;border:1px solid #E6E3DA;border-radius:16px;display:flex;align-items:center;justify-content:space-around;font-size:13px;background:#fff;color:#23231F}
+.pg{padding:15px 15px 40px}
+.ht{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:23px;font-weight:600;line-height:1.3;margin:0}
+.hs{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:18px;font-weight:600}
+.mu{color:#8FA08A;font-size:13.5px;line-height:1.55}
+.card{display:block;background:#fff;border:1px solid #E6E3DA;border-radius:8px;padding:12px;margin-bottom:10px;color:#23231F}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:7px;font-size:16.5px;width:100%;box-sizing:border-box;font-family:inherit;cursor:pointer}
+.bp{background:#2E4B34;color:#fff;border:0}
+.tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11.5px;margin-right:5px}
+.t-run{background:#E7EFE4;color:#2E4B34}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.num{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div class="ph" style="height: 760px">
+  <div class="nav"><a class="back" href="Main.dc.html" aria-label="返回">‹</a>孢子堆肥网络<span class="cap">··· ◯</span></div>
+  <div class="pg">
+    <h1 class="ht">示例·山丘咖啡</h1>
+    <div style="margin: 6px 0 10px"><span class="tag t-run">伙伴商户</span><span class="mu">大理古城</span></div>
+    <div class="card">
+      <div class="hs">它为网络做的事</div>
+      <p style="margin: 5px 0 0; line-height: 1.7">咖啡渣按家用桶×2 折算，单列统计；店内设寄卖位</p>
+      <div class="row" style="margin-top: 8px; text-align: center; padding: 0 10px">
+        <div><div class="num">6</div><div class="mu">投递次数</div></div>
+        <div><div class="num">12</div><div class="mu">标准桶（单列）</div></div>
+        <div><div class="num">1</div><div class="mu">寄卖位</div></div>
+      </div>
+      <div class="mu" style="margin-top: 5px">伙伴的贡献单独统计，不和个人肥力混排；可见度跟着贡献走，不是广告位。产出的菜优先购买、伙伴价、店内寄卖——菜是种菜人的，要卖钱过日子，不做免费回流。</div>
+    </div>
+    <div class="card">
+      <div class="hs">介绍与指引</div>
+      <div style="margin-top: 4px">古城里的伙伴咖啡店，每日咖啡渣送到古城南门站。</div>
+      <div style="margin-top: 3px">1. 导航搜大理古城南门</div>
+      <div style="margin-top: 3px">2. 店在南门内东侧巷口</div>
+    </div>
+    <a class="btn bp" href="LoginApply.dc.html">我也想成为伙伴商户</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

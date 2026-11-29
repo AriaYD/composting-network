@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>孢子堆肥网络 · 记一笔</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9F6;color:#23231F;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.5}
+a{color:#2E4B34;text-decoration:none}
+button{font-family:inherit}
+.ms{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;font-size:20px;vertical-align:middle}
+.serif{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-weight:600}
+.top{position:sticky;top:0;z-index:30;height:64px;background:#fff;border-bottom:1px solid #E6E3DA}
+.top .in{max-width:1280px;margin:0 auto;height:100%;display:flex;align-items:center;gap:36px;padding:0 32px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Noto Serif SC","Songti SC",serif;font-size:19px;font-weight:600;color:#23231F;white-space:nowrap}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:#2E4B34;color:#fff;display:flex;align-items:center;justify-content:center}
+.mainnav{display:flex;gap:4px}
+.mainnav a{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:8px;color:#5c6656}
+.mainnav a:hover{background:#F3F5F1;color:#23231F}
+.mainnav a.on{background:#EFF4EC;color:#2E4B34;font-weight:600}
+.act{margin-left:auto;display:flex;align-items:center;gap:16px}
+.rec{display:flex;align-items:center;gap:4px;height:40px;padding:0 18px 0 14px;border-radius:20px;background:#2E4B34;color:#fff;font-weight:600}
+.rec:hover{background:#25402b;color:#fff}
+.me{display:flex;align-items:center;gap:8px;color:#23231F;padding:4px 10px 4px 4px;border-radius:22px}
+.me:hover{background:#F3F5F1;color:#23231F}
+.av{width:34px;height:34px;border-radius:50%;background:#2E4B34;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:none}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 32px 56px}
+.card{background:#fff;border:1px solid #E6E3DA;border-radius:12px;padding:18px}
+.h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:28px;font-weight:600;margin:0;line-height:1.3}
+.h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:18px;font-weight:600;margin:0}
+.mu{color:#8FA08A;font-size:13.5px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 14px;border-radius:17px;border:1px solid #E6E3DA;background:#fff;color:#23231F;font-size:14.5px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:#2E4B34}
+.chip.on{background:#2E4B34;border-color:#2E4B34;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 20px;border-radius:8px;font-size:15.5px;cursor:pointer;border:0;white-space:nowrap}
+.bp{background:#2E4B34;color:#fff}.bp:hover{background:#25402b;color:#fff}
+.bg{background:#fff;color:#2E4B34;border:1px solid #2E4B34}.bg:hover{background:#F3F5F1}
+.tag{display:inline-block;padding:1px 8px;border-radius:4px;font-size:12px;white-space:nowrap}
+.t-run{background:#E7EFE4;color:#2E4B34}.t-prep{background:#F7ECD2;color:#8a6a14}.t-o{background:#F3E3D7;color:#B4653A}
+.seg{display:inline-flex;background:#EFEDE6;border-radius:9px;padding:3px}
+.seg button{border:0;background:transparent;font-size:14.5px;color:#5c6656;height:34px;padding:0 16px;border-radius:7px;cursor:pointer}
+.seg button.on{background:#fff;color:#23231F;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.user{display:inline-flex;align-items:center;gap:7px;color:#23231F}
+.user:hover{color:#2E4B34}.user:hover .un{text-decoration:underline}
+.uav{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:600;flex:none}
+.mtab{display:none;position:fixed;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:1px solid #E6E3DA;align-items:flex-start;padding-top:6px;z-index:30}
+.mtab a{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:#5c6656;gap:2px}
+.mtab a.on{color:#2E4B34;font-weight:600}
+.mtab .ms{font-size:24px}
+.mtab .ctr{margin-top:-24px;color:#2E4B34}
+.mtab .cb{width:50px;height:50px;border-radius:50%;background:#2E4B34;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 9px rgba(46,75,52,.35);border:3px solid #FAF9F6}
+.mtab .cb .ms{font-size:30px}
+@media (max-width:767px){
+  .top{height:48px}
+  .top .in{padding:0 14px;justify-content:center}
+  .brand{font-size:16px}.brand .logo{width:28px;height:28px}.brand .logo .ms{font-size:17px}
+  .mainnav,.act{display:none}
+  .wrap{padding:14px 14px 92px}
+  .h1{font-size:22px}
+  .mtab{display:flex}
+}
+
+.backdrop{position:relative;min-height:836px;background:#EEF0E8;overflow:hidden}
+.backdrop .lake{position:absolute;left:52%;top:8%;width:26%;height:86%;border-radius:58% 42% 46% 54%;background:#D6E4E6;transform:rotate(-10deg)}
+.dim{position:absolute;inset:0;background:rgba(20,22,18,.45);display:flex;align-items:center;justify-content:center;padding:24px}
+.sheet{width:560px;max-width:100%;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden}
+.shead{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid #F0EEE7}
+.shead .x{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#5c6656}
+.shead .x:hover{background:#F3F5F1}
+.sbody{padding:6px 22px 4px}
+.lb{display:block;font-size:14px;color:#5c6656;margin:16px 0 8px}
+.lb em{font-style:normal;color:#8FA08A}
+.sel{position:relative}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;height:48px;background:#fff;border:1px solid #E6E3DA;border-radius:8px;padding:0 40px 0 14px;font-size:15.5px;color:#23231F;font-family:inherit;cursor:pointer}
+.sel .ms{position:absolute;right:12px;top:12px;color:#5c6656;pointer-events:none;font-size:24px}
+.gps{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#2E4B34;margin-top:8px}
+.gps .ms{font-size:18px;color:#3d7be0}
+.gps button{margin-left:auto;border:0;background:none;color:#2E4B34;font-size:13.5px;cursor:pointer;text-decoration:underline}
+.photos{display:flex;gap:10px}
+.ph-add{width:84px;height:84px;border:1px dashed #A9B0A4;border-radius:10px;background:#FAF9F6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#5c6656;font-size:12.5px;cursor:pointer}
+.ph-add .ms{font-size:26px;color:#2E4B34}
+.ph-img{width:84px;height:84px;border-radius:10px;background:linear-gradient(135deg,#9bb08f,#5f7a52);position:relative}
+.ph-img button{position:absolute;right:-7px;top:-7px;width:24px;height:24px;border-radius:50%;border:0;background:#23231F;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ph-img button .ms{font-size:15px}
+.cnt{display:flex;align-items:center;gap:14px;margin-top:12px}
+.step{display:inline-flex;align-items:center;border:1px solid #E6E3DA;border-radius:8px;overflow:hidden}
+.step button{width:40px;height:40px;border:0;background:#fff;cursor:pointer;color:#2E4B34;display:flex;align-items:center;justify-content:center}
+.step button:hover{background:#F3F5F1}
+.step b{min-width:44px;text-align:center;font-size:16px}
+.std{font-size:15px;color:#2E4B34;font-weight:600}
+.sfoot{display:flex;gap:10px;padding:18px 22px 22px}
+.sfoot .btn{flex:1}
+.ok{text-align:center;padding:40px 22px 30px}
+.ok .c{width:72px;height:72px;border-radius:50%;background:#E7EFE4;color:#2E4B34;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.ok .c .ms{font-size:40px}
+@media (max-width:767px){
+  .backdrop{min-height:calc(100vh - 48px)}
+  .dim{align-items:flex-end;padding:0}
+  .sheet{border-radius:16px 16px 0 0;width:100%}
+  .sfoot{flex-direction:column;padding-bottom:84px}
+}
+</style>
+</helmet>
+<div class="app">
+<header class="top"><div class="in"><a class="brand" href="WebMap.dc.html"><span class="logo"><span class="ms" aria-hidden="true">eco</span></span>孢子堆肥网络</a><nav class="mainnav" aria-label="主导航"><a href="WebMap.dc.html"><span class="ms" aria-hidden="true">map</span>地图</a><a href="WebFeed.dc.html"><span class="ms" aria-hidden="true">filter_vintage</span>动态</a><a href="WebCommunity.dc.html"><span class="ms" aria-hidden="true">groups</span>社区</a></nav><div class="act"><a class="rec" href="WebRecord.dc.html"><span class="ms" aria-hidden="true">add</span>记一笔</a><a class="me" href="WebMine.dc.html" aria-label="我的"><span class="av">周</span><span class="nm">示例·老周</span></a></div></div></header>
+<main class="backdrop">
+  <div class="lake"></div>
+  <div class="dim">
+    <div class="sheet" role="dialog" aria-label="记一笔">
+      <div class="shead"><h2 class="h2">记一笔</h2><a class="x" href="WebMap.dc.html" aria-label="关闭"><span class="ms" aria-hidden="true">close</span></a></div>
+      <sc-if value="{{ form }}" hint-placeholder-val="{{ true }}">
+        <div class="sbody">
+          <span class="lb">堆肥站</span>
+          <div class="sel">
+            <select aria-label="选择堆肥站" onChange="{{ setStation }}">
+              <sc-for list="{{ stations }}" as="s" hint-placeholder-count="4"><option value="{{ s.key }}">{{ s.name }} · {{ s.dist }}</option></sc-for>
+            </select>
+            <span class="ms" aria-hidden="true">expand_more</span>
+          </div>
+          <div class="gps"><span class="ms" aria-hidden="true">my_location</span>{{ gpsText }}<button onClick="{{ relocate }}">重新定位</button></div>
+          <span class="lb">照片 <em>（选填）</em></span>
+          <div class="photos">
+            <sc-for list="{{ photos }}" as="p" hint-placeholder-count="0"><div class="ph-img"><button aria-label="删除照片" onClick="{{ p.del }}"><span class="ms" aria-hidden="true">close</span></button></div></sc-for>
+            <sc-if value="{{ canAdd }}" hint-placeholder-val="{{ true }}"><button class="ph-add" onClick="{{ addPhoto }}"><span class="ms" aria-hidden="true">add_a_photo</span>添加</button></sc-if>
+          </div>
+          <span class="lb">容器大小</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <sc-for list="{{ containers }}" as="c" hint-placeholder-count="3"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.name }} ×{{ c.factor }}</button></sc-for>
+          </div>
+          <div class="cnt">
+            <div class="step"><button aria-label="减少" onClick="{{ dec }}"><span class="ms" aria-hidden="true">remove</span></button><b>{{ count }}</b><button aria-label="增加" onClick="{{ inc }}"><span class="ms" aria-hidden="true">add</span></button></div>
+            <span class="std">= {{ std }} 标准桶</span>
+          </div>
+        </div>
+        <div class="sfoot">
+          <button class="btn bp" onClick="{{ submit }}">提交这一笔</button>
+          <button class="btn bg"><span class="ms" aria-hidden="true">nfc</span>NFC 碰一碰（仅 Android）</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+        <div class="ok"><div class="c"><span class="ms" aria-hidden="true">check</span></div><h2 class="h2">已记一笔 · 肥力 +1</h2><div class="mu" style="margin-top: 6px">{{ stName }} · {{ std }} 标准桶</div>
+          <div style="display: flex; gap: 10px; justify-content: center; margin-top: 24px"><a class="btn bg" href="WebMap.dc.html">回到地图</a><button class="btn bp" onClick="{{ again }}">再记一笔</button></div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</main>
+<nav class="mtab" aria-label="底部导航"><a href="WebMap.dc.html"><span class="ms" aria-hidden="true">map</span>地图</a><a href="WebFeed.dc.html"><span class="ms" aria-hidden="true">filter_vintage</span>动态</a><a href="WebRecord.dc.html" class="ctr"><span class="cb"><span class="ms" aria-hidden="true">add</span></span>记一笔</a><a href="WebCommunity.dc.html"><span class="ms" aria-hidden="true">groups</span>社区</a><a href="WebMine.dc.html"><span class="ms" aria-hidden="true">person</span>我的</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { key: 'bucket', count: 1, st: 'gucheng', manual: false, photos: 0, done: false }; }
+  renderVals() {
+    const s = this.state;
+    const list = [{ key: 'small', name: '小盆', factor: 0.5 }, { key: 'bucket', name: '家用桶', factor: 1 }, { key: 'basket', name: '大筐', factor: 2 }];
+    const sts = [{ key: 'gucheng', name: '示例·古城南门站', dist: '0.6 km' }, { key: 'yinqiao', name: '示例·银桥站', dist: '7.8 km' }, { key: 'caicun', name: '示例·才村站（筹备中）', dist: '9.1 km' }, { key: 'xizhou', name: '示例·喜洲主站', dist: '18.4 km' }];
+    const cur = list.filter((x) => x.key === s.key)[0];
+    const st = sts.filter((x) => x.key === s.st)[0];
+    const n = s.photos;
+    return {
+      form: !s.done, done: s.done,
+      stations: sts,
+      setStation: (e) => this.setState({ st: e.target.value, manual: true }),
+      gpsText: s.manual ? '距你 ' + st.dist : '已定位 · 最近 ' + st.dist,
+      relocate: () => this.setState({ st: 'gucheng', manual: false }),
+      photos: Array.from({ length: n }, () => ({ del: () => this.setState({ photos: n - 1 }) })),
+      canAdd: n < 3, addPhoto: () => this.setState({ photos: Math.min(3, n + 1) }),
+      containers: list.map((x) => ({ ...x, cls: x.key === s.key ? 'chip on' : 'chip', pick: () => this.setState({ key: x.key }) })),
+      count: s.count,
+      dec: () => this.setState({ count: Math.max(1, s.count - 1) }),
+      inc: () => this.setState({ count: s.count + 1 }),
+      std: cur.factor * s.count,
+      stName: st.name,
+      submit: () => this.setState({ done: true }),
+      again: () => this.setState({ done: false, photos: 0, count: 1 })
+    };
+  }
+}
+</script>
+</body>
+</html>

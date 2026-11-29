@@ -1,0 +1,38 @@
+/* 取自 design/canvas/WebExpert.dc.html 的页面样式，限定在 .pg-expert 内 */
+.pg-expert {
+  .wh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+  .wh .seg{margin-left:auto}
+  .wh .seg a{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:7px;font-size:14.5px;color:#5c6656}
+  .wh .seg a.on{background:#fff;color:#23231F;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+  .kpi{display:flex;align-items:center;gap:14px}
+  .kpi .ic{width:46px;height:46px;border-radius:12px;background:#EFF4EC;color:#2E4B34;display:flex;align-items:center;justify-content:center;flex:none}
+  .kpi .ic .ms{font-size:24px}
+  .kpi b{display:block;font-size:26px;line-height:1.15;color:#23231F}
+  .kpi span{font-size:13px;color:#5c6656}
+  .kpi.warn .ic{background:#F3E3D7;color:#B4653A}
+  .qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+  .qgrid.two{grid-template-columns:repeat(2,1fr)}
+  .q .qh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .q .cnt{min-width:24px;height:24px;border-radius:12px;background:#B4653A;color:#fff;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 7px}
+  .q .cnt.z{background:#EDEBE4;color:#8FA08A}
+  .qi{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #F0EEE7}
+  .qi .tx{flex:1;min-width:0;font-size:14.5px}
+  .qi .tx small{display:block;color:#8FA08A;font-size:12.5px}
+  .sm{height:32px;padding:0 14px;border-radius:16px;font-size:13.5px;cursor:pointer;border:1px solid #2E4B34;background:#2E4B34;color:#fff;white-space:nowrap;display:inline-flex;align-items:center}
+  .sm.o{background:#fff;color:#2E4B34}
+  .sm.done{background:#fff;color:#8FA08A;border-color:#E6E3DA;cursor:default}
+  .empty{color:#8FA08A;font-size:14px;padding:14px 0 4px;border-top:1px solid #F0EEE7}
+  .lockr{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:8px;background:#F4F2EC;color:#8FA08A;margin-top:8px}
+  .tag.t-lock{background:#EDEBE4;color:#8FA08A}
+  .links{display:flex;flex-direction:column;gap:8px}
+  .links .btn{width:100%;justify-content:flex-start}
+  @media (max-width:767px){
+    .wh .seg{margin-left:0;width:100%;display:flex}
+    .wh .seg a{flex:1;justify-content:center;padding:0 6px}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .qgrid,.qgrid.two{grid-template-columns:1fr}
+  }
+  /* 接入真实数据补充：「录入」「回答」行内表单的输入框，设计稿本页没有输入框，取自 WebReview 的 .input */
+  .input{display:block;width:100%;background:#fff;border:1px solid #E6E3DA;border-radius:8px;padding:11px 12px;font-size:15px;font-family:inherit;color:#23231F;line-height:1.5;resize:vertical}
+}

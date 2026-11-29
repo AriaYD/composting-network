@@ -1,0 +1,44 @@
+/* 取自 design/canvas/WebApply1.dc.html 的页面样式，限定在 .pg-apply1 内 */
+.pg-apply1 {
+  .fw{max-width:760px;margin:0 auto}
+  .steps{display:flex;align-items:center;margin:4px 0 24px}
+  .steps .s{display:flex;align-items:center;gap:8px;font-size:14.5px;color:#8FA08A;white-space:nowrap}
+  .steps .s b{width:28px;height:28px;border-radius:50%;border:2px solid #D6D9CF;display:flex;align-items:center;justify-content:center;font-size:13px;color:#8FA08A;background:#fff}
+  .steps .s.on{color:#23231F;font-weight:600}
+  .steps .s.on b{border-color:#2E4B34;background:#2E4B34;color:#fff}
+  .steps .s.dn{color:#2E4B34}
+  .steps .s.dn b{border-color:#2E4B34;color:#2E4B34}
+  .steps .s.dn b .ms{font-size:16px}
+  .steps .ln{flex:1;height:2px;background:#E6E3DA;margin:0 12px;min-width:20px}
+  .steps .ln.dn{background:#2E4B34}
+  .fcard{padding:28px}
+  .ids{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  .idc{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1.5px solid #E6E3DA;border-radius:12px;background:#fff;padding:18px;cursor:pointer;font-family:inherit;color:#23231F;position:relative}
+  .idc:hover{border-color:#93B489}
+  .idc.on{border-color:#2E4B34;background:#F6F9F4}
+  .idc .ic{width:44px;height:44px;border-radius:12px;background:#EFF4EC;color:#2E4B34;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .idc .ic .ms{font-size:24px}
+  .idc .t{font-family:"Noto Serif SC","Songti SC",serif;font-size:17px;font-weight:600}
+  .idc .c{font-size:13.5px;color:#5c6656;line-height:1.65;margin-top:6px}
+  .idc .ck{position:absolute;right:14px;top:14px;color:#2E4B34}
+  .ffoot{display:flex;justify-content:flex-end;gap:10px;margin-top:26px}
+  .lb{display:block;font-size:14px;color:#5c6656;margin:0 0 7px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .fld{margin-top:18px}
+  .input{display:block;width:100%;height:46px;border:1px solid #E6E3DA;border-radius:8px;padding:0 14px;font-size:15.5px;font-family:inherit;background:#fff;color:#23231F}
+  textarea.input{height:110px;padding:12px 14px;resize:vertical;line-height:1.6}
+  .acct{display:flex;align-items:center;justify-content:space-between;height:46px;background:#F1EFE8;border:1px solid #E6E3DA;border-radius:8px;padding:0 14px;font-size:15.5px}
+  .idpill{display:inline-flex;align-items:center;gap:6px;background:#EFF4EC;color:#2E4B34;border-radius:16px;height:32px;padding:0 12px;font-size:14px}
+  .done{text-align:center;padding:44px 28px}
+  .done .c{width:80px;height:80px;border-radius:50%;background:#E7EFE4;color:#2E4B34;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+  .done .c .ms{font-size:44px}
+  @media (max-width:767px){
+    .fcard{padding:18px}
+    .ids{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr;gap:0}
+    .steps .s span.tx{display:none}
+    .steps .s.on span.tx{display:inline}
+    .ffoot{flex-direction:column-reverse}
+    .ffoot .btn{width:100%}
+  }
+}

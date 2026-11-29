@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>孢子堆肥网络 · 地图</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9F6;color:#23231F;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.5}
+a{color:#2E4B34;text-decoration:none}
+button{font-family:inherit}
+.ms{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;font-size:20px;vertical-align:middle}
+.serif{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-weight:600}
+.top{position:sticky;top:0;z-index:30;height:64px;background:#fff;border-bottom:1px solid #E6E3DA}
+.top .in{max-width:1280px;margin:0 auto;height:100%;display:flex;align-items:center;gap:36px;padding:0 32px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Noto Serif SC","Songti SC",serif;font-size:19px;font-weight:600;color:#23231F;white-space:nowrap}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:#2E4B34;color:#fff;display:flex;align-items:center;justify-content:center}
+.mainnav{display:flex;gap:4px}
+.mainnav a{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:8px;color:#5c6656}
+.mainnav a:hover{background:#F3F5F1;color:#23231F}
+.mainnav a.on{background:#EFF4EC;color:#2E4B34;font-weight:600}
+.act{margin-left:auto;display:flex;align-items:center;gap:16px}
+.rec{display:flex;align-items:center;gap:4px;height:40px;padding:0 18px 0 14px;border-radius:20px;background:#2E4B34;color:#fff;font-weight:600}
+.rec:hover{background:#25402b;color:#fff}
+.me{display:flex;align-items:center;gap:8px;color:#23231F;padding:4px 10px 4px 4px;border-radius:22px}
+.me:hover{background:#F3F5F1;color:#23231F}
+.av{width:34px;height:34px;border-radius:50%;background:#2E4B34;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:none}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 32px 56px}
+.card{background:#fff;border:1px solid #E6E3DA;border-radius:12px;padding:18px}
+.h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:28px;font-weight:600;margin:0;line-height:1.3}
+.h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:18px;font-weight:600;margin:0}
+.mu{color:#8FA08A;font-size:13.5px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 14px;border-radius:17px;border:1px solid #E6E3DA;background:#fff;color:#23231F;font-size:14.5px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:#2E4B34}
+.chip.on{background:#2E4B34;border-color:#2E4B34;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 20px;border-radius:8px;font-size:15.5px;cursor:pointer;border:0;white-space:nowrap}
+.bp{background:#2E4B34;color:#fff}.bp:hover{background:#25402b;color:#fff}
+.bg{background:#fff;color:#2E4B34;border:1px solid #2E4B34}.bg:hover{background:#F3F5F1}
+.tag{display:inline-block;padding:1px 8px;border-radius:4px;font-size:12px;white-space:nowrap}
+.t-run{background:#E7EFE4;color:#2E4B34}.t-prep{background:#F7ECD2;color:#8a6a14}.t-o{background:#F3E3D7;color:#B4653A}
+.seg{display:inline-flex;background:#EFEDE6;border-radius:9px;padding:3px}
+.seg button{border:0;background:transparent;font-size:14.5px;color:#5c6656;height:34px;padding:0 16px;border-radius:7px;cursor:pointer}
+.seg button.on{background:#fff;color:#23231F;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.user{display:inline-flex;align-items:center;gap:7px;color:#23231F}
+.user:hover{color:#2E4B34}.user:hover .un{text-decoration:underline}
+.uav{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:600;flex:none}
+.mtab{display:none;position:fixed;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:1px solid #E6E3DA;align-items:flex-start;padding-top:6px;z-index:30}
+.mtab a{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:#5c6656;gap:2px}
+.mtab a.on{color:#2E4B34;font-weight:600}
+.mtab .ms{font-size:24px}
+.mtab .ctr{margin-top:-24px;color:#2E4B34}
+.mtab .cb{width:50px;height:50px;border-radius:50%;background:#2E4B34;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 9px rgba(46,75,52,.35);border:3px solid #FAF9F6}
+.mtab .cb .ms{font-size:30px}
+@media (max-width:767px){
+  .top{height:48px}
+  .top .in{padding:0 14px;justify-content:center}
+  .brand{font-size:16px}.brand .logo{width:28px;height:28px}.brand .logo .ms{font-size:17px}
+  .mainnav,.act{display:none}
+  .wrap{padding:14px 14px 92px}
+  .h1{font-size:22px}
+  .mtab{display:flex}
+}
+
+.mapw{display:grid;grid-template-columns:400px 1fr;grid-template-rows:auto 1fr;grid-template-areas:"filters map" "list map";gap:16px 24px;padding-top:20px}
+.filters{grid-area:filters;display:flex;align-items:center;gap:8px;position:relative;z-index:6}
+.apply{margin-left:auto;display:inline-flex;align-items:center;gap:2px;height:34px;padding:0 14px 0 10px;border-radius:17px;background:#B4653A;color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.apply:hover{background:#9c5530;color:#fff}
+.apply .ms{font-size:18px}
+.dd{position:relative}
+.menu{position:absolute;left:0;top:40px;min-width:190px;background:#fff;border:1px solid #E6E3DA;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:4px;z-index:20}
+.menu button{display:flex;align-items:center;width:100%;height:42px;border:0;background:none;border-radius:7px;padding:0 10px;font-size:15px;color:#23231F;cursor:pointer;text-align:left}
+.menu button:hover{background:#F3F5F1}
+.menu button.sub{padding-left:28px}
+.menu button.on{color:#2E4B34;font-weight:600}
+.menu .n{margin-left:auto;color:#8FA08A;font-size:13px;font-weight:400}
+.menu .ck{width:18px;color:#2E4B34}
+.mapbox{grid-area:map;position:relative;min-height:800px;border-radius:14px;overflow:hidden;background:#EEF0E8;border:1px solid #E6E3DA}
+.lake{position:absolute;left:46%;top:6%;width:30%;height:88%;border-radius:58% 42% 46% 54%;background:#D6E4E6;transform:rotate(-10deg)}
+.mtn{position:absolute;left:0;top:0;bottom:0;width:9%;background:linear-gradient(90deg,#DCE3D3,#EEF0E8)}
+.road{position:absolute;top:0;bottom:0;left:36%;width:6px;background:#E2E0D6;transform:rotate(6deg)}
+.geo{position:absolute;font-size:13px;color:#8FA08A;letter-spacing:4px}
+.pin{position:absolute;display:flex;align-items:center;gap:6px;transform:translate(-14px,-14px);cursor:default}
+.pin b{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);flex:none}
+.pin.st b{background:#2E4B34}.pin.prep b{background:#D9A441;color:#23231F}.pin.shop b{background:#B4653A}
+.pin .lbl{background:#fff;border-radius:6px;padding:3px 8px;font-size:12.5px;box-shadow:0 1px 4px rgba(0,0,0,.12);white-space:nowrap}
+.pin .lbl em{font-style:normal;color:#2E4B34;font-weight:700;margin-left:4px}
+.me-dot{position:absolute;width:16px;height:16px;border-radius:50%;background:#3d7be0;border:3px solid #fff;box-shadow:0 0 0 6px rgba(61,123,224,.18);transform:translate(-8px,-8px)}
+.loc{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:12px;background:#fff;border:0;box-shadow:0 1px 3px rgba(0,0,0,.3),0 4px 8px 3px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;color:#2E4B34;cursor:pointer}
+.loc.on{color:#3d7be0}
+.loc .ms{font-size:24px}
+.legend{position:absolute;left:16px;bottom:16px;display:flex;gap:12px;background:#fff;border-radius:8px;padding:7px 12px;font-size:12.5px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.toast{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:rgba(35,35,31,.85);color:#fff;font-size:13px;padding:6px 14px;border-radius:16px;white-space:nowrap}
+.listbox{grid-area:list;max-height:735px;overflow:auto;padding-right:4px}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E6E3DA;border-radius:22px;height:44px;padding:0 14px;margin-bottom:10px}
+.search input{flex:1;border:0;outline:0;background:transparent;font-size:15px;font-family:inherit;color:#23231F;min-width:0}
+.search .ms{color:#5c6656}
+.item{display:block;background:#fff;border:1px solid #E6E3DA;border-radius:10px;padding:12px 14px;margin-bottom:8px;color:#23231F}
+.item:hover{border-color:#2E4B34;color:#23231F}
+.item .nm{font-family:"Noto Serif SC","Songti SC",serif;font-size:16.5px;font-weight:600}
+.fl{display:inline-flex;align-items:center;gap:3px;font-size:17px;font-weight:700;color:#2E4B34;white-space:nowrap}
+.fl small{font-size:12px;font-weight:400;color:#5c6656}
+.fl .ms{font-size:18px}
+.rk{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #F0EEE7}
+.rk:last-child{border-bottom:0}
+.no{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#F1EFE8;color:#5c6656;flex:none}
+.no.g1{background:#D9A441;color:#fff}.no.g2{background:#A9B0A4;color:#fff}.no.g3{background:#B4653A;color:#fff}
+.rk .nm2{flex:1;min-width:0}
+.rk small{display:block;color:#8FA08A;font-size:12px}
+.rk .val{font-weight:700;color:#2E4B34}
+@media (max-width:767px){
+  .mapw{grid-template-columns:1fr;grid-template-areas:"filters" "map" "list";padding-top:0;gap:12px}
+  .mapbox{min-height:300px}
+  .pin .lbl,.legend{display:none}
+  .listbox{max-height:none;overflow:visible;padding:0}
+}
+</style>
+</helmet>
+<div class="app">
+<header class="top"><div class="in"><a class="brand" href="WebMap.dc.html"><span class="logo"><span class="ms" aria-hidden="true">eco</span></span>孢子堆肥网络</a><nav class="mainnav" aria-label="主导航"><a href="WebMap.dc.html" class="on" aria-current="page"><span class="ms" aria-hidden="true">map</span>地图</a><a href="WebFeed.dc.html"><span class="ms" aria-hidden="true">filter_vintage</span>动态</a><a href="WebCommunity.dc.html"><span class="ms" aria-hidden="true">groups</span>社区</a></nav><div class="act"><a class="rec" href="WebRecord.dc.html"><span class="ms" aria-hidden="true">add</span>记一笔</a><a class="me" href="WebMine.dc.html" aria-label="我的"><span class="av">周</span><span class="nm">示例·老周</span></a></div></div></header>
+<main class="wrap mapw">
+  <div class="filters">
+    <div class="dd">
+      <button class="{{ allCls }}" aria-haspopup="listbox" aria-expanded="{{ menuOpen }}" onClick="{{ toggleMenu }}">{{ curName }}<span class="ms" aria-hidden="true">expand_more</span></button>
+      <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+        <div class="menu" role="listbox" aria-label="筛选">
+          <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
+            <button class="{{ f.cls }}" role="option" onClick="{{ f.pick }}"><span class="ck">{{ f.mark }}</span>{{ f.name }}<span class="n">{{ f.n }}</span></button>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+    <button class="{{ rankCls }}" onClick="{{ toRank }}"><span class="ms" aria-hidden="true">emoji_events</span>全网荣誉榜</button>
+    <a class="apply" href="WebLogin.dc.html"><span class="ms" aria-hidden="true">add</span>申请加入</a>
+  </div>
+  <section class="mapbox" aria-label="堆肥站地图">
+    <div class="mtn"></div><div class="road"></div><div class="lake"></div>
+    <span class="geo" style="left: 2%; top: 46%">苍山</span><span class="geo" style="left: 58%; top: 46%; color: #5f7f86">洱海</span>
+    <sc-for list="{{ pins }}" as="p" hint-placeholder-count="6">
+      <span class="{{ p.cls }}" style="{{ p.pos }}"><b>{{ p.ch }}</b><span class="lbl">{{ p.name }}<em>{{ p.note }}</em></span></span>
+    </sc-for>
+    <span class="me-dot" style="left: 24%; top: 57%"></span>
+    <sc-if value="{{ located }}" hint-placeholder-val="{{ false }}"><span class="toast">已回到当前位置 · 最近：示例·古城南门站 0.6 km</span></sc-if>
+    <div class="legend"><span><i style="background: #2E4B34"></i>运行中</span><span><i style="background: #D9A441"></i>筹备中</span><span><i style="background: #B4653A"></i>伙伴商户</span></div>
+    <button class="{{ locCls }}" aria-label="回到当前位置" title="回到当前位置" onClick="{{ locate }}"><span class="ms" aria-hidden="true">my_location</span></button>
+  </section>
+  <div class="listbox">
+    <sc-if value="{{ isMap }}" hint-placeholder-val="{{ true }}">
+      <label class="search"><span class="ms" aria-hidden="true">search</span><input aria-label="搜索堆肥站和伙伴商户" placeholder="搜索堆肥站、伙伴商户" value="{{ q }}" onInput="{{ setQ }}"></label>
+      <sc-for list="{{ list }}" as="it" hint-placeholder-count="6">
+        <a class="item" href="{{ it.href }}">
+          <div class="row"><span class="nm">{{ it.name }}</span><span class="{{ it.tagCls }}">{{ it.status }}</span></div>
+          <div class="row" style="margin-top: 4px"><span class="mu">{{ it.area }} · {{ it.kind }}</span><sc-if value="{{ it.isStation }}" hint-placeholder-val="{{ true }}"><span class="fl"><span class="ms" aria-hidden="true">eco</span>{{ it.fert }}<small>肥力</small></span></sc-if></div>
+        </a>
+      </sc-for>
+      <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div class="mu" style="text-align: center; padding: 20px 0">没有找到「{{ q }}」</div></sc-if>
+    </sc-if>
+    <sc-if value="{{ isRank }}" hint-placeholder-val="{{ false }}">
+      <div class="seg" role="tablist" style="display: flex; margin-bottom: 10px">
+        <sc-for list="{{ subs }}" as="s" hint-placeholder-count="2"><button class="{{ s.cls }}" style="flex: 1" role="tab" onClick="{{ s.pick }}">{{ s.name }}</button></sc-for>
+      </div>
+      <div class="card" style="padding: 4px 16px">
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
+          <div class="rk"><span class="{{ r.noCls }}">{{ r.no }}</span><span class="nm2">{{ r.name }}<small>{{ r.sub }}</small></span><span class="val">{{ r.val }} 肥力</span></div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+</main>
+<nav class="mtab" aria-label="底部导航"><a href="WebMap.dc.html" class="on" aria-current="page"><span class="ms" aria-hidden="true">map</span>地图</a><a href="WebFeed.dc.html"><span class="ms" aria-hidden="true">filter_vintage</span>动态</a><a href="WebRecord.dc.html" class="ctr"><span class="cb"><span class="ms" aria-hidden="true">add</span></span>记一笔</a><a href="WebCommunity.dc.html"><span class="ms" aria-hidden="true">groups</span>社区</a><a href="WebMine.dc.html"><span class="ms" aria-hidden="true">person</span>我的</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'all', q: '', located: false, view: 'map', sub: 'person', menu: false }; }
+  renderVals() {
+    const s = this.state;
+    const all = [
+      { name: '示例·喜洲主站', area: '喜洲镇', kind: '堆肥站', type: 'station', status: '运行中', fert: 33 },
+      { name: '示例·古城南门站', area: '大理古城', kind: '堆肥站', type: 'station', status: '运行中', fert: 16 },
+      { name: '示例·银桥站', area: '银桥镇', kind: '堆肥站', type: 'station', status: '运行中', fert: 7 },
+      { name: '示例·才村站', area: '才村', kind: '堆肥站', type: 'station', status: '筹备中', fert: 0 },
+      { name: '示例·山丘咖啡', area: '大理古城', kind: '伙伴商户', type: 'partner', status: '运行中' },
+      { name: '示例·阿杨木工房', area: '喜洲镇', kind: '伙伴商户', type: 'partner', status: '筹备中' }
+    ];
+    const pins = [
+      { name: '喜洲主站', cls: 'pin st', ch: '站', x: 17, y: 12, note: '33' },
+      { name: '阿杨木工房', cls: 'pin shop', ch: '店', x: 24, y: 20, note: '' },
+      { name: '银桥站', cls: 'pin st', ch: '站', x: 27, y: 38, note: '7' },
+      { name: '才村站', cls: 'pin prep', ch: '筹', x: 40, y: 50, note: '筹备中' },
+      { name: '古城南门站', cls: 'pin st', ch: '站', x: 20, y: 66, note: '16' },
+      { name: '山丘咖啡', cls: 'pin shop', ch: '店', x: 30, y: 74, note: '' }
+    ];
+    const person = [['示例·老周', '喜洲主站 · 主理人', 15], ['示例·小满', '古城南门站', 12], ['示例·陈姐', '喜洲主站', 10], ['示例·阿杨', '喜洲主站', 8], ['示例·小林', '银桥站', 5], ['示例·大刘', '古城南门站', 4], ['示例·娜娜', '银桥站', 2]];
+    const shop = [['示例·山丘咖啡', '大理古城 · 咖啡馆', 12], ['示例·苍山面馆', '下关 · 餐馆', 9], ['示例·喜林苑厨房', '喜洲镇 · 民宿', 6], ['示例·阿杨木工房', '喜洲镇 · 手作', 0]];
+    const fs = [{ key: 'all', name: '全部', sub: false }, { key: 'station', name: '堆肥站', sub: true }, { key: 'partner', name: '伙伴商户', sub: true }];
+    const q = s.q.trim();
+    const list = all.filter((x) => s.f === 'all' || x.type === s.f).filter((x) => !q || x.name.indexOf(q) >= 0 || x.area.indexOf(q) >= 0)
+      .map((x) => ({ ...x, isStation: x.type === 'station', href: x.type === 'station' ? 'WebStation.dc.html' : 'WebPartner.dc.html', tagCls: x.status === '运行中' ? 'tag t-run' : 'tag t-prep' }));
+    return {
+      filters: fs.map((x) => ({ ...x, n: all.filter((y) => x.key === 'all' || y.type === x.key).length, mark: x.key === s.f ? '✓' : '', cls: (x.sub ? 'sub' : '') + (x.key === s.f ? ' on' : ''), pick: () => this.setState({ f: x.key, menu: false, view: 'map' }) })),
+      curName: s.f === 'all' ? '全部' : '全部 · ' + fs.filter((x) => x.key === s.f)[0].name,
+      menuOpen: !!s.menu,
+      toggleMenu: () => this.setState({ menu: !s.menu }),
+      allCls: s.view === 'map' ? 'chip on' : 'chip',
+      rankCls: s.view === 'rank' ? 'chip on' : 'chip',
+      toRank: () => this.setState({ view: 'rank', menu: false }),
+      isMap: s.view === 'map', isRank: s.view === 'rank',
+      pins: pins.map((p) => ({ ...p, pos: 'left:' + p.x + '%;top:' + p.y + '%' })),
+      q: s.q, setQ: (e) => this.setState({ q: e.target.value }),
+      list, empty: list.length === 0,
+      located: s.located, locCls: s.located ? 'loc on' : 'loc', locate: () => this.setState({ located: true }),
+      subs: [{ k: 'person', name: '个人排行榜' }, { k: 'shop', name: '商户排行榜' }].map((x) => ({ name: x.name, cls: x.k === s.sub ? 'on' : '', pick: () => this.setState({ sub: x.k }) })),
+      rows: (s.sub === 'person' ? person : shop).map((r, i) => ({ no: i + 1, noCls: i < 3 ? 'no g' + (i + 1) : 'no', name: r[0], sub: r[1], val: r[2] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

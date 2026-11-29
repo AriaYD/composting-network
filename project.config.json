@@ -4,7 +4,6 @@
   "projectname": "sporing-miniprogram",
   "compileType": "miniprogram",
   "miniprogramRoot": "miniprogram/",
-  "cloudfunctionRoot": "cloudfunctions/",
   "setting": {
     "es6": true,
     "enhance": true,

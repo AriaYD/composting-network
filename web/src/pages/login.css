@@ -1,0 +1,40 @@
+/* 取自 design/canvas/WebLogin.dc.html 的页面样式，限定在 .pg-login 内 */
+.pg-login {
+  .login{display:grid;grid-template-columns:1fr 1fr;min-height:900px}
+  .brandp{position:relative;overflow:hidden;background:linear-gradient(150deg,#2E4B34,#1f3524);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 9%}
+  .brandp .lg{width:64px;height:64px;border-radius:16px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+  .brandp .lg .ms{font-size:36px}
+  .brandp h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:40px;font-weight:600;margin:0}
+  .brandp p{font-size:18px;opacity:.8;margin:10px 0 0}
+  .brandp .ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+  .brandp .back{position:absolute;left:28px;top:24px;color:#fff;opacity:.85;display:flex;align-items:center;gap:4px}
+  .formp{display:flex;align-items:center;justify-content:center;padding:40px}
+  .lcard{width:400px;max-width:100%}
+  .lcard .seg{display:flex;margin:18px 0 22px}
+  .lcard .seg button{flex:1}
+  .qr{width:220px;height:220px;margin:0 auto;border:1px solid #E6E3DA;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fff}
+  .qr .ms{font-size:190px;color:#23231F}
+  .qrcap{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:14px;color:#5c6656}
+  .qrcap .ms{color:#07C160}
+  .input{display:block;width:100%;height:48px;border:1px solid #E6E3DA;border-radius:8px;padding:0 14px;font-size:15.5px;font-family:inherit;background:#fff}
+  .code{display:flex;gap:8px;margin-top:10px}
+  .code button{flex:none;width:120px;border:1px solid #2E4B34;background:#fff;color:#2E4B34;border-radius:8px;font-size:14px;cursor:pointer}
+  .agree{display:flex;align-items:flex-start;gap:6px;margin-top:18px;font-size:13px;color:#5c6656;line-height:1.55}
+  .agree .cbx{border:0;background:none;padding:0;cursor:pointer;color:#2E4B34;line-height:1}
+  .agree .cbx .ms{font-size:22px}
+  .agree a{text-decoration:underline}
+  .err{display:flex;align-items:center;gap:4px;color:#B4653A;font-size:13px;margin-top:6px}
+  .err .ms{font-size:16px}
+  .okc{text-align:center}
+  .okc .c{width:72px;height:72px;border-radius:50%;background:#E7EFE4;color:#2E4B34;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+  .okc .c .ms{font-size:40px}
+  @media (max-width:767px){
+    .login{grid-template-columns:1fr;min-height:100vh}
+    .brandp{padding:70px 24px 28px;min-height:220px}
+    .brandp h1{font-size:26px}.brandp p{font-size:15px}
+    .brandp .lg{width:48px;height:48px;margin-bottom:12px}
+    .formp{align-items:flex-start;padding:24px 20px}
+  }
+  /* 修正：手机宽度下 400px 的表单卡片把单列网格撑宽，页面出现横向滚动 */
+  @media (max-width:767px){.login{grid-template-columns:minmax(0,1fr)}}
+}

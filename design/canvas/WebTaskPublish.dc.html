@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>孢子堆肥网络 · 发布任务</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9F6;color:#23231F;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.5}
+a{color:#2E4B34;text-decoration:none}
+button{font-family:inherit}
+.ms{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;font-size:20px;vertical-align:middle}
+.serif{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-weight:600}
+.top{position:sticky;top:0;z-index:30;height:64px;background:#fff;border-bottom:1px solid #E6E3DA}
+.top .in{max-width:1280px;margin:0 auto;height:100%;display:flex;align-items:center;gap:36px;padding:0 32px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Noto Serif SC","Songti SC",serif;font-size:19px;font-weight:600;color:#23231F;white-space:nowrap}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:#2E4B34;color:#fff;display:flex;align-items:center;justify-content:center}
+.mainnav{display:flex;gap:4px}
+.mainnav a{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:8px;color:#5c6656}
+.mainnav a:hover{background:#F3F5F1;color:#23231F}
+.mainnav a.on{background:#EFF4EC;color:#2E4B34;font-weight:600}
+.act{margin-left:auto;display:flex;align-items:center;gap:16px}
+.rec{display:flex;align-items:center;gap:4px;height:40px;padding:0 18px 0 14px;border-radius:20px;background:#2E4B34;color:#fff;font-weight:600}
+.rec:hover{background:#25402b;color:#fff}
+.me{display:flex;align-items:center;gap:8px;color:#23231F;padding:4px 10px 4px 4px;border-radius:22px}
+.me:hover{background:#F3F5F1;color:#23231F}
+.av{width:34px;height:34px;border-radius:50%;background:#2E4B34;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:none}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 32px 56px}
+.card{background:#fff;border:1px solid #E6E3DA;border-radius:12px;padding:18px}
+.h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:28px;font-weight:600;margin:0;line-height:1.3}
+.h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:18px;font-weight:600;margin:0}
+.mu{color:#8FA08A;font-size:13.5px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 14px;border-radius:17px;border:1px solid #E6E3DA;background:#fff;color:#23231F;font-size:14.5px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:#2E4B34}
+.chip.on{background:#2E4B34;border-color:#2E4B34;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 20px;border-radius:8px;font-size:15.5px;cursor:pointer;border:0;white-space:nowrap}
+.bp{background:#2E4B34;color:#fff}.bp:hover{background:#25402b;color:#fff}
+.bg{background:#fff;color:#2E4B34;border:1px solid #2E4B34}.bg:hover{background:#F3F5F1}
+.tag{display:inline-block;padding:1px 8px;border-radius:4px;font-size:12px;white-space:nowrap}
+.t-run{background:#E7EFE4;color:#2E4B34}.t-prep{background:#F7ECD2;color:#8a6a14}.t-o{background:#F3E3D7;color:#B4653A}
+.seg{display:inline-flex;background:#EFEDE6;border-radius:9px;padding:3px}
+.seg button{border:0;background:transparent;font-size:14.5px;color:#5c6656;height:34px;padding:0 16px;border-radius:7px;cursor:pointer}
+.seg button.on{background:#fff;color:#23231F;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.user{display:inline-flex;align-items:center;gap:7px;color:#23231F}
+.user:hover{color:#2E4B34}.user:hover .un{text-decoration:underline}
+.uav{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:600;flex:none}
+.mtab{display:none;position:fixed;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:1px solid #E6E3DA;align-items:flex-start;padding-top:6px;z-index:30}
+.mtab a{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:#5c6656;gap:2px}
+.mtab a.on{color:#2E4B34;font-weight:600}
+.mtab .ms{font-size:24px}
+.mtab .ctr{margin-top:-24px;color:#2E4B34}
+.mtab .cb{width:50px;height:50px;border-radius:50%;background:#2E4B34;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 9px rgba(46,75,52,.35);border:3px solid #FAF9F6}
+.mtab .cb .ms{font-size:30px}
+@media (max-width:767px){
+  .top{height:48px}
+  .top .in{padding:0 14px;justify-content:center}
+  .brand{font-size:16px}.brand .logo{width:28px;height:28px}.brand .logo .ms{font-size:17px}
+  .mainnav,.act{display:none}
+  .wrap{padding:14px 14px 92px}
+  .h1{font-size:22px}
+  .mtab{display:flex}
+}
+
+.backl{display:inline-flex;align-items:center;gap:4px;margin-bottom:14px;color:#5c6656}
+.tp{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+.fsec{padding:22px}
+.fsec + .fsec{margin-top:16px}
+.lb{display:block;font-size:14px;color:#5c6656;margin:18px 0 8px}
+.lb:first-child{margin-top:0}
+.lb i{font-style:normal;color:#B4653A}
+.input{display:block;width:100%;height:46px;border:1px solid #E6E3DA;border-radius:8px;padding:0 14px;font-size:15.5px;font-family:inherit;background:#fff;color:#23231F}
+textarea.input{height:110px;padding:12px 14px;resize:vertical;line-height:1.6}
+.input.bad{border-color:#B4653A}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.who button{display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid #E6E3DA;border-radius:10px;background:#fff;padding:12px 14px;cursor:pointer;color:#23231F}
+.who button.on{border-color:#2E4B34;background:#F6F9F4}
+.who b{display:block;font-size:15.5px}
+.who small{display:block;font-size:12.5px;color:#5c6656}
+.who .ms{font-size:24px;color:#2E4B34}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.g3{display:grid;grid-template-columns:2fr 1.4fr 1fr;gap:12px}
+.sel{position:relative}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;height:46px;border:1px solid #E6E3DA;border-radius:8px;padding:0 38px 0 14px;font-size:15.5px;font-family:inherit;background:#fff;color:#23231F;cursor:pointer}
+.sel .ms{position:absolute;right:10px;top:11px;color:#5c6656;pointer-events:none;font-size:24px}
+.err{display:flex;align-items:center;gap:4px;color:#B4653A;font-size:13px;margin-top:6px}
+.err .ms{font-size:16px}
+.sw{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.tg{width:48px;height:28px;border-radius:14px;border:0;background:#D6D9CF;position:relative;cursor:pointer;flex:none;transition:background .15s}
+.tg::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.tg.on{background:#2E4B34}
+.tg.on::after{left:23px}
+.acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.prev{position:sticky;top:84px}
+.prev .cap{font-size:13px;color:#8FA08A;margin-bottom:8px;display:flex;align-items:center;gap:4px}
+.prev .cap .ms{font-size:17px}
+.pt{font-family:"Noto Serif SC","Songti SC",serif;font-size:18px;font-weight:600;line-height:1.4}
+.pt.ph{color:#C5C9BF}
+.done{text-align:center;padding:56px 28px}
+.done .c{width:80px;height:80px;border-radius:50%;background:#E7EFE4;color:#2E4B34;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.done .c .ms{font-size:44px}
+@media (max-width:767px){
+  .tp{grid-template-columns:1fr}
+  .prev{position:static;order:-1}
+  .fsec{padding:16px}
+  .g3{grid-template-columns:1fr 1fr}
+  .g3 .full{grid-column:span 2}
+  .acts{flex-direction:column-reverse}
+  .acts .btn{width:100%}
+}
+</style>
+</helmet>
+<div class="app">
+<header class="top"><div class="in"><a class="brand" href="WebMap.dc.html"><span class="logo"><span class="ms" aria-hidden="true">eco</span></span>孢子堆肥网络</a><nav class="mainnav" aria-label="主导航"><a href="WebMap.dc.html"><span class="ms" aria-hidden="true">map</span>地图</a><a href="WebFeed.dc.html"><span class="ms" aria-hidden="true">filter_vintage</span>动态</a><a href="WebCommunity.dc.html" class="on" aria-current="page"><span class="ms" aria-hidden="true">groups</span>社区</a></nav><div class="act"><a class="rec" href="WebRecord.dc.html"><span class="ms" aria-hidden="true">add</span>记一笔</a><a class="me" href="WebMine.dc.html" aria-label="我的"><span class="av">周</span><span class="nm">示例·老周</span></a></div></div></header>
+<main class="wrap">
+  <a class="backl" href="WebCommunity.dc.html"><span class="ms" aria-hidden="true">arrow_back</span>返回任务</a>
+  <sc-if value="{{ editing }}" hint-placeholder-val="{{ true }}">
+    <h1 class="h1" style="margin-bottom: 18px">发布任务</h1>
+    <div class="tp">
+      <div>
+        <div class="card fsec">
+          <span class="lb">发布身份</span>
+          <div class="who">
+            <sc-for list="{{ whos }}" as="w" hint-placeholder-count="2">
+              <button class="{{ w.cls }}" onClick="{{ w.pick }}"><span class="ms" aria-hidden="true">{{ w.icon }}</span><span><b>{{ w.name }}</b><small>{{ w.sub }}</small></span></button>
+            </sc-for>
+          </div>
+          <label class="lb" for="wt-title">任务标题 <i>*</i></label>
+          <input id="wt-title" class="{{ titleCls }}" placeholder="例如：周末帮忙翻堆" value="{{ title }}" onInput="{{ setTitle }}">
+          <sc-if value="{{ showErr }}" hint-placeholder-val="{{ false }}"><div class="err"><span class="ms" aria-hidden="true">error</span>请填写任务标题</div></sc-if>
+          <span class="lb">任务类型</span>
+          <div class="chips"><sc-for list="{{ types }}" as="t" hint-placeholder-count="5"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.name }}</button></sc-for></div>
+        </div>
+        <div class="card fsec">
+          <div class="g3">
+            <div class="full"><label class="lb" for="wt-place">地点</label>
+              <div class="sel"><select id="wt-place" onChange="{{ setPlace }}"><sc-for list="{{ places }}" as="p" hint-placeholder-count="4"><option value="{{ p }}">{{ p }}</option></sc-for></select><span class="ms" aria-hidden="true">expand_more</span></div></div>
+            <div><label class="lb" for="wt-time">时间</label><input id="wt-time" class="input" placeholder="12-06 周六 09:00" value="{{ when }}" onInput="{{ setWhen }}"></div>
+            <div><label class="lb" for="wt-n">需要人数</label><input id="wt-n" class="input" type="number" min="1" value="{{ need }}" onInput="{{ setNeed }}"></div>
+          </div>
+          <span class="lb">回报</span>
+          <div class="chips"><sc-for list="{{ rewards }}" as="r" hint-placeholder-count="4"><button class="{{ r.cls }}" onClick="{{ r.pick }}">{{ r.name }}</button></sc-for></div>
+          <label class="lb" for="wt-desc">任务说明</label>
+          <textarea id="wt-desc" class="input" placeholder="要做什么、带什么、注意什么" onInput="{{ setDesc }}">{{ desc }}</textarea>
+          <div class="sw"><span id="wt-contact-l">领取后才显示我的联系方式</span><button class="{{ tgCls }}" role="switch" aria-checked="{{ contactAria }}" aria-labelledby="wt-contact-l" onClick="{{ toggleContact }}"></button></div>
+        </div>
+        <div class="acts"><a class="btn bg" href="WebCommunity.dc.html">取消</a><button class="btn bp" onClick="{{ submit }}">提交审核</button></div>
+      </div>
+      <aside class="prev">
+        <div class="cap"><span class="ms" aria-hidden="true">visibility</span>预览</div>
+        <div class="card">
+          <div class="row" style="align-items: flex-start"><span class="{{ ptCls }}">{{ ptTitle }}</span><span class="tag t-o">{{ reward }}</span></div>
+          <div class="mu" style="margin-top: 4px">{{ place }} · {{ whenText }}</div>
+          <div style="margin-top: 8px; font-size: 14.5px; line-height: 1.65">{{ descText }}</div>
+          <div class="row" style="margin-top: 14px">
+            <span style="display: inline-flex; align-items: center; gap: 8px"><span class="user"><span class="uav" style="{{ avBg }}">{{ av }}</span><span class="un">{{ byName }}</span></span><span class="{{ whoTag }}">{{ whoName }}</span></span>
+            <span class="mu">已领 0/{{ need }}</span>
+          </div>
+          <div style="margin-top: 10px"><span class="tag t-run">{{ typeName }}</span></div>
+        </div>
+      </aside>
+    </div>
+  </sc-if>
+  <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+    <div class="card done" style="max-width: 640px; margin: 20px auto 0">
+      <div class="c"><span class="ms" aria-hidden="true">check</span></div>
+      <h1 class="h1">已提交，等待审核</h1>
+      <div class="mu" style="margin-top: 8px; font-size: 14.5px">「{{ title }}」</div>
+      <a class="btn bp" style="margin-top: 26px" href="WebCommunity.dc.html">回到任务列表</a>
+    </div>
+  </sc-if>
+</main>
+<nav class="mtab" aria-label="底部导航"><a href="WebMap.dc.html"><span class="ms" aria-hidden="true">map</span>地图</a><a href="WebFeed.dc.html"><span class="ms" aria-hidden="true">filter_vintage</span>动态</a><a href="WebRecord.dc.html" class="ctr"><span class="cb"><span class="ms" aria-hidden="true">add</span></span>记一笔</a><a href="WebCommunity.dc.html" class="on" aria-current="page"><span class="ms" aria-hidden="true">groups</span>社区</a><a href="WebMine.dc.html"><span class="ms" aria-hidden="true">person</span>我的</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { who: 'person', type: 0, reward: 0, title: '', err: false, sent: false, place: '示例·古城南门站（距你 0.6 km）', when: '', need: 2, desc: '', contact: true }; }
+  renderVals() {
+    const s = this.state;
+    const types = ['翻堆帮手', '厨余运送', '覆盖料收集', '活动志愿', '其他'];
+    const rewards = ['肥力 +1', '肥力 +3', '伙伴价/优惠', '无偿互助'];
+    const places = ['示例·古城南门站（距你 0.6 km）', '示例·喜洲主站', '示例·银桥站', '自定义地址…'];
+    const whos = [{ k: 'person', name: '个人', sub: '示例·老周', icon: 'person', by: '示例·老周', bg: '#2E4B34' }, { k: 'shop', name: '商户', sub: '示例·山丘咖啡', icon: 'storefront', by: '示例·山丘咖啡', bg: '#B4653A' }];
+    const w = whos.filter((x) => x.k === s.who)[0];
+    const t = s.title.trim();
+    return {
+      editing: !s.sent, submitted: s.sent,
+      whos: whos.map((x) => ({ ...x, cls: x.k === s.who ? 'on' : '', pick: () => this.setState({ who: x.k }) })),
+      title: s.title,
+      setTitle: (e) => this.setState({ title: e.target.value, err: false }),
+      titleCls: s.err ? 'input bad' : 'input',
+      showErr: s.err,
+      types: types.map((n, i) => ({ name: n, cls: i === s.type ? 'chip on' : 'chip', pick: () => this.setState({ type: i }) })),
+      rewards: rewards.map((n, i) => ({ name: n, cls: i === s.reward ? 'chip on' : 'chip', pick: () => this.setState({ reward: i }) })),
+      places,
+      setPlace: (e) => this.setState({ place: e.target.value }),
+      when: s.when, setWhen: (e) => this.setState({ when: e.target.value }),
+      need: s.need, setNeed: (e) => this.setState({ need: Math.max(1, parseInt(e.target.value, 10) || 1) }),
+      desc: s.desc, setDesc: (e) => this.setState({ desc: e.target.value }),
+      tgCls: s.contact ? 'tg on' : 'tg', contactAria: s.contact ? 'true' : 'false',
+      toggleContact: () => this.setState({ contact: !s.contact }),
+      submit: () => (t ? this.setState({ sent: true }) : this.setState({ err: true })),
+      ptTitle: t || '任务标题', ptCls: t ? 'pt' : 'pt ph',
+      reward: rewards[s.reward],
+      place: s.place.replace(/（.*）/, ''),
+      whenText: s.when.trim() || '时间待定',
+      descText: s.desc.trim() || '任务说明会显示在这里',
+      typeName: types[s.type],
+      av: w.by.replace('示例·', '').slice(0, 1), avBg: 'background:' + w.bg, byName: w.by,
+      whoName: w.name, whoTag: s.who === 'shop' ? 'tag t-prep' : 'tag t-run'
+    };
+  }
+}
+</script>
+</body>
+</html>

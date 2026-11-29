@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>我的 · 管理员</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+body{margin:0}
+a{color:#2E4B34;text-decoration:none}a:hover{color:#23231F}
+.ph{width:390px;box-sizing:border-box;background:#FAF9F6;color:#23231F;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;position:relative;overflow:hidden}
+.nav{height:44px;display:flex;align-items:center;justify-content:center;position:relative;font-size:16px;font-weight:600}
+.nav .cap{position:absolute;right:8px;top:7px;width:80px;height:30px;border:1px solid #E6E3DA;border-radius:16px;display:flex;align-items:center;justify-content:space-around;font-size:13px;background:#fff;color:#23231F}
+.pg{padding:15px 15px 90px}
+.hs{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:18px;font-weight:600}
+.mu{color:#8FA08A;font-size:13.5px;line-height:1.55}
+.card{display:block;background:#fff;border:1px solid #E6E3DA;border-radius:8px;padding:12px;margin-bottom:10px;color:#23231F}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:7px;font-size:16.5px;width:100%;box-sizing:border-box;font-family:inherit;cursor:pointer}
+.bp{background:#2E4B34;color:#fff;border:0}
+.bg{background:#fff;border:1px solid #2E4B34;color:#2E4B34}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;border:1px solid #E6E3DA;background:#fff;margin:0 6px 6px 0;font-size:14.5px;color:#23231F}
+.chip.on{background:#2E4B34;color:#fff;border-color:#2E4B34}
+.tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11.5px}
+.t-lock{background:#EDEBE4;color:#8FA08A}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.seg{display:block;padding:12px;border:1px solid #E6E3DA;border-radius:6px;margin-bottom:7px}
+.seg.locked{color:#8FA08A;background:#F4F2EC}
+.scroll{font-size:12px;color:#8FA08A;text-align:center;margin-bottom:8px}
+.tab{position:absolute;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:1px solid #E6E3DA;display:flex;align-items:flex-start;padding-top:5px}
+.tab a{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:#5c6656}
+.tab .ico{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;margin-bottom:2px}
+.tab a.on{color:#2E4B34;font-weight:600}
+.tab .ctr{margin-top:-23px;color:#2E4B34}
+.tab .cb{width:50px;height:50px;border-radius:50%;background:#2E4B34;color:#fff;font-size:29px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 9px rgba(46,75,52,.35);border:3px solid #FAF9F6}
+.nav .back{position:absolute;left:10px;top:6px;font-size:24px;line-height:30px;padding:0 6px;color:#23231F}
+.tab .cb .ico{font-size:30px;margin:0;color:#fff}
+</style>
+</helmet>
+<div class="ph" style="height: 844px">
+  <div class="nav">孢子堆肥网络<span class="cap">··· ◯</span></div>
+  <div class="pg">
+    <div class="scroll">↑ 我的页已向下滚动（肥力、徽章、记录同成员视角）</div>
+    <div class="card">
+      <div class="hs">身份切换（演示）</div>
+      <div style="margin-top: 6px"><a class="chip" href="Mine.dc.html">成员</a><a class="chip" href="MineHost.dc.html">主理人</a><a class="chip" href="MineExpert.dc.html">专家</a><a class="chip on" href="MineAdmin.dc.html">管理员</a></div>
+      <div class="mu" style="margin-top: 5px">管理员待办：加入申请 1 · 留言待审 1 · 问答待答 1 · 站点资料待审 0</div>
+      <a class="btn bp" style="margin-top: 6px" href="Review.dc.html">打开审核台（申请处理 / 资料审核）</a>
+      <a class="btn bg" style="margin-top: 6px" href="ProfileEdit.dc.html">站点资料管理</a>
+    </div>
+    <div class="card">
+      <div class="hs">后续开放</div>
+      <div style="margin-top: 6px">
+        <div class="seg locked"><div class="row"><span>论坛</span><span class="tag t-lock">未开放</span></div></div>
+        <div class="seg locked"><div class="row"><span>伙伴自助后台</span><span class="tag t-lock">未开放</span></div></div>
+      </div>
+    </div>
+  </div>
+  <nav class="tab">
+    <a href="Main.dc.html"><span class="ico" aria-hidden="true">map</span>地图</a>
+    <a href="Feed.dc.html"><span class="ico" aria-hidden="true">filter_vintage</span>动态</a>
+    <a href="Login.dc.html" class="ctr"><span class="cb"><span class="ico" aria-hidden="true">add</span></span>记一笔</a>
+    <a href="Support.dc.html"><span class="ico" aria-hidden="true">groups</span>社区</a>
+    <a href="Mine.dc.html" class="on" aria-current="page"><span class="ico" aria-hidden="true">person</span>我的</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

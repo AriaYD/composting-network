@@ -1,0 +1,42 @@
+/* 取自 design/canvas/WebProfile.dc.html 的页面样式，限定在 .pg-profile 内 */
+.pg-profile {
+  .mine{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start}
+  .pc .big{width:88px;height:88px;border-radius:50%;background:#2E4B34;color:#fff;font-size:34px;font-weight:600;display:flex;align-items:center;justify-content:center}
+  .pc .nm{font-family:"Noto Serif SC","Songti SC",serif;font-size:24px;font-weight:600;margin-top:12px}
+  .pc .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+  .stats div{background:#FAF9F6;border-radius:10px;padding:12px}
+  .stats b{display:block;font-size:24px;color:#2E4B34;line-height:1.2}
+  .stats span{font-size:12.5px;color:#5c6656}
+  .sec{margin-top:18px;padding-top:16px;border-top:1px solid #F0EEE7}
+  .sec .t{font-size:14px;color:#5c6656;margin-bottom:8px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chips .chip{height:32px;font-size:13.5px;padding:0 12px}
+  .right{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .hmw{overflow-x:auto;padding-bottom:4px}
+  .hm{display:flex;gap:3px;margin-top:12px;width:max-content}
+  .hm .col{display:flex;flex-direction:column;gap:3px}
+  .hm i{display:block;width:13px;height:13px;border-radius:3px;background:#EDEBE4}
+  .hm i.l1{background:#CFE0C8}.hm i.l2{background:#93B489}.hm i.l3{background:#5C8455}.hm i.l4{background:#2E4B34}
+  .months{display:flex;justify-content:space-between;font-size:11.5px;color:#8FA08A;margin-top:10px;width:832px}
+  .legend{display:flex;align-items:center;justify-content:flex-end;gap:3px;font-size:11.5px;color:#8FA08A;margin-top:8px}
+  .legend i{display:block;width:11px;height:11px;border-radius:2px}
+  .badges{display:grid;grid-template-columns:repeat(10,1fr);gap:14px 6px;margin-top:14px}
+  .bdg{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;text-align:center}
+  .bdg .ic{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#E7EFE4;color:#2E4B34;border:2px solid #CFE0C8}
+  .bdg .ic .ms{font-size:26px}
+  .bdg.off{color:#A9B0A4}.bdg.off .ic{background:#F1EFE8;color:#C5C9BF;border-color:#ECEAE3}
+  .tbl{margin-top:8px;font-size:14.5px}
+  .tr{display:grid;grid-template-columns:90px 1fr 160px 70px;gap:10px;padding:11px 0;border-bottom:1px solid #F0EEE7;align-items:center}
+  .tr:last-child{border-bottom:0}
+  .tr.th{color:#8FA08A;font-size:13px;padding:8px 0}
+  .tr .pt{text-align:right;font-weight:700;color:#2E4B34}
+  .tr.th .pt{font-weight:400;color:#8FA08A}
+  .backl{display:inline-flex;align-items:center;gap:4px;margin-bottom:14px;color:#5c6656}
+  @media (max-width:767px){
+    .mine{grid-template-columns:1fr;gap:14px}
+    .badges{grid-template-columns:repeat(5,1fr)}
+    .tr{grid-template-columns:56px 1fr 50px}
+    .tr .st{display:none}
+  }
+}

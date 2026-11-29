@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>孢子堆肥网络 · 登录</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9F6;color:#23231F;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.5}
+a{color:#2E4B34;text-decoration:none}
+button{font-family:inherit}
+.ms{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;font-size:20px;vertical-align:middle}
+.serif{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-weight:600}
+.top{position:sticky;top:0;z-index:30;height:64px;background:#fff;border-bottom:1px solid #E6E3DA}
+.top .in{max-width:1280px;margin:0 auto;height:100%;display:flex;align-items:center;gap:36px;padding:0 32px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Noto Serif SC","Songti SC",serif;font-size:19px;font-weight:600;color:#23231F;white-space:nowrap}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:#2E4B34;color:#fff;display:flex;align-items:center;justify-content:center}
+.mainnav{display:flex;gap:4px}
+.mainnav a{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:8px;color:#5c6656}
+.mainnav a:hover{background:#F3F5F1;color:#23231F}
+.mainnav a.on{background:#EFF4EC;color:#2E4B34;font-weight:600}
+.act{margin-left:auto;display:flex;align-items:center;gap:16px}
+.rec{display:flex;align-items:center;gap:4px;height:40px;padding:0 18px 0 14px;border-radius:20px;background:#2E4B34;color:#fff;font-weight:600}
+.rec:hover{background:#25402b;color:#fff}
+.me{display:flex;align-items:center;gap:8px;color:#23231F;padding:4px 10px 4px 4px;border-radius:22px}
+.me:hover{background:#F3F5F1;color:#23231F}
+.av{width:34px;height:34px;border-radius:50%;background:#2E4B34;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:none}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 32px 56px}
+.card{background:#fff;border:1px solid #E6E3DA;border-radius:12px;padding:18px}
+.h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:28px;font-weight:600;margin:0;line-height:1.3}
+.h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:18px;font-weight:600;margin:0}
+.mu{color:#8FA08A;font-size:13.5px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 14px;border-radius:17px;border:1px solid #E6E3DA;background:#fff;color:#23231F;font-size:14.5px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:#2E4B34}
+.chip.on{background:#2E4B34;border-color:#2E4B34;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 20px;border-radius:8px;font-size:15.5px;cursor:pointer;border:0;white-space:nowrap}
+.bp{background:#2E4B34;color:#fff}.bp:hover{background:#25402b;color:#fff}
+.bg{background:#fff;color:#2E4B34;border:1px solid #2E4B34}.bg:hover{background:#F3F5F1}
+.tag{display:inline-block;padding:1px 8px;border-radius:4px;font-size:12px;white-space:nowrap}
+.t-run{background:#E7EFE4;color:#2E4B34}.t-prep{background:#F7ECD2;color:#8a6a14}.t-o{background:#F3E3D7;color:#B4653A}
+.seg{display:inline-flex;background:#EFEDE6;border-radius:9px;padding:3px}
+.seg button{border:0;background:transparent;font-size:14.5px;color:#5c6656;height:34px;padding:0 16px;border-radius:7px;cursor:pointer}
+.seg button.on{background:#fff;color:#23231F;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.user{display:inline-flex;align-items:center;gap:7px;color:#23231F}
+.user:hover{color:#2E4B34}.user:hover .un{text-decoration:underline}
+.uav{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:600;flex:none}
+.mtab{display:none;position:fixed;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:1px solid #E6E3DA;align-items:flex-start;padding-top:6px;z-index:30}
+.mtab a{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:#5c6656;gap:2px}
+.mtab a.on{color:#2E4B34;font-weight:600}
+.mtab .ms{font-size:24px}
+.mtab .ctr{margin-top:-24px;color:#2E4B34}
+.mtab .cb{width:50px;height:50px;border-radius:50%;background:#2E4B34;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 9px rgba(46,75,52,.35);border:3px solid #FAF9F6}
+.mtab .cb .ms{font-size:30px}
+@media (max-width:767px){
+  .top{height:48px}
+  .top .in{padding:0 14px;justify-content:center}
+  .brand{font-size:16px}.brand .logo{width:28px;height:28px}.brand .logo .ms{font-size:17px}
+  .mainnav,.act{display:none}
+  .wrap{padding:14px 14px 92px}
+  .h1{font-size:22px}
+  .mtab{display:flex}
+}
+
+.login{display:grid;grid-template-columns:1fr 1fr;min-height:900px}
+.brandp{position:relative;overflow:hidden;background:linear-gradient(150deg,#2E4B34,#1f3524);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 9%}
+.brandp .lg{width:64px;height:64px;border-radius:16px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.brandp .lg .ms{font-size:36px}
+.brandp h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:40px;font-weight:600;margin:0}
+.brandp p{font-size:18px;opacity:.8;margin:10px 0 0}
+.brandp .ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+.brandp .back{position:absolute;left:28px;top:24px;color:#fff;opacity:.85;display:flex;align-items:center;gap:4px}
+.formp{display:flex;align-items:center;justify-content:center;padding:40px}
+.lcard{width:400px;max-width:100%}
+.lcard .seg{display:flex;margin:18px 0 22px}
+.lcard .seg button{flex:1}
+.qr{width:220px;height:220px;margin:0 auto;border:1px solid #E6E3DA;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fff}
+.qr .ms{font-size:190px;color:#23231F}
+.qrcap{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:14px;color:#5c6656}
+.qrcap .ms{color:#07C160}
+.input{display:block;width:100%;height:48px;border:1px solid #E6E3DA;border-radius:8px;padding:0 14px;font-size:15.5px;font-family:inherit;background:#fff}
+.code{display:flex;gap:8px;margin-top:10px}
+.code button{flex:none;width:120px;border:1px solid #2E4B34;background:#fff;color:#2E4B34;border-radius:8px;font-size:14px;cursor:pointer}
+.agree{display:flex;align-items:flex-start;gap:6px;margin-top:18px;font-size:13px;color:#5c6656;line-height:1.55}
+.agree .cbx{border:0;background:none;padding:0;cursor:pointer;color:#2E4B34;line-height:1}
+.agree .cbx .ms{font-size:22px}
+.agree a{text-decoration:underline}
+.err{display:flex;align-items:center;gap:4px;color:#B4653A;font-size:13px;margin-top:6px}
+.err .ms{font-size:16px}
+.okc{text-align:center}
+.okc .c{width:72px;height:72px;border-radius:50%;background:#E7EFE4;color:#2E4B34;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.okc .c .ms{font-size:40px}
+@media (max-width:767px){
+  .login{grid-template-columns:1fr;min-height:100vh}
+  .brandp{padding:70px 24px 28px;min-height:220px}
+  .brandp h1{font-size:26px}.brandp p{font-size:15px}
+  .brandp .lg{width:48px;height:48px;margin-bottom:12px}
+  .formp{align-items:flex-start;padding:24px 20px}
+}
+</style>
+</helmet>
+<div class="app">
+
+<main class="login">
+  <section class="brandp">
+    <a class="back" href="WebMap.dc.html"><span class="ms" aria-hidden="true">arrow_back</span>返回</a>
+    <span class="ring" style="width: 520px; height: 520px; right: -180px; bottom: -200px"></span>
+    <span class="ring" style="width: 340px; height: 340px; right: -90px; bottom: -110px"></span>
+    <div class="lg"><span class="ms" aria-hidden="true">eco</span></div>
+    <h1>孢子堆肥网络</h1>
+    <p>一桶厨余的旅程</p>
+  </section>
+  <section class="formp">
+    <div class="lcard">
+      <sc-if value="{{ form }}" hint-placeholder-val="{{ true }}">
+        <h2 class="h1" style="font-size: 26px">登录 / 注册</h2>
+        <div class="seg" role="tablist"><sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><button class="{{ m.cls }}" role="tab" onClick="{{ m.pick }}">{{ m.name }}</button></sc-for></div>
+        <sc-if value="{{ isQr }}" hint-placeholder-val="{{ true }}">
+          <button class="qr" style="cursor: pointer" aria-label="模拟扫码成功" onClick="{{ login }}"><span class="ms" aria-hidden="true">qr_code_2</span></button>
+          <div class="qrcap"><span class="ms" aria-hidden="true">chat</span>微信扫一扫</div>
+        </sc-if>
+        <sc-if value="{{ isPhone }}" hint-placeholder-val="{{ false }}">
+          <input class="input" type="tel" aria-label="手机号" placeholder="手机号" value="{{ tel }}" onInput="{{ setTel }}">
+          <div class="code"><input class="input" inputmode="numeric" aria-label="验证码" placeholder="验证码"><button onClick="{{ sendCode }}">{{ codeText }}</button></div>
+          <sc-if value="{{ telErr }}" hint-placeholder-val="{{ false }}"><div class="err"><span class="ms" aria-hidden="true">error</span>请输入 11 位手机号</div></sc-if>
+          <button class="btn bp" style="width: 100%; margin-top: 16px; height: 48px" onClick="{{ login }}">登录 / 注册</button>
+        </sc-if>
+        <div class="agree"><button class="cbx" role="checkbox" aria-checked="{{ agreed }}" aria-label="同意协议" onClick="{{ toggleAgree }}"><span class="ms" aria-hidden="true">{{ cbIcon }}</span></button><span>我已阅读并同意<a href="#">《用户协议》</a>和<a href="#">《隐私政策》</a></span></div>
+        <sc-if value="{{ agreeErr }}" hint-placeholder-val="{{ false }}"><div class="err"><span class="ms" aria-hidden="true">error</span>请先勾选同意协议</div></sc-if>
+      </sc-if>
+      <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+        <div class="okc"><div class="c"><span class="ms" aria-hidden="true">check</span></div><h2 class="h1" style="font-size: 24px">登录成功</h2><div class="mu" style="margin-top: 6px">已保持登录</div>
+          <div style="display: flex; gap: 10px; justify-content: center; margin-top: 24px"><a class="btn bg" href="WebApply1.dc.html">申请加入</a><a class="btn bp" href="WebRecord.dc.html">继续记一笔</a></div></div>
+      </sc-if>
+    </div>
+  </section>
+</main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'qr', agreed: false, agreeErr: false, tel: '', telErr: false, sent: false, done: false }; }
+  renderVals() {
+    const s = this.state;
+    const isPhone = s.mode === 'phone';
+    return {
+      form: !s.done, done: s.done,
+      modes: [{ k: 'qr', name: '微信扫码' }, { k: 'phone', name: '手机号' }].map((m) => ({ name: m.name, cls: m.k === s.mode ? 'on' : '', pick: () => this.setState({ mode: m.k, agreeErr: false, telErr: false }) })),
+      isQr: !isPhone, isPhone,
+      tel: s.tel, setTel: (e) => this.setState({ tel: e.target.value, telErr: false }), telErr: s.telErr,
+      codeText: s.sent ? '已发送 59s' : '获取验证码',
+      sendCode: () => (/^\d{11}$/.test(s.tel) ? this.setState({ sent: true }) : this.setState({ telErr: true })),
+      agreed: s.agreed, cbIcon: s.agreed ? 'check_box' : 'check_box_outline_blank',
+      toggleAgree: () => this.setState({ agreed: !s.agreed, agreeErr: false }),
+      agreeErr: s.agreeErr,
+      login: () => {
+        if (!s.agreed) return this.setState({ agreeErr: true });
+        if (isPhone && !/^\d{11}$/.test(s.tel)) return this.setState({ telErr: true });
+        this.setState({ done: true });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

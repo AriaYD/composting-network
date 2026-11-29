@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>社区 · 科普</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+body{margin:0}
+a{color:#2E4B34;text-decoration:none}a:hover{color:#23231F}
+.ph{width:390px;box-sizing:border-box;background:#FAF9F6;color:#23231F;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;position:relative;overflow:hidden}
+.nav{height:44px;display:flex;align-items:center;justify-content:center;position:relative;font-size:16px;font-weight:600}
+.nav .cap{position:absolute;right:8px;top:7px;width:80px;height:30px;border:1px solid #E6E3DA;border-radius:16px;display:flex;align-items:center;justify-content:space-around;font-size:13px;background:#fff;color:#23231F}
+.pg{padding:15px 15px 90px}
+.ht{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:23px;font-weight:600;line-height:1.3;margin:0}
+.hs{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:16px;font-weight:600}
+.mu{color:#8FA08A;font-size:13.5px;line-height:1.55}
+.card{display:block;background:#fff;border:1px solid #E6E3DA;border-radius:8px;padding:12px;margin-bottom:10px;color:#23231F}
+.chip{display:inline-block;padding:5px 13px;border-radius:999px;border:1px solid #E6E3DA;background:#fff;margin:0 6px 6px 0;font-size:14.5px;color:#23231F}
+.chip.on{background:#2E4B34;color:#fff;border-color:#2E4B34}
+.subs{display:flex;flex-wrap:nowrap;border-bottom:1px solid #E6E3DA;margin:4px 0 12px}
+.subs button{flex:1 1 auto;white-space:nowrap;border:0;background:none;font-family:inherit;font-size:14px;color:#5c6656;padding:9px 2px;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
+.subs button.on{color:#2E4B34;font-weight:600;border-bottom-color:#2E4B34}
+.intro{background:#EFF4EC;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.6;margin-bottom:10px;color:#2E4B34}
+.tab{position:absolute;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:1px solid #E6E3DA;display:flex;align-items:flex-start;padding-top:5px}
+.tab a{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:#5c6656}
+.tab .ico{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;margin-bottom:2px}
+.tab a.on{color:#2E4B34;font-weight:600}
+.tab .ctr{margin-top:-23px;color:#2E4B34}
+.tab .cb{width:50px;height:50px;border-radius:50%;background:#2E4B34;color:#fff;font-size:29px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 9px rgba(46,75,52,.35);border:3px solid #FAF9F6}
+.tab .cb .ico{font-size:30px;margin:0;color:#fff}
+</style>
+</helmet>
+<div class="ph" style="height: 900px">
+  <div class="nav">孢子堆肥网络<span class="cap">··· ◯</span></div>
+  <div class="pg">
+    <h1 class="ht">社区</h1>
+    <div class="card" style="margin-top: 8px; line-height: 1.55"><b>堆肥医生 · 示例·陈姐</b> <span class="mu">专业农人</span></div>
+    <div>
+      <a class="chip on" href="Support.dc.html">科普</a><a class="chip" href="SupportEvents.dc.html">活动</a><a class="chip" href="SupportTasks.dc.html">任务</a><a class="chip" href="SupportQA.dc.html">问答</a>
+    </div>
+    <div class="subs" role="tablist">
+      <sc-for list="{{ subs }}" as="s" hint-placeholder-count="4">
+        <button class="{{ s.cls }}" role="tab" onClick="{{ s.pick }}">{{ s.name }}</button>
+      </sc-for>
+    </div>
+    <div class="intro">{{ intro }}</div>
+    <sc-for list="{{ cards }}" as="c" hint-placeholder-count="4">
+      <div class="card"><div class="hs">{{ c.t }}</div><div class="mu">{{ c.d }}</div></div>
+    </sc-for>
+  </div>
+  <nav class="tab">
+    <a href="Main.dc.html"><span class="ico" aria-hidden="true">map</span>地图</a>
+    <a href="Feed.dc.html"><span class="ico" aria-hidden="true">filter_vintage</span>动态</a>
+    <a href="Login.dc.html" class="ctr"><span class="cb"><span class="ico" aria-hidden="true">add</span></span>记一笔</a>
+    <a href="Support.dc.html" class="on" aria-current="page"><span class="ico" aria-hidden="true">groups</span>社区</a>
+    <a href="Mine.dc.html"><span class="ico" aria-hidden="true">person</span>我的</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { s: 0 }; }
+  renderVals() {
+    const data = [
+      { name: '高温好氧堆肥', intro: '社区堆肥站用的就是这一种：碳氮搭配、勤供氧，堆体升到 55°C 以上杀灭虫卵草籽。',
+        cards: [['堆肥原理：碳氮比与三个温度阶段', '原理 · 5 分钟读完'], ['翻堆与供氧：多久翻一次', '操作 · 附温度曲线'], ['覆盖料：倒料 + 盖木屑，才算投完', '操作 · 社区规范'], ['接收黑名单：这些东西不能投', '规则 · 全网统一'], ['腐熟判断土办法', '检验 · 看颜色闻气味']] },
+      { name: '蚯蚓塔', intro: '一根打孔管子埋进菜地，厨余从上口投，蚯蚓在土里来回把养分直接带到根边。',
+        cards: [['蚯蚓塔怎么做：一根管子一块地', '制作 · 材料清单'], ['能喂什么、不能喂什么', '规则 · 柑橘洋葱少放'], ['冬天和雨季的照看', '养护 · 季节提醒'], ['蚓粪怎么取', '收获 · 每季一次']] },
+      { name: '黑水虻堆肥', intro: '黑水虻幼虫吃厨余又快又多，适合餐馆、市场这类量大的伙伴，虫粪是好肥，预蛹能喂鸡。',
+        cards: [['黑水虻处理厨余的原理', '原理 · 一周减量八成'], ['虫箱温度与湿度', '养护 · 25–30°C 最活跃'], ['预蛹自行爬出与收集', '收获 · 斜坡设计'], ['防异味与防逃逸', '常见问题']] },
+      { name: '酵素液肥', intro: '果皮菜叶加糖和水密封发酵，三个月得到液肥，稀释后浇花浇菜，阳台也能做。',
+        cards: [['配比 1 : 3 : 10（糖 : 果皮 : 水）', '制作 · 选对容器'], ['发酵期排气，防止胀瓶', '安全 · 前两周每天拧松'], ['稀释倍数与浇灌时机', '使用 · 500 倍起步'], ['发黑发臭了怎么办', '常见问题']] }
+    ];
+    const cur = data[this.state.s];
+    return {
+      subs: data.map((d, i) => ({ name: d.name, cls: i === this.state.s ? 'on' : '', pick: () => this.setState({ s: i }) })),
+      intro: cur.intro,
+      cards: cur.cards.map((c) => ({ t: c[0], d: c[1] + ' · 内容由专家签发口径' }))
+    };
+  }
+}
+</script>
+</body>
+</html>
