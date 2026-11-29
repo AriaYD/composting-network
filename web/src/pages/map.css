@@ -60,4 +60,6 @@
   .legend,.loc{z-index:5}
   .toast{z-index:6}
   .leaf .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.7)}
+  /* 按用户要求：手机宽度下筛选按钮一行和顶栏之间留出与其他页面一致的 14px（设计稿这里是 0，显得很挤） */
+  @media (max-width:767px){.mapw{padding-top:14px}}
 }
