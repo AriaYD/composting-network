@@ -8,7 +8,6 @@
      - 其余文件：手机小程序版，作为功能参考。
    - design/canvas/canvas.json：每个页面的标题、分组，以及画布便签。
    - design/business-rules.md：从画布便签整理出的业务规则。
-   - 在线画布（需要用我的 claude.ai 账号打开）：https://claude.ai/artifact/TgQtyXdgQ9Bwd54VRWHqgo
    - 每个 .dc.html 文件里都有 renderVals() 示例数据和交互逻辑，可以从中推断字段和状态。
 2. 现有代码：
    - miniprogram/：微信原生小程序，含自定义 tabBar、utils/seed.js 示例数据、utils/mock.js。
