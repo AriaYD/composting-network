@@ -44,6 +44,9 @@ export const oauthStates = sqliteTable('oauth_states', {
   used: bool('used').notNull().default(false),
 })
 
+/** 「当季种植」的一块田：在 4×4 的田垄里占一个矩形，row / col 从 0 开始 */
+export type Plot = { row: number; col: number; rowSpan: number; colSpan: number; crop: string }
+
 export const stations = sqliteTable('stations', {
   id: text('id').primaryKey(),
   type: text('type').$type<'station' | 'partner'>().notNull(),
@@ -57,6 +60,8 @@ export const stations = sqliteTable('stations', {
   consignSlots: integer('consign_slots').notNull().default(0),
   benefits: json<string[]>('benefits').notNull().default(sql`'[]'`),
   linkedStationId: text('linked_station_id'),
+  // 为空表示还没编辑过，按 16 个空格子展示
+  plots: json<Plot[]>('plots'),
   createdAt: integer('created_at').notNull(),
 })
 

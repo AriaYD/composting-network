@@ -121,6 +121,7 @@ export default function Record() {
       void qc.invalidateQueries({ queryKey: ['me-overview'] })
       void qc.invalidateQueries({ queryKey: ['map'] })
       void qc.invalidateQueries({ queryKey: ['rank'] })
+      void qc.invalidateQueries({ queryKey: ['station'] })
     } catch (e) {
       setErr(errorText(e))
     } finally {
@@ -140,7 +141,7 @@ export default function Record() {
     <Shell page="record">
       <main className="backdrop">
         <div className="lake" />
-        <div className="dim">
+        <div className={done ? 'dim done' : 'dim'}>
           <div className="sheet" role="dialog" aria-label="记一笔">
             <div className="shead">
               <h2 className="h2">记一笔</h2>
@@ -258,12 +259,12 @@ export default function Record() {
                   {done.stationName} · {done.stdBuckets} 标准桶
                 </div>
                 <div style={{ display: 'flex', gap: 10, justifyContent: 'center', marginTop: 24 }}>
-                  <Link className="btn bg" to="/">
-                    回到地图
-                  </Link>
-                  <button className="btn bp" onClick={again}>
+                  <button className="btn bg" onClick={again}>
                     再记一笔
                   </button>
+                  <Link className="btn bp" to={`/stations/${st}`}>
+                    完成
+                  </Link>
                 </div>
               </div>
             )}

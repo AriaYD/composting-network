@@ -41,4 +41,9 @@
   }
   /* 修正：设计稿在手机宽度下把这一行改成纵向排列后，flex:1 会把固定高度的控件压扁 */
   @media (max-width:767px){.sfoot .btn{flex:none}}
+  /* 修正：手机上「已记一笔」是贴底抽屉，按钮被底部导航挡住。完成态改为居中显示，并给底部导航留出位置 */
+  @media (max-width:767px){
+    .dim.done{align-items:center;padding:16px 16px 92px}
+    .dim.done .sheet{border-radius:16px}
+  }
 }

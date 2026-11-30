@@ -47,6 +47,7 @@
 | consign_slots | int | 商户寄卖位数量 |
 | benefits | json | 商户「为社区做的事」条目 |
 | linked_station_id | text → stations | 商户对接的站点 |
+| plots | json | 「当季种植」的田垄：`[{row, col, rowSpan, colSpan, crop}]`，正好铺满 4×4；为空表示没编辑过 |
 | created_at | int | |
 
 ### station_profiles（资料卡，每站一条）

@@ -289,3 +289,49 @@ describe('兑换所得肥力单列', () => {
     expect(me.records[0]).toMatchObject({ source: 'exchange', amount: 500 })
   })
 })
+
+describe('当季种植田垄', () => {
+  const cells = (crop = '') => Array.from({ length: 16 }, (_, i) => ({ row: Math.floor(i / 4), col: i % 4, rowSpan: 1, colSpan: 1, crop }))
+
+  it('没编辑过的站是 16 个空格子；访客只读', async () => {
+    const t = setup()
+    const s = await t.client().json('GET', '/api/stations/st_gucheng')
+    expect(s.plots).toHaveLength(16)
+    expect(s.canEditPlots).toBe(false)
+    expect((await t.client().put('/api/stations/st_gucheng/plots', { plots: cells() })).status).toBe(401)
+  })
+
+  it('只有管理员和本站主理人能编辑', async () => {
+    const t = setup()
+    expect((await (await t.as('m_xiaoman')).put('/api/stations/st_xizhou/plots', { plots: cells() })).status).toBe(403)
+    expect((await (await t.as('m_zhou')).put('/api/stations/st_gucheng/plots', { plots: cells() })).status).toBe(403) // 别人的站
+    expect((await (await t.as('m_zhou')).json('GET', '/api/stations/st_xizhou')).canEditPlots).toBe(true)
+    expect((await (await t.as('m_xiaoman')).json('GET', '/api/stations/st_xizhou')).canEditPlots).toBe(false)
+    expect((await (await t.as('m_zhou')).put('/api/stations/st_xizhou/plots', { plots: cells('土豆') })).status).toBe(200)
+    expect((await (await t.as('m_admin')).put('/api/stations/st_gucheng/plots', { plots: cells() })).status).toBe(200)
+    expect((await (await t.as('m_admin')).put('/api/stations/pt_coffee/plots', { plots: cells() })).status).toBe(404) // 商户没有田垄
+  })
+
+  it('合并后的格子能保存并读回', async () => {
+    const t = setup()
+    const zhou = await t.as('m_zhou')
+    const merged = [{ row: 0, col: 0, rowSpan: 2, colSpan: 4, crop: '玉米' }, { row: 2, col: 0, rowSpan: 2, colSpan: 2, crop: '' }, { row: 2, col: 2, rowSpan: 1, colSpan: 2, crop: ' 生菜 ' }, { row: 3, col: 2, rowSpan: 1, colSpan: 1, crop: '葱' }, { row: 3, col: 3, rowSpan: 1, colSpan: 1, crop: '' }]
+    expect((await zhou.put('/api/stations/st_xizhou/plots', { plots: merged })).status).toBe(200)
+    const s = await t.client().json('GET', '/api/stations/st_xizhou')
+    expect(s.plots).toHaveLength(5)
+    expect(s.plots[0]).toEqual({ row: 0, col: 0, rowSpan: 2, colSpan: 4, crop: '玉米' })
+    expect(s.plots.find((p: any) => p.row === 2 && p.col === 2).crop).toBe('生菜')
+  })
+
+  it('格子必须正好铺满 4×4：重叠、留空、越界都拒绝', async () => {
+    const t = setup()
+    const zhou = await t.as('m_zhou')
+    const put = (plots: unknown) => zhou.put('/api/stations/st_xizhou/plots', { plots })
+    expect((await put(cells().slice(0, 15))).status).toBe(400) // 留空
+    expect((await put([...cells().slice(0, 15), { row: 0, col: 0, rowSpan: 1, colSpan: 1, crop: '' }])).status).toBe(400) // 重叠
+    expect((await put([{ row: 0, col: 0, rowSpan: 4, colSpan: 5, crop: '' }])).status).toBe(400) // 越界
+    expect((await put([{ row: 3, col: 3, rowSpan: 2, colSpan: 2, crop: '' }])).status).toBe(400)
+    expect((await put([{ row: 0, col: 0, rowSpan: 4, colSpan: 4, crop: '字'.repeat(13) }])).status).toBe(400)
+    expect((await put([{ row: 0, col: 0, rowSpan: 4, colSpan: 4, crop: '一整块' }])).status).toBe(200)
+  })
+})

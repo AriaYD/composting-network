@@ -134,6 +134,21 @@ Semi 回调。成功后建立会话并 302 到 `next`；失败 302 到 `/login?e
   "benefits": ["…"], "linkedStation": { "id": "st_gucheng", "name": "示例·古城南门站" } }
 ```
 
+响应里还有 `plots`（「当季种植」的田垄格子，没编辑过时是 16 个空格子）和 `canEditPlots`（当前用户是否是管理员或本站主理人）。
+
+### PUT /api/stations/:id/plots
+
+管理员或该站主理人。保存「当季种植」的 4×4 田垄。
+
+```json
+{ "plots": [ { "row": 0, "col": 0, "rowSpan": 2, "colSpan": 2, "crop": "土豆" }, { "row": 0, "col": 2, "rowSpan": 1, "colSpan": 2, "crop": "" } ] }
+```
+
+- `row` / `col` 从 0 开始，每块是一个矩形；合并就是一块占多格，拆分就是换成多个 1×1。
+- 所有格子必须正好铺满 4×4，不能重叠、留空或越界，否则返回 400。
+- `crop` 最多 12 个字，空字符串表示空地。
+- 商户没有田垄，返回 404。
+
 ## 3. 记一笔
 
 ### GET /api/records/options?lat=&lng=

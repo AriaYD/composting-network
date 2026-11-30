@@ -1,7 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { type Plot, PlotGrid } from '../components/PlotGrid'
 import { Shell } from '../components/Shell'
-import { Empty, Icon, UserLink } from '../components/ui'
+import { Empty, Icon, Seg, UserLink } from '../components/ui'
 import { ApiError, api } from '../lib/api'
 import { loginPath, useMe } from '../lib/auth'
 import type { UserRef } from '../lib/types'
@@ -32,15 +34,43 @@ export type StationDetail = {
   blacklist: string[]
   round: { id: string; title: string; statusText: string; events: { type: string; date: string; text: string; photoUrl: string; pass: boolean | null }[] } | null
   contributors: UserRef[]
+  plots: Plot[]
+  canEditPlots: boolean
   partner: { category: string; deliveries: number; stdBuckets: number; consignSlots: number; benefits: string[]; linkedStation: { id: string; name: string } | null } | null
 }
 
 export const STATUS_TEXT: Record<StationDetail['status'], string> = { running: '运行中', preparing: '筹备中', paused: '已暂停' }
 const TAG_ICONS: Record<string, string> = { 有菜地: 'yard', 可参观: 'visibility', 可停车: 'local_parking', 有寄卖: 'storefront', 亲子友好: 'groups', 近公交: 'place', 有厕所: 'check', 可带宠物: 'eco' }
-const GRADS = ['linear-gradient(135deg,#5f7a52,#2E4B34)', 'linear-gradient(135deg,#9bb08f,#5f7a52)', 'linear-gradient(135deg,#c69a52,#8a6a14)']
 const fill = { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' } as const
 
-/** 设计稿 WebStation.dc.html */
+/** 头图轮播：站点上传的图片（封面在前）轮换显示；没有图片时保持设计稿的绿色背景 */
+function HeroSlides({ slides }: { slides: Img[] }) {
+  const [at, setAt] = useState(0)
+  const n = slides.length
+  useEffect(() => {
+    if (n < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => setAt((i) => (i + 1) % n), 5000)
+    return () => clearInterval(t)
+  }, [n])
+  if (n === 0) return null
+  const cur = Math.min(at, n - 1)
+  return (
+    <>
+      {slides.map((g, i) => (
+        <img key={g.url} src={g.url} alt={i === cur ? g.caption : ''} className={i === cur ? 'slide on' : 'slide'} style={fill} />
+      ))}
+      {n > 1 && (
+        <div className="dots" role="tablist" aria-label="站点图片">
+          {slides.map((g, i) => (
+            <button key={g.url} role="tab" aria-selected={i === cur} aria-label={g.caption || `第 ${i + 1} 张`} className={i === cur ? 'on' : ''} onClick={() => setAt(i)} />
+          ))}
+        </div>
+      )}
+    </>
+  )
+}
+
+/** 设计稿 WebStation.dc.html；按用户后续要求：图片并入头图轮播，介绍与到达指引合并分页，本轮种植分为当季种植 / 堆肥进程 */
 export default function Station() {
   const { id = '' } = useParams()
   const [params] = useSearchParams()
@@ -48,11 +78,14 @@ export default function Station() {
   const preview = params.get('preview') === '1'
   const q = useQuery({ queryKey: ['station', id, preview], queryFn: () => api.get<StationDetail>(`/api/stations/${encodeURIComponent(id)}${preview ? '?preview=1' : ''}`), retry: false })
   const s = q.data
+  const [infoTab, setInfoTab] = useState<'intro' | 'guide'>('intro')
+  const [growTab, setGrowTab] = useState<'plots' | 'round'>('plots')
 
   if (s?.type === 'partner') return <Navigate to={`/partners/${s.id}${preview ? '?preview=1' : ''}`} replace />
 
   const p = s?.profile ?? null
-  const gallery = p ? [...(p.cover ? [{ id: 'cover', url: p.cover.url, caption: p.cover.caption.replace(/^封面：/, '') }] : []), ...p.images] : []
+  const slides = p ? [...(p.cover ? [{ url: p.cover.url, caption: p.cover.caption.replace(/^封面：/, '') }] : []), ...p.images].filter((g) => g.url) : []
+  const hasGuide = !!p && (p.guide.length > 0 || !!p.warning)
   const record = `/record?station=${id}`
 
   return (
@@ -66,7 +99,7 @@ export default function Station() {
         {s && (
           <>
             <section className="hero">
-              {p?.cover?.url ? <img src={p.cover.url} alt={p.cover.caption} style={fill} /> : p?.cover && <span className="cap">{p.cover.caption}</span>}
+              <HeroSlides slides={slides} />
               <div className="in" style={{ position: 'relative' }}>
                 <h1>{s.name}</h1>
                 <div className="meta">
@@ -86,59 +119,55 @@ export default function Station() {
                 {p && (
                   <>
                     <div className="card">
-                      <span className="h2">介绍</span>
-                      <p className="lead" style={{ marginTop: 10 }}>
-                        {p.oneLine}
-                      </p>
-                      {p.intro && <p className="desc">{p.intro}</p>}
-                      {p.tags.length > 0 && (
-                        <div className="chips">
-                          {p.tags.map((t) => (
-                            <span key={t}>
-                              {TAG_ICONS[t] && <Icon name={TAG_ICONS[t]} />}
-                              {t}
-                            </span>
-                          ))}
-                        </div>
+                      {hasGuide ? (
+                        <Seg
+                          items={[
+                            { key: 'intro', name: '介绍' },
+                            { key: 'guide', name: '到达指引' },
+                          ]}
+                          value={infoTab}
+                          onChange={setInfoTab}
+                        />
+                      ) : (
+                        <span className="h2">介绍</span>
+                      )}
+                      {(infoTab === 'intro' || !hasGuide) && (
+                        <>
+                          <p className="lead" style={{ marginTop: hasGuide ? 14 : 10 }}>
+                            {p.oneLine}
+                          </p>
+                          {p.intro && <p className="desc">{p.intro}</p>}
+                          {p.tags.length > 0 && (
+                            <div className="chips">
+                              {p.tags.map((t) => (
+                                <span key={t}>
+                                  {TAG_ICONS[t] && <Icon name={TAG_ICONS[t]} />}
+                                  {t}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </>
+                      )}
+                      {infoTab === 'guide' && hasGuide && (
+                        <>
+                          <div className="steps" style={{ marginTop: 14 }}>
+                            {p.guide.map((g, i) => (
+                              <div className="step" key={i}>
+                                <b>{i + 1}</b>
+                                {g}
+                              </div>
+                            ))}
+                          </div>
+                          {p.warning && (
+                            <div className="warn">
+                              <Icon name="warning" />
+                              {p.warning}
+                            </div>
+                          )}
+                        </>
                       )}
                     </div>
-                    {gallery.length > 0 && (
-                      <div className="card">
-                        <span className="h2">图片</span>
-                        <div className="gallery" style={{ marginTop: 12 }}>
-                          {gallery.map((g, i) =>
-                            g.url ? (
-                              <div className="ph-img" key={g.id} style={{ background: GRADS[i % 3], position: 'relative', overflow: 'hidden' }}>
-                                <img src={g.url} alt={g.caption} style={fill} />
-                              </div>
-                            ) : (
-                              <div className="ph-img" key={g.id} style={{ background: GRADS[i % 3] }}>
-                                {g.caption}
-                              </div>
-                            ),
-                          )}
-                        </div>
-                      </div>
-                    )}
-                    {(p.guide.length > 0 || p.warning) && (
-                      <div className="card">
-                        <span className="h2">到达指引</span>
-                        <div className="steps" style={{ marginTop: 12 }}>
-                          {p.guide.map((g, i) => (
-                            <div className="step" key={i}>
-                              <b>{i + 1}</b>
-                              {g}
-                            </div>
-                          ))}
-                        </div>
-                        {p.warning && (
-                          <div className="warn">
-                            <Icon name="warning" />
-                            {p.warning}
-                          </div>
-                        )}
-                      </div>
-                    )}
                     <div className="card">
                       <span className="h2">投递规则</span>
                       <dl className="rules" style={{ margin: '12px 0 0' }}>
@@ -174,36 +203,47 @@ export default function Station() {
                   <Icon name="add" />
                   在这里记一笔
                 </Link>
-                {s.round && (
-                  <div className="card">
-                    <div className="row">
-                      <span className="h2">本站这一轮</span>
-                      <span className="tag t-o">{s.round.statusText}</span>
-                    </div>
-                    <div className="mu" style={{ margin: '4px 0 12px' }}>
-                      {s.round.title}
-                    </div>
-                    <div className="tl">
-                      {s.round.events.map((e, i) => (
-                        <div className="it" key={i}>
-                          <span className="dot" />
-                          <div className="d">
-                            {e.date} · {e.type}
-                          </div>
-                          <div className="t">
-                            {e.text}
-                            {e.pass === true && (
-                              <>
-                                {' '}
-                                <span className="tag t-run">检测达标</span>
-                              </>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                <div className="card">
+                  <div className="row">
+                    <span className="h2">本轮种植</span>
+                    {s.round && <span className="tag t-o">{s.round.statusText}</span>}
                   </div>
-                )}
+                  <Seg
+                    items={[
+                      { key: 'plots', name: '当季种植' },
+                      { key: 'round', name: '堆肥进程' },
+                    ]}
+                    value={growTab}
+                    onChange={setGrowTab}
+                    style={{ display: 'flex', margin: '12px 0 14px' }}
+                    stretch
+                  />
+                  {growTab === 'plots' && <PlotGrid stationId={s.id} plots={s.plots} canEdit={s.canEditPlots} />}
+                  {growTab === 'round' &&
+                    (s.round ? (
+                      <div className="tl">
+                        {s.round.events.map((e, i) => (
+                          <div className="it" key={i}>
+                            <span className="dot" />
+                            <div className="d">
+                              {e.date} · {e.type}
+                            </div>
+                            <div className="t">
+                              {e.text}
+                              {e.pass === true && (
+                                <>
+                                  {' '}
+                                  <span className="tag t-run">检测达标</span>
+                                </>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <Empty>还没有开轮</Empty>
+                    ))}
+                </div>
                 <div className="card">
                   <div className="row">
                     <span className="h2">贡献者</span>

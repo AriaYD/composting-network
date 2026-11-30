@@ -1,12 +1,14 @@
 import { and, asc, desc, eq, ne, sql } from 'drizzle-orm'
 import { Hono } from 'hono'
-import type { AppEnv, Deps } from '../context.js'
+import { z } from 'zod'
+import { type AppEnv, type Deps, parseBody, requireUser } from '../context.js'
 import { records, roundEvents, rounds, stationImages, stationProfiles, stations, users } from '../db/schema.js'
 import { BLACKLIST, ROUND_STATUS_TEXT } from '../lib/constants.js'
-import { bjMonth, notFound } from '../lib/util.js'
+import { bad, bjMonth, notFound } from '../lib/util.js'
 import { fertilityByStation, partnerStats, rankedFertilityByUser } from '../services/fertility.js'
+import { GRID, defaultPlots, normalizePlots } from '../services/plots.js'
 import { draftSnapshot } from '../services/profiles.js'
-import { isHostOf, shortName, userRef, usersById } from '../services/view.js'
+import { isHostOf, requireHostOf, shortName, userRef, usersById } from '../services/view.js'
 
 const ROLE_TEXT: Record<string, string> = { host: '主理人', expert: '专家' }
 
@@ -135,6 +137,8 @@ export function mapRoutes(deps: Deps) {
           }
         : null,
       contributors: contributorIds.map((r) => userRef(byId.get(r.userId), viewer)),
+      plots: s.plots ?? defaultPlots(),
+      canEditPlots: !!viewer && s.type === 'station' && isHostOf(deps, viewer, s.id),
       partner:
         s.type === 'partner'
           ? {
@@ -147,6 +151,26 @@ export function mapRoutes(deps: Deps) {
             }
           : null,
     })
+  })
+
+  // 「当季种植」：管理员或本站主理人拆分、合并格子并填写作物
+  app.put('/api/stations/:id/plots', async (c) => {
+    const user = requireUser(c)
+    const s = db.select().from(stations).where(eq(stations.id, c.req.param('id'))).get()
+    if (!s || s.type !== 'station') throw notFound('没有这个站')
+    requireHostOf(deps, user, s.id)
+    const cell = z.number().int().min(0).max(GRID - 1)
+    const span = z.number().int().min(1).max(GRID)
+    const { plots } = await parseBody(
+      c,
+      z.object({
+        plots: z.array(z.object({ row: cell, col: cell, rowSpan: span, colSpan: span, crop: z.string().trim().max(12, '作物名最多 12 个字') })).min(1).max(GRID * GRID),
+      }),
+    )
+    const normalized = normalizePlots(plots)
+    if (!normalized) throw bad('格子要正好铺满整块田，不能重叠或留空')
+    db.update(stations).set({ plots: normalized }).where(eq(stations.id, s.id)).run()
+    return c.json({ plots: normalized })
   })
 
   return app

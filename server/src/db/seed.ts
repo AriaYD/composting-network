@@ -165,6 +165,23 @@ export function seed(deps: Deps) {
       .run()
   })
 
+  // 设计稿里喜洲主站这一轮的肥去了旁边菜地种土豆
+  db.update(t.stations)
+    .set({
+      plots: [
+        { row: 0, col: 0, rowSpan: 2, colSpan: 2, crop: '土豆' },
+        { row: 0, col: 2, rowSpan: 1, colSpan: 2, crop: '青菜' },
+        { row: 1, col: 2, rowSpan: 1, colSpan: 1, crop: '葱' },
+        { row: 1, col: 3, rowSpan: 1, colSpan: 1, crop: '' },
+        { row: 2, col: 0, rowSpan: 1, colSpan: 1, crop: '蚕豆' },
+        { row: 2, col: 1, rowSpan: 1, colSpan: 1, crop: '蚕豆' },
+        { row: 2, col: 2, rowSpan: 2, colSpan: 2, crop: '' },
+        { row: 3, col: 0, rowSpan: 1, colSpan: 2, crop: '香菜' },
+      ],
+    })
+    .where(eq(t.stations.id, 'st_xizhou'))
+    .run()
+
   // 已发布的资料卡写入前台快照
   for (const prof of db.select().from(t.stationProfiles).where(eq(t.stationProfiles.status, 'published')).all()) {
     const station = db.select().from(t.stations).where(eq(t.stations.id, prof.stationId)).get()!
