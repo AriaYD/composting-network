@@ -2,8 +2,8 @@ import { and, asc, eq } from 'drizzle-orm'
 import { Hono } from 'hono'
 import { z } from 'zod'
 import { type AppEnv, type Deps, parseBody, requireRole } from '../context.js'
-import { communityEvents, joinApplications, settings, stationProfiles, stations, tasks } from '../db/schema.js'
-import { bjShort, conflict, maskPhone, notFound } from '../lib/util.js'
+import { communityEvents, joinApplications, settings, stationProfiles, stations, tasks, users } from '../db/schema.js'
+import { bad, bjShort, conflict, maskPhone, notFound } from '../lib/util.js'
 import { completeness, draftSnapshot } from '../services/profiles.js'
 import { userRef, usersById } from '../services/view.js'
 import { riceRate } from './me.js'
@@ -24,9 +24,11 @@ export function adminRoutes(deps: Deps) {
     const pendingTasks = db.select().from(tasks).where(eq(tasks.status, 'pending')).orderBy(asc(tasks.createdAt)).all()
     const pendingEvents = db.select().from(communityEvents).where(eq(communityEvents.status, 'pending')).orderBy(asc(communityEvents.createdAt)).all()
     const byId = usersById(deps, [...pendingTasks.map((t) => t.publisherId), ...pendingEvents.map((e) => e.organizerId)])
-    const names = new Map(db.select({ id: stations.id, name: stations.name }).from(stations).all().map((s) => [s.id, s.name]))
+    const places = db.select({ id: stations.id, name: stations.name, type: stations.type }).from(stations).orderBy(asc(stations.createdAt)).all()
+    const names = new Map(places.map((s) => [s.id, s.name]))
     const who = (userId: string, partnerId: string | null) => (partnerId ? (names.get(partnerId) ?? '') : userRef(byId.get(userId), admin).name)
     return c.json({
+      places,
       applications: apps.map((a) => ({
         id: a.id,
         nickname: a.nickname,
@@ -62,10 +64,23 @@ export function adminRoutes(deps: Deps) {
     })
   })
 
-  app.post('/api/admin/applications/:id/handle', (c) => {
+  // 标记已处理。堆肥站 / 伙伴商户的申请可以同时把一个站交给申请人：申请人成为该站主理人（田垄、资料都归他管）
+  app.post('/api/admin/applications/:id/handle', async (c) => {
     const admin = requireRole(c, 'admin')
-    const res = db.update(joinApplications).set({ status: 'handled', handledBy: admin.id }).where(eq(joinApplications.id, c.req.param('id'))).run()
-    if (res.changes === 0) throw notFound('没有这条申请')
+    const { stationId } = await parseBody(c, z.object({ stationId: z.string().max(64).optional() }))
+    db.transaction((tx) => {
+      const a = tx.select().from(joinApplications).where(eq(joinApplications.id, c.req.param('id'))).get()
+      if (!a) throw notFound('没有这条申请')
+      if (stationId) {
+        if (a.status !== 'pending') throw conflict('not_pending', '这条申请已经处理过了')
+        const place = tx.select().from(stations).where(eq(stations.id, stationId)).get()
+        if (!place) throw notFound('没有这个站')
+        if (!a.userId || a.identity !== place.type) throw bad('这条申请不能接手这个站')
+        tx.update(stations).set({ hostId: a.userId }).where(eq(stations.id, place.id)).run()
+        tx.update(users).set({ role: 'host' }).where(and(eq(users.id, a.userId), eq(users.role, 'member'))).run()
+      }
+      tx.update(joinApplications).set({ status: 'handled', handledBy: admin.id }).where(eq(joinApplications.id, a.id)).run()
+    })
     return c.json({ ok: true })
   })
 

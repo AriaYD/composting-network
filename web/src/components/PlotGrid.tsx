@@ -9,7 +9,7 @@ const keyOf = (p: Plot) => `${p.row}-${p.col}`
 const sorted = (plots: Plot[]) => [...plots].sort((a, b) => a.row - b.row || a.col - b.col)
 
 /**
- * 站点详情「当季种植」：4×4 的田垄。所有人可看；管理员和本站主理人可以合并、拆分格子并填写作物。
+ * 站点详情「当季种植」：4×4 的田垄。所有人可看；只有本站主理人可以合并、拆分格子并填写作物。
  * 样式在 pages/station.css 末尾。
  */
 export function PlotGrid({ stationId, plots, canEdit }: { stationId: string; plots: Plot[]; canEdit: boolean }) {

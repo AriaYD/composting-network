@@ -10,7 +10,7 @@ type Application = { id: string; nickname: string; identity: 'station' | 'partne
 type ProfileItem = { stationId: string; name: string; completeness: number; missing: string[] }
 type TaskItem = { id: string; title: string; publisherName: string; rewardText: string; place: string; timeText: string; description: string }
 type EventItem = { id: string; title: string; city: string; district: string; date: string; organizerName: string; description?: string }
-type ReviewData = { applications: Application[]; profiles: ProfileItem[]; tasks: TaskItem[]; events: EventItem[] }
+type ReviewData = { places: { id: string; name: string; type: 'station' | 'partner' }[]; applications: Application[]; profiles: ProfileItem[]; tasks: TaskItem[]; events: EventItem[] }
 type Action = 'approve' | 'reject'
 
 const IDENTITY = { station: '堆肥站', partner: '伙伴商户', member: '参与成员' } as const
@@ -25,10 +25,11 @@ export default function Review() {
   const q = useQuery({ queryKey: ['admin-review'], queryFn: () => api.get<ReviewData>('/api/admin/review') })
   const data = q.data
   const [comments, setComments] = useState<Record<string, string>>({})
+  const [owned, setOwned] = useState<Record<string, string>>({})
   const [err, setErr] = useState<{ id: string; text: string } | null>(null)
 
   const act = useMutation({
-    mutationFn: (v: { id: string; path: string; body?: { action: Action; comment?: string } }) => api.post(v.path, v.body ?? {}),
+    mutationFn: (v: { id: string; path: string; body?: { action: Action; comment?: string } | { stationId: string } }) => api.post(v.path, v.body ?? {}),
     onMutate: () => setErr(null),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['admin-review'] })
@@ -72,8 +73,24 @@ export default function Review() {
                       <span>提交时间</span>
                       <span>{a.time}</span>
                     </div>
+                    {a.identity !== 'member' && (
+                      <select className="own" aria-label="交给申请人主理" value={owned[a.id] ?? ''} onChange={(e) => setOwned({ ...owned, [a.id]: e.target.value })}>
+                        <option value="">交给申请人主理</option>
+                        {data.places
+                          .filter((p) => p.type === a.identity)
+                          .map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.name}
+                            </option>
+                          ))}
+                      </select>
+                    )}
                     <div className="btns">
-                      <button className="btn bp" disabled={act.isPending} onClick={() => act.mutate({ id: a.id, path: `/api/admin/applications/${a.id}/handle` })}>
+                      <button
+                        className="btn bp"
+                        disabled={act.isPending}
+                        onClick={() => act.mutate({ id: a.id, path: `/api/admin/applications/${a.id}/handle`, body: owned[a.id] ? { stationId: owned[a.id] } : undefined })}
+                      >
                         标记已处理
                       </button>
                     </div>

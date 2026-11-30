@@ -220,6 +220,25 @@ describe('申请加入', () => {
     expect((await admin.json('GET', '/api/admin/review')).applications).toEqual([])
     expect((await admin.json('GET', '/api/workbench/admin')).kpi.applications).toBe(0)
   })
+
+  it('处理堆肥站申请时把站交给申请人：申请人成为主理人并能编辑田垄，原主理人和管理员不能', async () => {
+    const t = setup()
+    const admin = await t.as('m_admin')
+    const man = await t.as('m_xiaoman')
+    const { id } = await (await man.post('/api/applications', { identity: 'station', nickname: '小满', area: '古城', phone: '13912345678' })).json()
+    const review = await admin.json('GET', '/api/admin/review')
+    expect(review.places.some((p: any) => p.id === 'st_xizhou' && p.type === 'station')).toBe(true)
+    expect((await admin.post(`/api/admin/applications/${id}/handle`, { stationId: 'pt_coffee' })).status).toBe(400) // 堆肥站申请不能接手商户
+    expect((await admin.post('/api/admin/applications/ja2/handle', { stationId: 'st_xizhou' })).status).toBe(400) // 成员申请不能接手站
+    expect((await admin.post(`/api/admin/applications/${id}/handle`, { stationId: 'st_none' })).status).toBe(404)
+    expect((await admin.post(`/api/admin/applications/${id}/handle`, { stationId: 'st_xizhou' })).status).toBe(200)
+    expect((await man.json('GET', '/api/me')).user.role).toBe('host')
+    expect((await man.json('GET', '/api/stations/st_xizhou')).canEditPlots).toBe(true)
+    const plots = Array.from({ length: 16 }, (_, i) => ({ row: Math.floor(i / 4), col: i % 4, rowSpan: 1, colSpan: 1, crop: '白菜' }))
+    expect((await man.put('/api/stations/st_xizhou/plots', { plots })).status).toBe(200)
+    expect((await (await t.as('m_zhou')).put('/api/stations/st_xizhou/plots', { plots })).status).toBe(403)
+    expect((await admin.post(`/api/admin/applications/${id}/handle`, { stationId: 'st_gucheng' })).status).toBe(409) // 已处理过
+  })
 })
 
 describe('工作台', () => {

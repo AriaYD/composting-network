@@ -301,15 +301,17 @@ describe('当季种植田垄', () => {
     expect((await t.client().put('/api/stations/st_gucheng/plots', { plots: cells() })).status).toBe(401)
   })
 
-  it('只有管理员和本站主理人能编辑', async () => {
+  it('只有本站主理人能编辑，管理员也不能', async () => {
     const t = setup()
     expect((await (await t.as('m_xiaoman')).put('/api/stations/st_xizhou/plots', { plots: cells() })).status).toBe(403)
     expect((await (await t.as('m_zhou')).put('/api/stations/st_gucheng/plots', { plots: cells() })).status).toBe(403) // 别人的站
     expect((await (await t.as('m_zhou')).json('GET', '/api/stations/st_xizhou')).canEditPlots).toBe(true)
     expect((await (await t.as('m_xiaoman')).json('GET', '/api/stations/st_xizhou')).canEditPlots).toBe(false)
     expect((await (await t.as('m_zhou')).put('/api/stations/st_xizhou/plots', { plots: cells('土豆') })).status).toBe(200)
-    expect((await (await t.as('m_admin')).put('/api/stations/st_gucheng/plots', { plots: cells() })).status).toBe(200)
-    expect((await (await t.as('m_admin')).put('/api/stations/pt_coffee/plots', { plots: cells() })).status).toBe(404) // 商户没有田垄
+    const admin = await t.as('m_admin')
+    expect((await admin.put('/api/stations/st_gucheng/plots', { plots: cells() })).status).toBe(403)
+    expect((await admin.json('GET', '/api/stations/st_gucheng')).canEditPlots).toBe(false)
+    expect((await admin.put('/api/stations/pt_coffee/plots', { plots: cells() })).status).toBe(404) // 商户没有田垄
   })
 
   it('合并后的格子能保存并读回', async () => {

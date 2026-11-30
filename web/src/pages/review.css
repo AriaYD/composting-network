@@ -16,6 +16,8 @@
   .btns .btn{flex:1}
   .empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:40px 0;color:#8FA08A}
   .empty .ms{font-size:40px;color:#CFE0C8}
+  /* 新增：处理加入申请时把一个站交给申请人主理。沿用 .input 的边框和圆角 */
+  .own{display:block;width:100%;height:44px;background:#fff;border:1px solid #E6E3DA;border-radius:8px;padding:0 12px;font-size:15px;font-family:inherit;color:#23231F;cursor:pointer}
   @media (max-width:767px){
     .rv{grid-template-columns:1fr;gap:18px}
   }

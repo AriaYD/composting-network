@@ -134,11 +134,11 @@ Semi 回调。成功后建立会话并 302 到 `next`；失败 302 到 `/login?e
   "benefits": ["…"], "linkedStation": { "id": "st_gucheng", "name": "示例·古城南门站" } }
 ```
 
-响应里还有 `plots`（「当季种植」的田垄格子，没编辑过时是 16 个空格子）和 `canEditPlots`（当前用户是否是管理员或本站主理人）。
+响应里还有 `plots`（「当季种植」的田垄格子，没编辑过时是 16 个空格子）和 `canEditPlots`（当前用户是否是本站主理人；管理员不算）。
 
 ### PUT /api/stations/:id/plots
 
-管理员或该站主理人。保存「当季种植」的 4×4 田垄。
+只有该站主理人（`stations.host_id`，即加入申请通过后接手这个站的人）。管理员也不能代改，返回 403。保存「当季种植」的 4×4 田垄。
 
 ```json
 { "plots": [ { "row": 0, "col": 0, "rowSpan": 2, "colSpan": 2, "crop": "土豆" }, { "row": 0, "col": 2, "rowSpan": 1, "colSpan": 2, "crop": "" } ] }
@@ -417,7 +417,12 @@ Semi 回调。成功后建立会话并 302 到 `next`；失败 302 到 `/login?e
 
 ### POST /api/admin/applications/:id/handle
 
-标记已处理。
+标记已处理。响应 `GET /api/admin/review` 里的 `places`（`[{id, name, type}]`）是可以交出去的站和商户。
+
+请求体可选 `{ "stationId": "st_xizhou" }`：把这个站交给申请人主理（写入 `stations.host_id`；申请人是普通成员时角色升为 `host`）。
+
+- 只有「堆肥站」申请能接手堆肥站、「伙伴商户」申请能接手商户，否则 400。
+- 申请已处理过返回 409，站不存在返回 404。
 
 ### POST /api/admin/profiles/:stationId/review
 
